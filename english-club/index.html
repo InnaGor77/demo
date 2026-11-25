@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренажёр английского для предпринимателей · Наталья Смирнова</title>
+<meta name="theme-color" content="#13263F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+/* ============ ВСЁ СОДЕРЖИМОЕ ЗДЕСЬ ============ */
+const CONFIG = {
+  name: "Наталья Смирнова",
+  dm: "https://vk.me/nsmirnovaenglish",
+  photos: { portrait: "img/portrait.webp", ava: "img/ava.webp" },
+  accessCodes: ["2007"],                 // демо-код
+  course: "Business English за 14 дней",
+  openDays: 1,                           // в демо открыт только первый день; убрать, и дни будут открываться по одному в день
+  weeks: [ { from:0, t:"Неделя 1", d:"Знакомство и переписка" }, { from:7, t:"Неделя 2", d:"Переговоры и продажи" } ],
+  clocks: [ ["London","Europe/London"], ["New York","America/New_York"], ["Dubai","Asia/Dubai"] ],
+  phrases: [                              // фраза дня, меняется каждый день
+    { en:"Let's get down to business.", ru:"Давайте перейдём к делу." },
+    { en:"That works for me.", ru:"Меня это устраивает." },
+    { en:"I'll keep you posted.", ru:"Буду держать вас в курсе." },
+    { en:"Let's touch base next week.", ru:"Давайте свяжемся на следующей неделе." },
+    { en:"It's a win-win.", ru:"Это выгодно обеим сторонам." },
+    { en:"Could you walk me through it?", ru:"Можете рассказать подробнее, по шагам?" },
+    { en:"Let's sleep on it.", ru:"Давайте подумаем до завтра." }
+  ],
+  days: [   // тема каждого дня; у дня 1 есть полное наполнение (lesson1), остальные пока только темы
+    { t:"Small talk на деловой встрече", d:"Знакомство и первые 5 минут разговора", min:10 },
+    { t:"Рассказать о себе и своём деле", d:"Elevator pitch за 30 секунд", min:12 },
+    { t:"Деловое письмо", d:"Как начать письмо и о чём-то попросить", min:12 },
+    { t:"Вежливое напоминание", d:"Follow-up без давления", min:10 },
+    { t:"Созвон в Zoom", d:"Переспросить, уточнить, подвести итог", min:12 },
+    { t:"Цифры, даты и цены", d:"Говорим о деньгах и сроках без ошибок", min:10 },
+    { t:"Повторение недели", d:"Мини-тест по дням 1–6", min:15, review:true },
+    { t:"Переговоры о цене", d:"Торг, скидки и уступки", min:15 },
+    { t:"Презентация продукта", d:"Структура и связки для выступления", min:15 },
+    { t:"Ответ на возражения", d:"«Дорого», «подумаю», «у нас уже есть»", min:12 },
+    { t:"Отзывы и жалобы клиентов", d:"Ответить спокойно и по делу", min:10 },
+    { t:"Нетворкинг на конференции", d:"Познакомиться и остаться на связи", min:10 },
+    { t:"Деловой ужин", d:"Этикет, тосты и лёгкая беседа", min:10 },
+    { t:"Финал: питч о себе", d:"60 секунд о вашем деле, голосом", min:20, review:true }
+  ],
+  lesson1: {
+    cards: [
+      { en:"Nice to meet you in person.", ru:"Рада наконец познакомиться лично.", tip:"Если до этого общались онлайн" },
+      { en:"What brings you here?", ru:"Что привело вас сюда?", tip:"Лучший вопрос, чтобы начать разговор" },
+      { en:"How's business these days?", ru:"Как идут дела в последнее время?", tip:"Вместо скучного How are you?" },
+      { en:"I've heard a lot about your work.", ru:"Я много слышала о вашей работе.", tip:"Комплимент, который располагает" },
+      { en:"Let's keep in touch.", ru:"Давайте оставаться на связи.", tip:"Чтобы красиво закончить разговор" },
+      { en:"Here's my card.", ru:"Вот моя визитка.", tip:"Или: Let me give you my contact" }
+    ],
+    choose: [
+      { q:"Как ответить на «How's business?», если всё хорошо?", a:["Pretty good, actually. We've just opened a new office.","Business is business.","Yes, it is."], ok:0 },
+      { q:"Вы хотите закончить разговор вежливо:", a:["Bye. I go.","It was great talking to you. Let's keep in touch.","OK, finish."], ok:1 },
+      { q:"«Что привело вас сюда?»", a:["What brings you here?","Why are you here?","Who brought you?"], ok:0 },
+      { q:"Как сказать «Рада познакомиться лично»?", a:["Glad to know you personally.","Nice to meet you in person.","I'm happy see you face."], ok:1 }
+    ],
+    build: [
+      { ru:"Рада познакомиться лично.", en:"Nice to meet you in person" },
+      { ru:"Как идут дела в последнее время?", en:"How's business these days" },
+      { ru:"Давайте оставаться на связи.", en:"Let's keep in touch" }
+    ],
+    dialog: [
+      { them:"Hi! I don't think we've met. I'm James, from London.", opts:["Hi James, I'm Anna. Nice to meet you!","Hello. I am Anna. I am from Russia. I am designer."], ok:0, reply:"Nice to meet you too, Anna! So, what brings you to the conference?" },
+      { them:"", opts:["Conference is good.","I'm looking for partners for my online school."], ok:1, reply:"Oh, interesting! How's business these days?" },
+      { them:"", opts:["Pretty good, actually. We're growing fast.","Yes."], ok:0, reply:"That's great to hear. Here's my card, let's keep in touch!" }
+    ],
+    homework: "Запишите голосовое на 30 секунд: представьтесь и расскажите, что привело вас на конференцию. Пришлите мне в личку, разберу произношение."
+  }
+};
+</script>
+<style>
+:root{
+  --night:#13263F; --navy:#1E3A5F; --navy3:#24466F; --ivory:#F7F2EA; --card:#FFFDF9; --sand:#EDE3D4; --sand2:#E2D4C0;
+  --ink:#2A2522; --muted:#776B61; --soft:#A9B6C8; --gold:#B08D57; --gold2:#D9C29A; --ok:#3F7A5A; --bad:#B4544A;
+  --serif:"Lora",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night);color:#fff;font:400 16px/1.55 var(--sans);min-height:100vh;overflow-x:clip}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--gold2);color:var(--night)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+em{font-style:italic;color:var(--gold2)}
+
+/* ---------- ФОН: ткань костюма в тонкую полоску ---------- */
+.cloth{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 80% -5%,rgba(217,194,154,.16),transparent 60%),
+    radial-gradient(800px 600px at -10% 100%,rgba(0,0,0,.35),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 16px),
+    repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.012) 7px 8px,transparent 8px 16px),
+    var(--night)}
+.cloth::after{content:"";position:absolute;inset:0;opacity:.6;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.clocks{display:flex;gap:22px;font:500 12px var(--mono);color:var(--soft);white-space:nowrap;overflow:auto;scrollbar-width:none}
+.clocks::-webkit-scrollbar{display:none}
+.clocks b{color:var(--gold2);font-weight:500;margin-left:6px}
+
+.screen{display:none;min-height:100vh}
+.screen.on{display:block;animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--gold2);color:var(--night);font-weight:600;font-size:16px;transition:transform .15s,background .2s}
+.btn:hover{background:#E6D3B0}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px rgba(217,194,154,.6)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.35;pointer-events:none}
+.top{position:sticky;top:0;z-index:5;background:rgba(19,38,63,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.top .ttl{font-weight:600;font-size:14px;color:var(--soft)}
+.top .me{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:var(--night);font:600 14px var(--sans)}
+
+/* ---------- ВХОД ---------- */
+.login{max-width:1120px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:28px}
+.portrait{position:relative;width:min(58%,360px);margin:8px auto 0}
+.portrait .ph{aspect-ratio:5/6;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.portrait .ph img{width:100%;height:100%;object-fit:cover}
+.portrait::before{content:"";position:absolute;inset:-12px;border-radius:999px 999px 32px 32px;border:1px solid rgba(217,194,154,.45)}
+.portrait .sig{position:absolute;left:-14px;bottom:26px;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.portrait .sig b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;color:var(--navy)}
+.portrait .sig small{font-size:12px;color:var(--muted)}
+.greet{font:500 12px var(--mono);letter-spacing:.14em;color:var(--gold2)}
+.greet i{font-style:normal;color:var(--soft);letter-spacing:0;font-family:var(--sans);margin-left:6px}
+.login h1{font-size:clamp(34px,9vw,58px);margin:10px 0 14px}
+.login .lead{color:#D3DCE8;font-size:17px;max-width:480px}
+.form{margin-top:24px;max-width:440px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:20px;backdrop-filter:blur(6px)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.field input{width:100%;height:56px;border-radius:16px;border:1.5px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);padding:0 18px;font-weight:500;font-size:17px;color:#fff;outline:none;transition:border .2s}
+.field input::placeholder{color:#6F819A}
+.field input:focus{border-color:var(--gold2)}
+.field input.err{border-color:var(--bad);animation:shake .35s}
+#lCode{letter-spacing:.5em;font-family:var(--mono)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.err-t{color:#E8A49B;font-size:14px;min-height:22px;margin-bottom:6px}
+.note{margin-top:14px;font-size:14px;color:var(--soft)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.perks span{font-size:13px;color:#D3DCE8;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06)}
+
+/* ---------- КУРС ---------- */
+.course{max-width:1120px;margin:0 auto;padding:12px 20px 56px}
+.hello h1{font-size:clamp(32px,8vw,48px);margin:8px 0 4px}
+.hello p{color:var(--soft)}
+.hello .clocks{margin-top:14px}
+.pod{margin-top:22px;position:relative;background:var(--card);color:var(--ink);border-radius:24px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.pod::after{content:"“";position:absolute;right:14px;top:-26px;font:500 150px var(--serif);color:var(--sand)}
+.pod small{font:500 11px var(--mono);letter-spacing:.14em;color:var(--gold)}
+.pod .en{position:relative;z-index:1;font-family:var(--serif);font-size:26px;line-height:1.2;margin:10px 50px 6px 0;color:var(--navy)}
+.pod .ru{position:relative;z-index:1;color:var(--muted)}
+.say{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;transition:transform .15s,background .2s;flex:none}
+.say:active{transform:scale(.9)}
+.say.play{background:var(--gold)}
+.pod .say{position:absolute;right:18px;bottom:18px;z-index:1}
+/* блокнот Today, как на её обложках */
+.today{margin-top:12px;background:var(--card);color:var(--ink);border-radius:24px;padding:20px 20px 16px 30px;box-shadow:var(--shadow);position:relative;
+}
+.today::before{content:"";position:absolute;left:16px;top:18px;bottom:18px;width:1px;background:rgba(180,84,74,.35)}
+.today .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.today .th b{font:500 24px var(--serif);font-style:italic;color:var(--navy)}
+.today .th span{font:500 italic 14px var(--serif);color:var(--gold)}
+.today li{list-style:none;display:flex;align-items:center;gap:12px;height:42px;border-bottom:1px solid var(--sand);font-family:var(--serif);font-size:18px;color:var(--navy)}
+.today li small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:auto}
+.box{width:20px;height:20px;border:1.5px solid var(--navy);border-radius:4px;position:relative;flex:none}
+.box svg{position:absolute;left:-2px;top:-6px;width:26px;height:26px;stroke:var(--gold);stroke-width:2.6;fill:none;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .5s .2s ease-out}
+li.ok .box svg{stroke-dashoffset:0}
+li.ok span.w{text-decoration:line-through;text-decoration-color:rgba(176,141,87,.6)}
+.skyline{display:block;width:100%;height:auto;color:var(--gold2);opacity:.35;margin-top:28px}
+.stats{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin:12px 0 30px;align-items:stretch}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--soft)}
+.ring{position:relative;width:76px;height:76px}
+.stat.ring{width:auto;height:auto;padding:8px;display:grid;place-items:center}
+.stat.ring b{inset:8px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:500 18px var(--serif);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sec h2{font-size:26px}
+.sec span{font:500 12px var(--mono);color:var(--soft)}
+.lessons{display:grid;gap:10px}
+.les{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;border-radius:20px;padding:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:transform .15s,background .2s}
+.les:hover{background:rgba(255,255,255,.08)}
+.les:active{transform:scale(.98)}
+.les .n{flex:none;width:52px;height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.06);font:500 10px var(--mono);color:var(--soft);letter-spacing:.08em}
+.les .n b{font:500 22px var(--serif);color:#fff;letter-spacing:0}
+.les b.t{display:block;font-weight:600}
+.les small{color:var(--soft);font-size:14px}
+.les .st{margin-left:auto;flex:none;color:var(--soft)}
+.les.open{background:var(--card);color:var(--ink);border-color:transparent;box-shadow:var(--shadow)}
+.les.open .n{background:var(--navy)}
+.les.open small{color:var(--muted)}
+.les.open .st{color:var(--navy)}
+.les.done .n{background:var(--ok)}
+.les.locked{opacity:.55}
+/* путь из 14 клеток */
+.path{grid-column:1/-1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px}
+.path .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.path .ph b{font:500 18px var(--serif)}
+.path .ph span{font:500 12px var(--mono);color:var(--soft)}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font:500 11px var(--mono);color:var(--soft);background:rgba(255,255,255,.05)}
+.cell.done{background:var(--gold2);color:var(--night)}
+.cell.now{box-shadow:inset 0 0 0 1.5px var(--gold2);color:#fff}
+/* недели и дни */
+.week{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;grid-column:1/-1}
+.week:first-child{margin-top:0}
+.week b{font:500 20px var(--serif)}
+.week span{color:var(--soft);font-size:14px}
+.les .tag{display:inline-block;font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-bottom:4px}
+.les .tag.now{background:var(--gold2);color:var(--night)}
+.les .tag.done{background:rgba(63,122,90,.15);color:var(--ok)}
+.les .tag.soon{background:rgba(255,255,255,.08);color:var(--soft)}
+.les .tag.rev{background:rgba(217,194,154,.15);color:var(--gold2)}
+.les.done{background:rgba(255,255,255,.07);color:#fff}
+.les.done .n{background:var(--ok)}
+.les.done .n b,.les.done .n{color:#fff}
+.les.done small{color:var(--soft)}
+/* закрыть день */
+.close{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.close li{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--sand);font-family:var(--serif);font-size:18px;color:var(--navy)}
+.close li:last-child{border:0}
+.close li small{margin-left:auto;font:400 13px var(--sans);color:var(--muted)}
+.close .box{border-color:var(--ok)}
+.close .box svg{stroke-dashoffset:0;stroke:var(--ok)}
+.bigcheck{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;height:64px;border-radius:20px;background:var(--gold2);color:var(--night);font-weight:600;font-size:17px;margin-top:16px;transition:transform .15s}
+.bigcheck:active{transform:scale(.97)}
+.bigcheck i{width:26px;height:26px;border-radius:7px;border:2px solid var(--night);display:grid;place-items:center}
+.next{margin-top:16px;display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1px dashed rgba(217,194,154,.4);border-radius:20px;padding:16px}
+.next .n{flex:none;width:52px;height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.06);font:500 10px var(--mono);color:var(--soft)}
+.next .n b{font:500 22px var(--serif);color:#fff}
+.next small{display:block;color:var(--soft);font-size:13px}
+.next b.t{font-weight:600}
+.revbadge{display:inline-block;margin-left:8px;font:600 10px var(--sans);letter-spacing:.1em;padding:3px 8px;border-radius:999px;background:rgba(217,194,154,.15);color:var(--gold2);vertical-align:middle}
+.out{display:block;margin:28px auto 0;color:var(--soft);font-size:14px;text-decoration:underline}
+
+/* ---------- УРОК ---------- */
+.lesson{max-width:680px;margin:0 auto;padding:4px 20px 230px}
+.bar{height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--gold2);border-radius:9px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.stepname{font:500 11px var(--mono);letter-spacing:.14em;color:var(--gold2);margin-bottom:8px}
+.lesson h2{font-size:clamp(26px,7vw,34px);margin-bottom:6px}
+.lesson .sub{color:var(--soft);margin-bottom:22px}
+.flip{perspective:1200px;height:300px;cursor:pointer}
+.flip .inn{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .inn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.face.f{background:var(--card);color:var(--ink)}
+.face.f::before{content:"";position:absolute;inset:10px;border:1px solid var(--sand);border-radius:16px;pointer-events:none}
+.face.b{background:var(--navy3);transform:rotateY(180deg);border:1px solid rgba(217,194,154,.3)}
+.face .no{position:absolute;top:22px;left:26px;font:500 11px var(--mono);letter-spacing:.14em;color:var(--gold)}
+.face .en{font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.2;color:var(--navy)}
+.face .ru{font-family:var(--serif);font-size:26px;font-style:italic;color:var(--gold2)}
+.face .tip{margin-top:14px;font-size:14px;color:var(--soft)}
+.face .tapme{position:absolute;bottom:22px;left:26px;font-size:13px;color:var(--muted)}
+.face .say{position:absolute;top:18px;right:18px}
+.dots{display:flex;gap:6px;justify-content:center;margin:18px 0 0}
+.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);transition:.3s}
+.dots i.on{width:24px;background:var(--gold2)}
+.qcard{position:relative;background:var(--card);color:var(--ink);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+.qcard h3{font-size:clamp(21px,5.5vw,26px);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;background:var(--ivory);color:var(--ink);font-weight:500;transition:background .2s,box-shadow .2s,transform .15s;overflow:hidden}
+.opt:hover{background:var(--sand)}
+.opt:active{transform:scale(.98)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:500 13px var(--mono);background:var(--card);color:var(--muted);box-shadow:0 2px 0 var(--sand2)}
+.opt.right{box-shadow:inset 0 0 0 2px var(--ok);background:#EAF3EE}
+.opt.right .l{background:var(--ok);color:#fff;box-shadow:none}
+.opt.wrong{box-shadow:inset 0 0 0 2px var(--bad);background:#F8ECEA}
+.opt.wrong .l{background:var(--bad);color:#fff;box-shadow:none}
+.dock .opt{background:var(--card)}
+/* штамп */
+.stampx{position:absolute;right:16px;top:14px;transform:rotate(-12deg) scale(2.4);opacity:0;font:600 12px var(--mono);letter-spacing:.16em;padding:7px 10px;border:2px solid;border-radius:8px;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;z-index:3}
+.stampx.ok{color:var(--ok)}
+.stampx.no{color:var(--bad)}
+.stampx.on{opacity:.9;transform:rotate(-12deg) scale(1)}
+.slot{min-height:76px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1.5px dashed rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-bottom:16px;transition:.3s;position:relative}
+.slot.good{border:1.5px solid var(--ok);background:rgba(63,122,90,.18)}
+.slot.badd{border-color:var(--bad);animation:shake .35s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:12px 16px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 3px 0 var(--sand2);transition:transform .15s,opacity .2s}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sand2)}
+.chip.used{opacity:.15;pointer-events:none}
+.slot .chip{background:var(--gold2);color:var(--night);box-shadow:none}
+.ruq{font-family:var(--serif);font-style:italic;font-size:22px;margin-bottom:14px;color:var(--gold2)}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.msg{max-width:85%;padding:12px 16px;border-radius:20px;font-size:16px;animation:in .35s}
+.msg.them{background:var(--card);color:var(--ink);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--gold2);color:var(--night);border-bottom-right-radius:6px;align-self:flex-end;font-weight:500}
+.msg .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:2px}
+.msg.typing{color:var(--muted)}
+.meet{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:14px;color:var(--soft)}
+.meet b{color:#fff;font-weight:600}
+.meet .av{width:40px;height:40px;border-radius:50%;background:var(--navy3);display:grid;place-items:center;font:500 16px var(--serif);color:var(--gold2)}
+.fin{text-align:center;padding-top:20px}
+.medal{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9D7B4,var(--gold) 70%);display:grid;place-items:center;color:var(--night);box-shadow:0 0 0 8px rgba(217,194,154,.15),0 20px 40px -16px rgba(0,0,0,.6);animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.medal span{font:500 11px var(--mono);letter-spacing:.14em;display:block}
+.medal b{font:500 44px var(--serif);line-height:1}
+@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+.hw{margin-top:24px;text-align:left;background:var(--card);color:var(--ink);border-radius:22px;padding:20px;display:flex;gap:14px;box-shadow:var(--shadow)}
+.hw img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.hw b{display:block;margin-bottom:4px}
+.hw p{color:#4A413B;font-size:15px}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(19,38,63,0),var(--night) 30%);z-index:6}
+.dock .in{max-width:680px;margin:0 auto}
+.cardnav{display:flex;gap:10px}
+.cardnav .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;transition:.3s;max-width:calc(100% - 40px);text-align:center;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  .login{grid-template-columns:.9fr 1.1fr;align-items:center;gap:72px;min-height:100vh;padding:40px}
+  .portrait{width:100%;max-width:420px}
+  .course{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start;padding-top:28px}
+  .course .side{position:sticky;top:88px}
+  .lessons{grid-template-columns:1fr 1fr}
+  .flip{height:340px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cloth"></div>
+
+<!-- ВХОД -->
+<section class="screen" data-s="login">
+  <div class="login">
+    <div class="portrait"><div class="ph"><img id="portrait" alt="Наталья Смирнова"></div>
+      <div class="sig"><b>Наталья Смирнова</b><small>ваш преподаватель</small></div></div>
+    <div>
+      <div class="greet" id="greet"></div>
+      <h1>Прокачиваем ваш английский <em>до уровня сделок</em></h1>
+      <p class="lead">Закрытый тренажёр для моих учеников. 10 минут в день между уроками: фразы, которые нужны в работе, британское произношение и разговоры с партнёрами.</p>
+      <form class="form" onsubmit="login(event)">
+        <div class="field"><label for="lName">Как к вам обращаться</label><input id="lName" autocomplete="given-name" placeholder="Например, Анна"></div>
+        <div class="field"><label for="lCode">Код доступа</label><input id="lCode" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••"></div>
+        <div class="err-t" id="lErr"></div>
+        <button class="btn full" type="submit">Войти в тренажёр</button>
+        <p class="note">Код я присылаю после записи на занятия.</p>
+      </form>
+      <div class="perks"><span>8 уроков</span><span>Британское произношение</span><span>Диалоги с партнёром</span><span>Задание голосом</span></div>
+    </div>
+  </div>
+  <div class="wrap"><svg class="skyline sky" viewBox="0 0 1200 140"></svg></div>
+</section>
+
+<!-- КУРС -->
+<section class="screen" data-s="course">
+  <div class="top"><div class="wrap"><span class="ttl" id="cTitle"></span><button class="me" id="me" onclick="logout()" title="Выйти"></button></div></div>
+  <div class="course">
+    <div class="side">
+      <div class="hello">
+        <div class="greet" id="greet2"></div>
+        <h1 id="hello"></h1>
+        <p id="helloSub"></p>
+        <div class="clocks" id="clocks"></div>
+      </div>
+      <div class="pod"><small>PHRASE OF THE DAY</small><div class="en" id="podEn"></div><div class="ru" id="podRu"></div><button class="say" id="podSay" aria-label="Послушать"></button></div>
+      <div class="today"><div class="th"><b>Today:</b><span>small steps, big results ♡</span></div><ul id="today"></ul></div>
+      <div class="stats">
+        <div class="path"><div class="ph"><b>Ваш путь</b><span id="pathInfo"></span></div><div class="cells" id="cells"></div></div>
+        <div class="stat ring"><svg width="76" height="76"><circle cx="38" cy="38" r="31" stroke="rgba(255,255,255,.1)" stroke-width="6" fill="none"/><circle id="ringC" cx="38" cy="38" r="31" stroke="#D9C29A" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195" style="transition:stroke-dashoffset 1s .2s cubic-bezier(.2,.7,.2,1)"/></svg><b id="ringT">0%</b></div>
+        <div class="stat"><b id="sWords">0</b><span>фраз в копилке</span></div>
+        <div class="stat"><b id="sXp">0</b><span>баллов</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec"><h2>Курс по дням</h2><span id="secInfo"></span></div>
+      <div class="lessons" id="lessons"></div>
+      <button class="out" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+</section>
+
+<!-- УРОК -->
+<section class="screen" data-s="lesson">
+  <div class="top"><div class="wrap"><button class="back" onclick="go('course')" aria-label="К урокам"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ttl" id="lTtl">День 1 · Small talk</span></div></div>
+  <div class="lesson"><div class="bar"><i id="lBar"></i></div><div id="lBody"></div></div>
+  <div class="dock"><div class="in" id="lDock"></div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C=CONFIG, D=C.lesson1;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("nt_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("nt_"+k,JSON.stringify(v))}};
+const user=()=>store.get("user",null);
+const prog=()=>store.get("prog",{done:[],xp:0,words:0});
+const render={};
+
+function go(s){ if(location.hash.slice(1)===s) show(s); else location.hash=s; }
+function show(s){
+  if(!$(`[data-s="${s}"]`)) s=user()?"course":"login";
+  if(s!=="login"&&!user()) s="login";
+  if(s==="login"&&user()) s="course";
+  $$(".screen").forEach(e=>e.classList.toggle("on",e.dataset.s===s)); scrollTo(0,0); render[s]&&render[s]();
+}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+
+/* приветствие по времени суток */
+function greeting(){ const h=new Date().getHours();
+  return h<5?["GOOD NIGHT","доброй ночи"]:h<12?["GOOD MORNING","доброе утро"]:h<18?["GOOD AFTERNOON","добрый день"]:["GOOD EVENING","добрый вечер"]; }
+const [gEn,gRu]=greeting();
+$("#greet").innerHTML=`${gEn}<i>· ${gRu}</i>`;
+$("#portrait").src=C.photos.portrait;
+/* Лондон линией */
+document.querySelectorAll(".sky").forEach(e=>e.innerHTML=`<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M0 139H1200"/>
+<path d="M40 139V112h20v-8h10v8h30v-14h8v14h30v-8h10v8h20v27"/>
+<path d="M180 139V60h24v79M180 60l12-6 12 6M184 54h16v-12l-8-18-8 18zM192 24V12"/><circle cx="192" cy="72" r="7"/><path d="M192 68v4h3"/>
+<path d="M204 139V100h60v39M214 100v-8h8v8M246 100v-8h8v8"/>
+<path d="M290 139v-26h40v26M340 139v-40h30v40M380 139v-18h50v18M440 139v-30h34v30"/>
+<circle cx="560" cy="80" r="52"/><circle cx="560" cy="80" r="4"/><path d="M560 28v104M508 80h104M523 43l74 74M597 43l-74 74M540 139l20-55 20 55"/>
+<path d="M640 139v-34h36v34M690 139v-22h50v22M750 139v-48h26v48"/>
+<path d="M820 139v-30h80v30M830 109V95h60v14M840 95a20 20 0 0 1 40 0M860 75V63M855 63h10"/>
+<path d="M920 139V95h30v44M960 139v-24h40v24"/>
+<path d="M1010 139l25-120 25 120M1035 19V9"/>
+<path d="M1100 139c-14-30-14-60 0-80 14 20 14 50 0 80zM1092 80h16M1090 100h20M1093 120h14"/>
+<path d="M1130 139v-30h40v30"/></g>`);
+
+/* озвучка */
+const ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function speak(txt,btn){
+  if(!("speechSynthesis" in window)){toast("Озвучка не поддерживается в этом браузере");return}
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); u.lang="en-GB"; u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang)); if(v)u.voice=v;
+  if(btn){btn.classList.add("play"); u.onend=u.onerror=()=>btn.classList.remove("play");}
+  speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window) speechSynthesis.getVoices();
+
+/* вход */
+function login(e){
+  e.preventDefault();
+  const name=$("#lName").value.trim(), code=$("#lCode").value.trim();
+  $$(".field input").forEach(i=>i.classList.remove("err"));
+  if(!name){$("#lName").classList.add("err");$("#lErr").textContent="Напишите, как к вам обращаться";return}
+  if(!C.accessCodes.includes(code)){$("#lCode").classList.add("err");$("#lErr").textContent="Код не подошёл. Проверьте сообщение от меня";return}
+  store.set("user",{name}); go("course");
+}
+function logout(){ localStorage.removeItem("nt_user"); go("login"); }
+
+/* курс */
+render.course=function(){
+  const u=user(), p=prog(), N=C.days.length;
+  $("#cTitle").textContent=C.course; $("#me").textContent=u.name[0].toUpperCase();
+  $("#greet2").innerHTML=`${gEn}<i>· ${gRu}</i>`;
+  $("#hello").innerHTML=`${gEn==="GOOD MORNING"?"Good morning":gEn==="GOOD AFTERNOON"?"Good afternoon":gEn==="GOOD EVENING"?"Good evening":"Good night"}, <em>${u.name}</em>`;
+  $("#helloSub").textContent=p.done.length?`Закрыто дней: ${p.done.length} из ${N}. Завтра откроется следующий.`:"Сегодня день 1. Он займёт 10 минут.";
+  const now=new Date(); $("#clocks").innerHTML=C.clocks.map(([n,tz])=>`<span>${n}<b>${now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:tz})}</b></span>`).join("");
+  const ph=C.phrases[Math.floor(Date.now()/864e5)%C.phrases.length];
+  $("#podEn").textContent=ph.en; $("#podRu").textContent=ph.ru; $("#podSay").innerHTML=ICON; $("#podSay").onclick=e=>speak(ph.en,e.currentTarget);
+  const pct=Math.round(p.done.length/N*100); $("#ringT").textContent=pct+"%";
+  requestAnimationFrame(()=>$("#ringC").style.strokeDashoffset=195-195*pct/100);
+  const td=today(), CHECK='<svg viewBox="0 0 26 26"><path d="M4 14l6 6L23 3"/></svg>';
+  $("#today").innerHTML=[["speak","Speak","поговорить с партнёром"],["learn","Learn","6 новых фраз"],["grow","Grow","собрать 3 фразы"],["achieve","Achieve","закрыть день"]]
+    .map(([k,en,ru])=>`<li class="${td[k]?"ok":""}"><span class="box">${CHECK}</span><span class="w">${en}</span><small>${ru}</small></li>`).join("");
+  $("#sWords").textContent=p.words; $("#sXp").textContent=p.xp;
+  $("#secInfo").textContent=`${p.done.length} / ${N}`;
+  const cur=curDay(p);
+  $("#pathInfo").textContent=`день ${Math.min(cur+1,N)} из ${N}`;
+  $("#cells").innerHTML=C.days.map((_,k)=>`<span class="cell ${p.done.includes(k)?"done":k===cur?"now":""}">${k+1}</span>`).join("");
+  const ICO={done:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F7A5A" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>',
+    open:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>',
+    lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+  let html="";
+  C.days.forEach((l,k)=>{
+    const w=C.weeks.find(w=>w.from===k); if(w) html+=`<div class="week"><b>${w.t}</b><span>${w.d}</span></div>`;
+    const st=dayState(k,p);
+    const tag=st==="done"?'<span class="tag done">Пройден · можно повторить</span>':st==="open"?'<span class="tag now">Сегодня</span>':`<span class="tag soon">${openDate(k)}</span>`;
+    const rev=l.review?'<span class="tag rev">Повторение</span> ':"";
+    html+=`<button class="les ${st==="lock"?"locked":st}" data-k="${k}"><span class="n">ДЕНЬ<b>${String(k+1).padStart(2,"0")}</b></span><span>${tag} ${rev}<b class="t">${l.t}</b><small>${l.d} · ${l.min} мин</small></span><span class="st">${ICO[st]}</span></button>`;
+  });
+  $("#lessons").innerHTML=html;
+  $$(".les").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
+    if(b.classList.contains("locked")) toast(`День ${k+1} откроется ${openDate(k).replace("откроется ","")}. В демо открыт только первый день`);
+    else { L={step:0,i:0,day:k,again:p.done.includes(k)}; go("lesson"); } });
+};
+/* дни: какой открыт, какой следующий */
+function curDay(p){ for(let k=0;k<C.days.length;k++) if(!p.done.includes(k)) return k; return C.days.length; }
+function dayState(k,p){ if(p.done.includes(k)) return "done"; const cur=curDay(p);
+  const limit=C.openDays??C.days.length; return (k===cur && k<limit && (k===0 || !doneToday(p))) ? "open" : "lock"; }
+function doneToday(p){ return p.last===dayKey(); }
+/* один день в сутки: если сегодня день уже закрыт, следующий откроется завтра */
+function openDate(k){ const p=prog(), cur=curDay(p);
+  if(k===cur+1 && !doneToday(p)) return `после дня ${cur+1}`;
+  const off=k-cur+(doneToday(p)?1:0);
+  if(off<=1) return "откроется завтра";
+  const d=new Date(); d.setDate(d.getDate()+off);
+  return "откроется "+d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"}); }
+
+/* урок */
+let L={step:0,i:0};
+const STEPS=["PHRASES","CHOOSE","BUILD","DIALOGUE","CLOSE THE DAY","DONE"];
+function stamp(host,ok){ const s=document.createElement("div"); s.className="stampx "+(ok?"ok":"no"); s.textContent=ok?"APPROVED":"TRY AGAIN"; host.appendChild(s); requestAnimationFrame(()=>s.classList.add("on")); if(!ok) setTimeout(()=>s.remove(),1200); }
+function addXp(n){const p=prog();p.xp+=n;store.set("prog",p)}
+const dayKey=()=>new Date().toISOString().slice(0,10);
+function today(){ const t=store.get("today",{}); return t.d===dayKey()?t:{d:dayKey()}; }
+function tick(k){ const t=today(); t[k]=1; store.set("today",t); }
+render.lesson=function(){
+  const total=STEPS.length-1; $("#lBar").style.width=(L.step/total*100)+"%";
+  const body=$("#lBody"), dock=$("#lDock"), dn=(L.day||0)+1;
+  $("#lTtl").innerHTML=`День ${dn} · ${C.days[dn-1].t.split(" ").slice(0,2).join(" ")}${L.again?'<span class="revbadge">ПОВТОРЕНИЕ</span>':""}`;
+  const head=(t,s)=>`<div class="stepname">STEP ${Math.min(L.step+1,total)} / ${total} · ${STEPS[L.step]}</div><h2>${t}</h2><p class="sub">${s}</p>`;
+  if(L.step===0){
+    const c=D.cards[L.i];
+    body.innerHTML=head("Фразы для знакомства","Нажмите на карточку, чтобы увидеть перевод. Кнопка справа включает британское произношение.")+
+      `<div class="flip" id="flip"><div class="inn"><div class="face f"><span class="no">PHRASE ${String(L.i+1).padStart(2,"0")}</span><div class="en">${c.en}</div><button class="say" id="say" aria-label="Послушать">${ICON}</button><span class="tapme">Нажмите, чтобы перевернуть</span></div><div class="face b"><div class="ru">${c.ru}</div><div class="tip">${c.tip}</div></div></div></div>
+      <div class="dots">${D.cards.map((_,k)=>`<i class="${k===L.i?"on":""}"></i>`).join("")}</div>`;
+    $("#flip").onclick=e=>{ if(e.target.closest(".say"))return; $("#flip").classList.toggle("on"); };
+    $("#say").onclick=e=>{e.stopPropagation();speak(c.en,e.currentTarget)};
+    dock.innerHTML=`<div class="cardnav">${L.i>0?'<button class="btn ghost" id="pv">Назад</button>':""}<button class="btn" id="nx">${L.i<D.cards.length-1?"Следующая":"К заданиям"}</button></div>`;
+    $("#pv")&&($("#pv").onclick=()=>{L.i--;render.lesson()});
+    $("#nx").onclick=()=>{ if(L.i<D.cards.length-1)L.i++; else {L.step=1;L.i=0;tick("learn");} render.lesson(); };
+  }
+  else if(L.step===1){
+    const q=D.choose[L.i];
+    body.innerHTML=head("Выберите, как сказать",`Задание ${L.i+1} из ${D.choose.length}`)+
+      `<div class="qcard" id="qc"><h3>${q.q}</h3><div class="opts">${q.a.map((a,k)=>`<button class="opt" data-k="${k}"><span class="l">${k+1}</span>${a}</button>`).join("")}</div></div>`;
+    dock.innerHTML=`<button class="btn full" id="nx" disabled>Дальше</button>`;
+    let done=false;
+    $$("#lBody .opt").forEach(b=>b.onclick=()=>{ if(done)return; done=true;
+      const k=+b.dataset.k, ok=k===q.ok; b.classList.add(ok?"right":"wrong");
+      if(!ok) $$("#lBody .opt")[q.ok].classList.add("right"); else { addXp(10); speak(q.a[q.ok]); }
+      stamp($("#qc"),ok); $("#nx").disabled=false; });
+    $("#nx").onclick=()=>{ if(L.i<D.choose.length-1)L.i++; else {L.step=2;L.i=0;} render.lesson(); };
+  }
+  else if(L.step===2){
+    const b=D.build[L.i], words=b.en.split(" "), mix=[...words].sort(()=>Math.random()-.5);
+    body.innerHTML=head("Соберите фразу",`Нажимайте на слова по порядку. Задание ${L.i+1} из ${D.build.length}`)+
+      `<div class="ruq">${b.ru}</div><div class="slot" id="slot"></div><div class="chips" id="chips">${mix.map((w,k)=>`<button class="chip" data-k="${k}">${w}</button>`).join("")}</div>`;
+    dock.innerHTML=`<div class="cardnav"><button class="btn ghost" id="rs">Сбросить</button><button class="btn" id="ck" disabled>Проверить</button></div>`;
+    let picked=[], solved=false;
+    const draw=()=>{ $("#slot").innerHTML=picked.map(k=>`<button class="chip" data-k="${k}">${mix[k]}</button>`).join("");
+      $$("#chips .chip").forEach(c=>c.classList.toggle("used",picked.includes(+c.dataset.k)));
+      $$("#slot .chip").forEach(c=>c.onclick=()=>{ if(solved)return; picked=picked.filter(x=>x!==+c.dataset.k);draw()});
+      $("#ck").disabled=picked.length!==words.length; $("#slot").classList.remove("good","badd"); };
+    $$("#chips .chip").forEach(c=>c.onclick=()=>{ if(solved)return; picked.push(+c.dataset.k);draw()});
+    $("#rs").onclick=()=>{ if(solved)return; picked=[];draw()};
+    $("#ck").onclick=()=>{
+      if(solved){ if(L.i<D.build.length-1)L.i++; else {L.step=3;L.i=0;tick("grow");} render.lesson(); return; }
+      if(picked.map(k=>mix[k]).join(" ")===b.en){ solved=true; $("#slot").classList.add("good"); stamp($("#slot"),true); speak(b.en); addXp(15); $("#ck").textContent="Дальше"; $("#rs").disabled=true; }
+      else { const s=$("#slot"); s.classList.remove("badd"); void s.offsetWidth; s.classList.add("badd"); toast("Почти! Попробуйте другой порядок"); }
+    };
+    draw();
+  }
+  else if(L.step===3){
+    body.innerHTML=head("Разговор на конференции","Вы на конференции в Дубае. Выбирайте ответы, как в настоящем разговоре.")+
+      `<div class="meet"><span class="av">J</span><span><b>James Walker</b><br>Founder, London</span></div><div class="chat" id="chat"></div>`;
+    const chat=$("#chat"); const add=(cls,html)=>{const m=document.createElement("div");m.className="msg "+cls;m.innerHTML=html;chat.appendChild(m);m.scrollIntoView({behavior:"smooth",block:"center"});return m};
+    let turn=0;
+    const who='<span class="who">James</span>';
+    add("them",who+D.dialog[0].them); speak(D.dialog[0].them);
+    const ask=()=>{ const d=D.dialog[turn];
+      dock.innerHTML=`<div class="opts">${d.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${k+1}</span>${o}</button>`).join("")}</div>`;
+      $$("#lDock .opt").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
+        if(k!==d.ok){ b.classList.add("wrong"); toast("Так скажут, но звучит неуклюже. Попробуйте другой вариант"); return; }
+        add("me",d.opts[k]); addXp(10); dock.innerHTML="";
+        const t=add("them typing","James печатает…");
+        setTimeout(()=>{ t.remove(); add("them",who+d.reply); speak(d.reply); turn++;
+          if(turn<D.dialog.length) ask(); else { tick("speak"); dock.innerHTML=`<button class="btn full" id="nx">К итогам дня</button>`; $("#nx").onclick=()=>{L.step=4;render.lesson()}; } },1000);
+      }); };
+    ask();
+  }
+  else if(L.step===4){ // закрыть день
+    const CK='<svg viewBox="0 0 26 26"><path d="M4 14l6 6L23 3"/></svg>';
+    body.innerHTML=head(`Итоги дня ${dn}`,L.again?"Вы повторили этот день. Отметьте, и он снова засчитается в копилку.":"Всё сделано. Поставьте галочку и закройте день.")+
+      `<div class="close"><ul>
+        <li><span class="box">${CK}</span>Learn<small>${D.cards.length} фраз выучено</small></li>
+        <li><span class="box">${CK}</span>Practice<small>${D.choose.length} задания</small></li>
+        <li><span class="box">${CK}</span>Grow<small>${D.build.length} фразы собрано</small></li>
+        <li><span class="box">${CK}</span>Speak<small>разговор с Джеймсом</small></li></ul></div>`;
+    dock.innerHTML=`<button class="bigcheck" id="cl"><i></i>${L.again?"Отметить повторение":"Закрыть день "+dn}</button>`;
+    $("#cl").onclick=()=>{ $("#cl i").innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13263F" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>';
+      finishLesson(); setTimeout(()=>{L.step=5;render.lesson();},450); };
+  }
+  else { // день закрыт
+    const p=prog(), nd=C.days[dn];
+    body.innerHTML=`<div class="fin"><div class="medal"><div><span>DAY</span><b>${String(dn).padStart(2,"0")}</b></div></div>
+      <h2>${L.again?"Повторение засчитано,":"День "+dn+" закрыт."} <em>${L.again?user().name+"!":"Молодец, "+user().name+"!"}</em></h2>
+      <p class="sub">Small steps, big results ♡ · ${p.xp} баллов</p>
+      <div class="hw"><img src="${C.photos.ava}" alt=""><div><b>Задание от Натальи</b><p>${D.homework}</p></div></div>
+      ${nd?`<div class="next"><span class="n">ДЕНЬ<b>${String(dn+1).padStart(2,"0")}</b></span><span><small>${openDate(dn).replace(/^./,c=>c.toUpperCase())}</small><b class="t">${nd.t}</b></span></div>`:""}</div>`;
+    dock.innerHTML=`<div class="cardnav"><button class="btn ghost" id="bk">К курсу</button><button class="btn" id="dm">Отправить голосовое</button></div>`;
+    $("#bk").onclick=()=>go("course"); $("#dm").onclick=()=>window.open(C.dm,"_blank","noopener");
+  }
+};
+function finishLesson(){ tick("achieve"); const p=prog(), k=L.day||0;
+  if(!p.done.includes(k)){ p.done.push(k); p.words+=D.cards.length; p.xp+=30; p.last=dayKey(); } else p.xp+=10;
+  store.set("prog",p); }
+
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

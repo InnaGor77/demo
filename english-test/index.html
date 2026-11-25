@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест: какой у вас английский для бизнеса · Наталья Смирнова</title>
+<meta name="theme-color" content="#F7F2EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+/* ============ ВСЁ СОДЕРЖИМОЕ ЗДЕСЬ ============ */
+const CONFIG = {
+  name: "Наталья Смирнова",
+  vk: "https://vk.ru/nsmirnovaenglish",
+  dm: "https://vk.me/nsmirnovaenglish",   // сообщения сообщества (проверить, что включены)
+  photos: { hero: "img/hero.webp", ava: "img/ava.webp" },
+  clocks: [ ["London","Europe/London"], ["New York","America/New_York"], ["Dubai","Asia/Dubai"], ["Москва","Europe/Moscow"] ],
+  bgPhrases: ["Let's touch base","Kind regards","Deal.","Win-win"],   // бледные неподвижные фразы по краям фона
+  questions: [
+    { sk:"speaking", lvl:"A1", sit:"Знакомство", q:"Hello! My name ___ Anna.", a:["am","is","are"], ok:1, why:"My name is… — «меня зовут…». Is, потому что name в единственном числе." },
+    { sk:"speaking", lvl:"A1", sit:"Нетворкинг", q:"Партнёр спрашивает: «What do you do?» Что ответить?", a:["I'm a designer.","I do fine, thanks.","I'm doing designer."], ok:0, why:"What do you do? спрашивает о профессии, а не о делах." },
+    { sk:"grammar", lvl:"A2", sit:"Отчёт о встрече", q:"We ___ a meeting with the client yesterday.", a:["have","had","has had"], ok:1, why:"Yesterday, значит прошедшее время: had." },
+    { sk:"grammar", lvl:"A2", sit:"Цена услуги", q:"How much ___ the consultation cost?", a:["is","do","does"], ok:2, why:"Вопрос в Present Simple, consultation одна: does." },
+    { sk:"writing", lvl:"B1", sit:"Деловое письмо", q:"I look forward to ___ from you.", a:["hear","hearing","heard"], ok:1, why:"После look forward to нужна форма на -ing." },
+    { sk:"grammar", lvl:"B1", sit:"Условия сделки", q:"If the client ___ today, we will start on Monday.", a:["pays","will pay","paid"], ok:0, why:"После if о будущем ставим настоящее время: if the client pays." },
+    { sk:"speaking", lvl:"B1", sit:"Созвон в Zoom", q:"Вы не расслышали собеседника. Как вежливо переспросить?", a:["What? Repeat.","Sorry, could you say that again?","I no understand you."], ok:1, why:"Could you… делает просьбу мягкой и вежливой." },
+    { sk:"grammar", lvl:"B2", sit:"О себе", q:"I've been running my business ___ 2019.", a:["since","for","from"], ok:0, why:"Since + точка во времени, for + срок (for five years)." },
+    { sk:"vocabulary", lvl:"B2", sit:"Новости компании", q:"Our prices ___ twice this year.", a:["have raised","have risen","rose up"], ok:1, why:"Rise: цены растут сами. Raise: кто-то поднимает их." },
+    { sk:"speaking", lvl:"B2", sit:"Переговоры", q:"Клиент: «It's too expensive». Лучший ответ:", a:["No, it's cheap.","OK, I make discount.","I understand. Let me show you what's included."], ok:2, why:"Сначала признаём сомнение, потом показываем ценность." },
+    { sk:"grammar", lvl:"C1", sit:"Разбор ошибок", q:"Had we known about the delay, we ___ the launch.", a:["would postpone","had postponed","would have postponed"], ok:2, why:"Третий тип условных с инверсией: would have + V3." },
+    { sk:"vocabulary", lvl:"C1", sit:"Деловой сленг", q:"Партнёр пишет: «Let's touch base next week». Это значит:", a:["Давайте свяжемся на следующей неделе","Встретимся на базе","Обсудим базу клиентов"], ok:0, why:"Touch base: коротко созвониться или списаться." },
+    { sk:"grammar", lvl:"C1", sit:"Презентация", q:"Not only ___ the deadline, but we also cut costs.", a:["we met","did we meet","we did meet"], ok:1, why:"После Not only в начале идёт обратный порядок слов: did we meet." },
+    { sk:"writing", lvl:"C1", sit:"Письмо партнёру", q:"Какая фраза звучит естественно для иностранного партнёра?", a:["Answer me until Friday.","Please, give me answer to Friday.","I'd appreciate it if you could get back to me by Friday."], ok:2, why:"Так пишут носители: вежливо и без давления." }
+  ],
+  skills: { grammar:"Grammar", vocabulary:"Vocabulary", speaking:"Speaking", writing:"Writing" },
+  levels: [
+    { min:0,  code:"A1", name:"Старт", city:"Москва", text:"Вы знаете отдельные слова и фразы, но говорить с иностранцем пока страшно. С нуля учиться быстрее всего, когда рядом человек, который ведёт за руку.", plan:"Уроки для путешественников с нуля", when:"вт и чт, 12:00–12:45 по Москве" },
+    { min:4,  code:"A2", name:"Базовый", city:"Стамбул", text:"Можете представиться и понять простое письмо. На созвоне и в живом разговоре пока теряетесь и подбираете слова дольше, чем хочется.", plan:"Уроки для взрослых, которые меняют жизнь через английский", when:"пн и чт, 17:15–18:00 по Москве" },
+    { min:7,  code:"B1", name:"Уверенный старт", city:"Дубай", text:"Переписываться с партнёрами уже получается. Дальше нужна речь: говорить быстро, без перевода в голове, и звучать как человек своего уровня в бизнесе.", plan:"Уроки для экспертов международного уровня", when:"пн, ср, пт, 9:30–10:15 по Москве" },
+    { min:10, code:"B2", name:"Деловой", city:"Лондон", text:"Вы свободно ведёте переписку и выдерживаете созвон. Следующий шаг: переговоры, презентации и та самая «изюминка», после которой вас запоминают.", plan:"Уроки для экспертов международного уровня", when:"пн, ср, пт, 9:30–10:15 по Москве" },
+    { min:13, code:"C1", name:"Международный", city:"Нью-Йорк", text:"Сильный уровень. Здесь работаем над стилем, интонацией и тонкостями, которые отличают «хорошо говорит» от «говорит как свой».", plan:"Индивидуальные уроки по вашей задаче", when:"время подбираем вместе" }
+  ],
+  dmText: "Здравствуйте, Наталья! Прошла тест, мой уровень {code}. Хочу на бесплатный аудит"
+};
+</script>
+<style>
+:root{
+  --bg:#F7F2EA; --card:#FFFDF9; --sand:#EDE3D4; --sand2:#E2D4C0;
+  --ink:#2A2522; --muted:#776B61; --navy:#1E3A5F; --navy2:#142A46; --gold:#B08D57; --gold2:#D9C29A; --red:#9E3B33;
+  --ok:#3F7A5A; --bad:#B4544A;
+  --serif:"Lora",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow:0 1px 2px rgba(42,37,34,.05),0 14px 34px -14px rgba(42,37,34,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);min-height:100vh;overflow-x:clip}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--gold2)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+em{font-style:italic;color:var(--gold)}
+
+/* ---------- ФОН: бумага, фразы, авиапочта ---------- */
+.paper{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(217,194,154,.35),transparent 60%),
+    radial-gradient(900px 600px at -10% 110%,rgba(30,58,95,.07),transparent 60%),
+    var(--bg)}
+.paper::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.phrases{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.phrases span{position:absolute;white-space:nowrap;font-family:var(--serif);font-style:italic;color:var(--navy);opacity:.035}
+.airmail{height:6px;background:repeating-linear-gradient(-45deg,var(--navy) 0 12px,transparent 12px 18px,var(--red) 18px 30px,transparent 30px 36px)}
+
+/* ---------- верхняя строка с часами ---------- */
+.clocks{background:var(--navy2);color:#C9D3E0;font:500 12px var(--mono);letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+.clocks .run{display:inline-flex;gap:32px;padding:9px 0;animation:run 30s linear infinite}
+.clocks b{color:var(--gold2);font-weight:500;margin-left:6px}
+.clocks i{font-style:normal;opacity:.5}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.screen{display:none;min-height:100vh}
+.screen.on{display:block;animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;transition:transform .15s,background .2s}
+.btn:hover{background:var(--navy2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.gold{background:var(--gold)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,242,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow)}
+.top .ttl{font-weight:600;font-size:14px;color:var(--muted)}
+
+/* ---------- ГЛАВНАЯ ---------- */
+.hero{padding:24px 20px 8px;max-width:1200px;margin:0 auto}
+.hero-photo{position:relative;margin:0 auto;width:min(100%,360px);aspect-ratio:1/.9;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(42,37,34,.45)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 25%;animation:breathe 16s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.06)}}
+.stamp{position:absolute;right:-6px;bottom:22px;transform:rotate(-8deg);background:var(--card);border-radius:6px;padding:10px 12px 8px;box-shadow:var(--shadow);text-align:center;font:500 10px var(--mono);color:var(--navy);letter-spacing:.08em}
+.stamp::before{content:"";position:absolute;inset:4px;border:1.5px dashed var(--gold);border-radius:4px}
+.stamp b{display:block;font:500 22px var(--serif);letter-spacing:0;color:var(--red)}
+.seal{position:absolute;left:10px;top:18px;width:96px;height:96px;animation:spin 24s linear infinite}
+.seal text{font:600 10px var(--sans);letter-spacing:.2em;fill:var(--navy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-text{margin-top:26px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.kicker img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--card)}
+.hero h1{font-size:clamp(36px,10vw,64px)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:w .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes w{to{opacity:1;transform:none}}
+.lead{margin-top:16px;font-size:17px;color:#4A413B;max-width:520px}
+.namebox{margin:24px 0 12px;max-width:440px}
+.namebox label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.namebox input{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--sand2);background:var(--card);padding:0 18px;font-weight:500;font-size:17px;outline:none;transition:border .2s}
+.namebox input:focus{border-color:var(--navy)}
+.hero .btn{width:100%;max-width:440px}
+.under{margin-top:12px;font-size:13px;color:var(--muted)}
+/* что внутри */
+.inside{margin:56px auto 0;padding:0 20px;max-width:1120px}
+.inside h2{font-size:clamp(28px,7vw,40px);margin-bottom:18px}
+.feat{display:grid;gap:12px}
+.f{position:relative;background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.f .num{font:500 12px var(--mono);color:var(--gold);letter-spacing:.1em}
+.f h3{font-size:22px;margin:8px 0 6px}
+.f p{color:var(--muted);font-size:15px}
+.f .ex{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--navy);font-size:17px;padding-left:14px;border-left:2px solid var(--gold2)}
+/* превью талона */
+.teaser{margin:56px auto 0;padding:0 20px;max-width:1120px;display:grid;gap:22px;align-items:center}
+.teaser h2{font-size:clamp(28px,7vw,40px)}
+.teaser p{color:#4A413B;margin-top:10px}
+.foot{padding:48px 20px 56px;text-align:center;color:var(--muted);font-size:14px}
+.foot a{color:var(--navy);font-weight:600;text-decoration:none}
+
+/* ---------- Лондон линией ---------- */
+.skyline{display:block;width:100%;height:auto;color:var(--gold);opacity:.55}
+.sky-hero{max-width:1200px;margin:8px auto 0;padding:0 20px}
+.tagline{font:600 11px var(--sans);letter-spacing:.22em;color:var(--navy);margin:-4px 0 14px;opacity:.75}
+.tagline i{font-style:normal;color:var(--gold);margin:0 6px}
+/* корешки книг: навыки */
+.books{margin-top:26px}
+.books h3{font-size:22px;margin-bottom:12px}
+.book{position:relative;display:flex;align-items:center;height:46px;margin-bottom:6px;border-radius:6px 10px 10px 6px;background:var(--sand);overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.08)}
+.book:nth-child(odd){margin-left:10px}
+.book .fill{position:absolute;inset:0 auto 0 0;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.book.b1 .fill{background:var(--navy)}.book.b2 .fill{background:#2C4A70}.book.b3 .fill{background:#344F72}.book.b4 .fill{background:var(--navy2)}
+.book span{position:relative;z-index:1;padding:0 16px;font:600 12px var(--sans);letter-spacing:.2em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.book b{position:relative;z-index:1;margin-left:auto;padding-right:14px;font:500 13px var(--mono);color:var(--navy)}
+.book::after{content:"";position:absolute;right:52px;top:8px;bottom:8px;width:1px;background:rgba(176,141,87,.6);z-index:1}
+.note-hand{font-family:var(--serif);font-style:italic;color:var(--navy);font-size:18px}
+/* ---------- ПОСАДОЧНЫЙ ТАЛОН ---------- */
+.pass{position:relative;border-radius:22px;background:var(--card);box-shadow:0 30px 60px -28px rgba(20,42,70,.45);overflow:hidden;color:var(--ink)}
+.pass .hd{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.pass .hd span{font:500 11px var(--mono);letter-spacing:.14em;color:var(--gold2)}
+.pass .hd b{font-family:var(--serif);font-weight:500;font-size:17px}
+.pass .route{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px}
+.pass .pt small{display:block;font:500 10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.pass .pt b{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1.05;color:var(--navy)}
+.pass .pt.to{text-align:right}
+.pass .pt.to b{color:var(--gold)}
+.pass .pt i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.pass .fly{flex:1;margin:0 12px;position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--sand2) 0 6px,transparent 6px 11px)}
+.pass .fly svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);padding:0 6px;box-sizing:content-box}
+.pass .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:14px 20px 18px}
+.pass .grid small{display:block;font:500 10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.pass .grid b{font-weight:600;font-size:15px}
+.pass .perf{position:relative;height:0;border-top:2px dashed var(--sand2);margin:0 18px}
+.pass .perf::before,.pass .perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.pass .perf::before{left:-31px}.pass .perf::after{right:-31px}
+.pass .stub{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 18px}
+.pass .bars{height:44px;flex:1;max-width:190px}
+.pass .who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);text-align:right}
+.pass .who img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pass.small{transform:rotate(-2.5deg);max-width:400px;margin:0 auto}
+.pass.small .blur{filter:blur(5px);user-select:none}
+
+/* ---------- ВОПРОС ---------- */
+.qlay{max-width:1120px;margin:0 auto;padding:8px 20px 130px}
+.flight{position:relative;margin:6px 0 26px;padding-top:26px}
+.flight .line{height:2px;background:repeating-linear-gradient(90deg,var(--sand2) 0 6px,transparent 6px 11px);position:relative}
+.flight .done{position:absolute;left:0;top:0;height:2px;background:var(--navy);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.flight .plane{position:absolute;top:13px;transform:translateX(-50%);transition:left .6s cubic-bezier(.2,.7,.2,1);color:var(--navy)}
+.flight .stops{display:flex;justify-content:space-between;margin-top:8px;font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.flight .stops span.on{color:var(--navy)}
+.memo{position:relative;background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.memo .mh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.memo .mh b{color:var(--navy);font-weight:500}
+.memo .mb{padding:14px 22px 24px}
+.memo h3{font-size:clamp(22px,6vw,30px);margin-bottom:22px}
+.memo h3 .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--gold);margin:0 4px;transition:.3s}
+.memo h3 .gap.fill{min-width:0;padding:0 6px;color:var(--navy);font-style:italic;border-color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;background:var(--bg);font-weight:500;transition:background .2s,box-shadow .2s,transform .15s;overflow:hidden}
+.opt:hover{background:var(--sand)}
+.opt:active{transform:scale(.98)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:500 13px var(--mono);background:var(--card);color:var(--muted);box-shadow:0 2px 0 var(--sand2);transition:.2s}
+.opt.sel{box-shadow:inset 0 0 0 2px var(--navy);background:#EEF1F5}
+.opt.sel .l{background:var(--navy);color:#fff;box-shadow:0 2px 0 var(--navy2)}
+.opt .mark{margin-left:auto;opacity:0;transform:scale(1.8) rotate(-12deg);transition:.35s cubic-bezier(.3,1.5,.5,1);font:600 10px var(--mono);letter-spacing:.12em;color:var(--navy);border:1.5px solid var(--navy);border-radius:6px;padding:4px 6px}
+.opt.sel .mark{opacity:1;transform:scale(1) rotate(-8deg)}
+.hintkeys{display:none;margin-top:14px;font-size:13px;color:var(--muted)}
+.hintkeys kbd{font:500 12px var(--mono);background:var(--card);border-radius:6px;padding:2px 7px;box-shadow:0 2px 0 var(--sand2)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,242,234,0),var(--bg) 35%);z-index:6}
+.dock .in{max-width:680px;margin:0 auto}
+
+/* ---------- РЕЗУЛЬТАТ ---------- */
+.res{max-width:1120px;margin:0 auto;padding:12px 20px 56px}
+.res .pass{margin-bottom:24px}
+.rlead{font-family:var(--serif);font-size:26px;line-height:1.2;margin-bottom:12px}
+.rtext{font-size:17px;color:#4A413B}
+.plan{margin-top:20px;background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);border-left:3px solid var(--gold)}
+.plan small{color:var(--gold);font-weight:600;font-size:13px}
+.plan h3{font-size:22px;margin:4px 0}
+.plan p{color:var(--muted);font-size:15px}
+.cta{display:grid;gap:10px;margin-top:22px}
+.hint{font-size:13px;color:var(--muted);text-align:center}
+.mist{margin-top:32px}
+.mist h3{font-size:24px;margin-bottom:12px}
+.mist details{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow)}
+.mist summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.mist summary::-webkit-details-marker{display:none}
+.mist summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+.mist details[open] summary::after{content:"–"}
+.mist .a{margin-top:10px;font-size:15px;color:#4A413B}
+.mist .a b{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;transition:.3s;max-width:calc(100% - 40px);text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:48px 40px 24px;min-height:calc(100vh - 34px)}
+  .hero-text{order:1;margin:0}
+  .hero-photo{order:2;width:100%;max-width:480px;aspect-ratio:4/4.6}
+  .stamp{right:14px}
+  .seal{left:14px}
+  .feat{grid-template-columns:repeat(3,1fr)}
+  .inside,.teaser{padding:0 40px}
+  .teaser{grid-template-columns:1fr 1fr;gap:64px}
+  .hintkeys{display:block}
+  .qlay{max-width:760px;padding-top:20px}
+  .res{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:start;padding-top:36px}
+  .res .pass{position:sticky;top:90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="paper"></div>
+<div class="phrases" id="phrases"></div>
+
+<!-- ГЛАВНАЯ -->
+<section class="screen" data-s="home">
+  <div class="clocks"><div class="run" id="clocks"></div></div>
+  <div class="airmail"></div>
+  <div class="hero">
+    <div class="hero-photo">
+      <img id="heroImg" alt="Наталья Смирнова">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="49" fill="#FFFDF9" opacity=".94"/><text><textPath href="#c">LEVEL TEST · A1 — C1 · 5 MIN · </textPath></text><text x="50" y="58" text-anchor="middle" style="font:500 22px Lora,serif;letter-spacing:0;fill:#B08D57">En</text></svg>
+      <div class="stamp">ENGLISH<b>for business</b>PASSPORT</div>
+    </div>
+    <div class="hero-text">
+      <div class="kicker"><img class="ava" alt=""><span>Тест от Натальи Смирновой</span></div>
+      <div class="tagline">GRAMMAR<i>·</i>VOCABULARY<i>·</i>SPEAKING<i>·</i>WRITING</div>
+      <h1 id="h1">Ваш английский <em>готов к переговорам?</em></h1>
+      <p class="lead">14 вопросов из настоящей работы предпринимателя: письмо партнёру, созвон, торг о цене. Через 5 минут вы знаете свой уровень и получаете посадочный талон.</p>
+      <div class="namebox"><label for="pName">Имя для вашего талона</label><input id="pName" placeholder="Например, Анна" maxlength="24" autocomplete="given-name"></div>
+      <button class="btn" onclick="startTest()">Начать тест <span class="arr">→</span></button>
+      <p class="under">Без регистрации. Ответы никуда не отправляются.</p>
+    </div>
+  </div>
+  <div class="sky-hero"><svg class="skyline sky" viewBox="0 0 1200 140"></svg></div>
+
+  <div class="inside">
+    <h2>Без грамматики <em>ради грамматики</em></h2>
+    <div class="feat">
+      <div class="f"><span class="num">01 · ПЕРЕПИСКА</span><h3>Письмо партнёру</h3><p>Как попросить, напомнить и не звучать грубо.</p><div class="ex">I'd appreciate it if…</div></div>
+      <div class="f"><span class="num">02 · СОЗВОН</span><h3>Zoom с иностранцем</h3><p>Переспросить, уточнить, держать разговор.</p><div class="ex">Could you say that again?</div></div>
+      <div class="f"><span class="num">03 · СДЕЛКА</span><h3>Переговоры о цене</h3><p>Что ответить на «слишком дорого».</p><div class="ex">Let me show you what's included.</div></div>
+    </div>
+  </div>
+
+  <div class="teaser">
+    <div>
+      <h2>В конце вы получите <em>посадочный талон</em></h2>
+      <p>С вашим уровнем, точкой назначения и подсказкой, какой формат занятий подойдёт. Сохраните скрин и пришлите Наталье: она разберёт ваш результат на бесплатном аудите.</p>
+    </div>
+    <div class="pass small" id="teaserPass"></div>
+  </div>
+  <div class="foot"><p class="note-hand">Small steps, big results ♡</p><br>Наталья Смирнова · <a id="vkLink" target="_blank" rel="noopener">Сообщество ВКонтакте</a></div>
+</section>
+
+<!-- ВОПРОС -->
+<section class="screen" data-s="q">
+  <div class="top"><div class="wrap"><button class="back" onclick="prevQ()" aria-label="Назад"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ttl" id="qCount"></span></div></div>
+  <div class="qlay">
+    <div class="flight">
+      <svg class="plane" id="plane" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
+      <div class="line"><div class="done" id="done"></div></div>
+      <div class="stops" id="stops"></div>
+    </div>
+    <div class="memo">
+      <div class="airmail"></div>
+      <div class="mh"><span>MEMO · <b id="qSit"></b></span><span id="qLvl"></span></div>
+      <div class="mb"><h3 id="qText"></h3><div class="opts" id="qOpts"></div>
+        <p class="hintkeys">Можно отвечать клавишами <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> и <kbd>Enter</kbd></p></div>
+    </div>
+  </div>
+  <div class="dock"><div class="in"><button class="btn full" id="qNext" disabled onclick="nextQ()">Дальше <span class="arr">→</span></button></div></div>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<section class="screen" data-s="result">
+  <div class="top"><div class="wrap"><button class="back" onclick="go('home')" aria-label="На главную"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ttl">Ваш посадочный талон</span></div></div>
+  <div class="res">
+    <div class="pass" id="pass"></div>
+    <div>
+      <p class="rlead" id="rLead"></p>
+      <p class="rtext" id="rText"></p>
+      <div class="plan"><small>Вам подойдёт</small><h3 id="rPlan"></h3><p id="rWhen"></p></div>
+      <div class="cta">
+        <button class="btn gold full" onclick="toAudit()">Записаться на бесплатный аудит</button>
+        <p class="hint">Сделайте скрин талона и пришлите Наталье. Текст сообщения скопируется сам.</p>
+        <button class="btn ghost full" onclick="startTest()">Пройти ещё раз</button>
+      </div>
+      <div class="books" id="books"></div>
+      <div class="mist" id="mist"></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C=CONFIG, LV=["A1","A2","B1","B2","C1"];
+let quiz=null, lastRes=null;
+const render={};
+
+/* навигация */
+function go(s){ if(location.hash.slice(1)===s) show(s); else location.hash=s; }
+function show(s){
+  if(!$(`[data-s="${s}"]`)) s="home";
+  if(s==="q"&&!quiz) s="home";
+  if(s==="result"&&!lastRes) s="home";
+  $$(".screen").forEach(e=>e.classList.toggle("on",e.dataset.s===s)); scrollTo(0,0); render[s]&&render[s]();
+}
+addEventListener("hashchange",()=>show(location.hash.slice(1)||"home"));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)}
+
+/* общее */
+$("#heroImg").src=C.photos.hero; $$(".ava").forEach(i=>i.src=C.photos.ava); $("#vkLink").href=C.vk;
+(function(){ const h=$("#h1"); let i=0; h.innerHTML=h.innerHTML.replace(/(<em>|<\/em>)|([^\s<]+)/g,(m,t,w)=>t?t:`<span class="w" style="animation-delay:${.15+i++*.08}s">${w}</span>`); })();
+
+/* фон: несколько фраз стоят неподвижно по краям, уходят за край экрана */
+(function(){ const box=$("#phrases"); const big=innerWidth>=900;
+  const spots=[{top:"3%",left:"-6%"},{top:"34%",right:"-10%"},{top:"62%",left:"-12%"},{bottom:"4%",right:"-6%"}];
+  C.bgPhrases.slice(0,spots.length).forEach((p,k)=>{ const s=document.createElement("span"); s.textContent=p;
+    Object.assign(s.style,spots[k]); s.style.fontSize=(big?110:64)+"px"; box.appendChild(s); }); })();
+
+/* часы мира */
+function clocks(){ const now=new Date();
+  const items=C.clocks.map(([n,tz])=>`<span><i>●</i> ${n}<b>${now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:tz})}</b></span>`).join("")+`<span>Английский для предпринимателей</span>`;
+  $("#clocks").innerHTML=items+items; }
+clocks(); setInterval(clocks,30000);
+
+/* Лондон линией */
+const SKY=`<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M0 139H1200"/>
+<path d="M40 139V112h20v-8h10v8h30v-14h8v14h30v-8h10v8h20v27"/>
+<path d="M180 139V60h24v79M180 60l12-6 12 6M184 54h16v-12l-8-18-8 18zM192 24V12"/><circle cx="192" cy="72" r="7"/><path d="M192 68v4h3"/>
+<path d="M204 139V100h60v39M214 100v-8h8v8M246 100v-8h8v8"/>
+<path d="M290 139v-26h40v26M340 139v-40h30v40M380 139v-18h50v18M440 139v-30h34v30"/>
+<circle cx="560" cy="80" r="52"/><circle cx="560" cy="80" r="4"/><path d="M560 28v104M508 80h104M523 43l74 74M597 43l-74 74M540 139l20-55 20 55"/>
+<path d="M640 139v-34h36v34M690 139v-22h50v22M750 139v-48h26v48"/>
+<path d="M820 139v-30h80v30M830 109V95h60v14M840 95a20 20 0 0 1 40 0M860 75V63M855 63h10"/>
+<path d="M920 139V95h30v44M960 139v-24h40v24"/>
+<path d="M1010 139l25-120 25 120M1035 19V9"/>
+<path d="M1100 139c-14-30-14-60 0-80 14 20 14 50 0 80zM1092 80h16M1090 100h20M1093 120h14"/>
+<path d="M1130 139v-30h40v30"/></g>`;
+$$(".sky").forEach(e=>e.innerHTML=SKY);
+
+/* посадочный талон */
+function bars(seed){ let x=0,out="",r=seed; const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+  while(x<190){const w=1+Math.floor(rnd()*3.2);if(rnd()>.35)out+=`<rect x="${x}" width="${w}" height="44"/>`;x+=w+1+Math.floor(rnd()*2)} return `<svg class="bars" viewBox="0 0 190 44" preserveAspectRatio="none" fill="#2A2522">${out}</svg>`; }
+function passHTML(o,blur){
+  const date=new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}).replace(".","");
+  return `<div class="hd"><span>BOARDING PASS</span><b>English for business</b></div>
+  <div class="route${blur?" blur":""}"><div class="pt"><small>FROM</small><b>${o.code}</b><i>${o.name}</i></div>
+    <div class="fly"><svg width="22" height="22" viewBox="0 0 24 24" fill="#B08D57"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+    <div class="pt to"><small>TO</small><b>${o.next}</b><i>следующий уровень</i></div></div>
+  <div class="grid${blur?" blur":""}"><div><small>PASSENGER</small><b>${o.passenger}</b></div><div><small>DESTINATION</small><b>${o.city}</b></div>
+    <div><small>SCORE</small><b>${o.score}</b></div><div><small>GATE</small><b>Аудит с Натальей</b></div></div>
+  <div class="perf"></div>
+  <div class="stub">${bars(o.seed)}<div class="who"><span>${date}<br>Наталья Смирнова</span><img src="${C.photos.ava}" alt=""></div></div>`;
+}
+$("#teaserPass").innerHTML=passHTML({code:"B1",name:"Уверенный старт",next:"B2",passenger:"Ваше имя",city:"Дубай",score:"9 / 14",seed:7},true);
+
+/* тест */
+function startTest(){ quiz={i:0,ans:Array(C.questions.length).fill(null)}; if(location.hash==="#q") show("q"); else go("q"); }
+render.q=function(){
+  const q=C.questions[quiz.i], n=C.questions.length, pct=quiz.i/(n-1)*100;
+  $("#qCount").textContent=`Вопрос ${quiz.i+1} из ${n}`;
+  $("#done").style.width=pct+"%"; $("#plane").style.left=pct+"%";
+  $("#stops").innerHTML=LV.map(l=>`<span class="${l===q.lvl?"on":""}">${l}</span>`).join("");
+  $("#qSit").textContent=q.sit.toUpperCase(); $("#qLvl").textContent="LEVEL "+q.lvl;
+  drawQ();
+  $("#qNext").innerHTML=(quiz.i===n-1?"Получить талон":"Дальше")+' <span class="arr">→</span>';
+};
+function drawQ(){
+  const q=C.questions[quiz.i], a=quiz.ans[quiz.i];
+  const gap=q.q.includes("___")?(a!==null?`<span class="gap fill">${q.a[a]}</span>`:'<span class="gap">&nbsp;</span>'):"";
+  $("#qText").innerHTML=q.q.includes("___")?q.q.replace("___",gap):q.q;
+  $("#qOpts").innerHTML=q.a.map((t,k)=>`<button class="opt${a===k?" sel":""}" data-k="${k}"><span class="l">${k+1}</span><span>${t}</span><span class="mark">MY CHOICE</span></button>`).join("");
+  $$("#qOpts .opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  $("#qNext").disabled=a===null;
+}
+function pick(k){ quiz.ans[quiz.i]=k; drawQ(); }
+function nextQ(){ if(quiz.ans[quiz.i]===null)return; if(quiz.i<C.questions.length-1){quiz.i++;render.q();scrollTo(0,0);} else finish(); }
+function prevQ(){ if(quiz.i>0){quiz.i--;render.q();} else go("home"); }
+addEventListener("keydown",e=>{ if(!quiz||!$('[data-s="q"]').classList.contains("on"))return;
+  const n=+e.key; if(n>=1&&n<=C.questions[quiz.i].a.length) pick(n-1); if(e.key==="Enter") nextQ(); });
+function finish(){
+  const right=quiz.ans.filter((a,k)=>a===C.questions[k].ok).length;
+  const lv=[...C.levels].reverse().find(l=>right>=l.min);
+  lastRes={right,lv,ans:[...quiz.ans]}; quiz=null; go("result");
+}
+render.result=function(){
+  const {right,lv,ans}=lastRes, n=C.questions.length, idx=LV.indexOf(lv.code);
+  const name=($("#pName").value.trim()||"Предприниматель");
+  $("#pass").innerHTML=passHTML({code:lv.code,name:lv.name,next:LV[idx+1]||"C2",passenger:name,city:lv.city,score:`${right} / ${n}`,seed:right*31+7});
+  $("#rLead").innerHTML=`${name==="Предприниматель"?"Ваш":name+", ваш"} уровень <em>${lv.code} · ${lv.name}</em>`;
+  $("#rText").textContent=lv.text; $("#rPlan").textContent=lv.plan; $("#rWhen").textContent=lv.when;
+  const sk={}; C.questions.forEach((q,k)=>{ sk[q.sk]=sk[q.sk]||[0,0]; sk[q.sk][1]++; if(ans[k]===q.ok) sk[q.sk][0]++; });
+  $("#books").innerHTML=`<h3>По навыкам</h3>`+Object.keys(C.skills).map((k,i)=>`<div class="book b${i+1}"><div class="fill" data-w="${Math.round(sk[k][0]/sk[k][1]*100)}"></div><span>${C.skills[k].toUpperCase()}</span><b>${sk[k][0]}/${sk[k][1]}</b></div>`).join("");
+  setTimeout(()=>$$("#books .fill").forEach(f=>f.style.width=Math.max(+f.dataset.w,4)+"%"),150);
+  const wrong=C.questions.map((q,k)=>({q,a:ans[k]})).filter(x=>x.a!==x.q.ok);
+  $("#mist").innerHTML=wrong.length?`<h3>Разбор ошибок <em>(${wrong.length})</em></h3>`+wrong.map(({q,a})=>`<details><summary>${q.q.replace("___","…")}</summary><div class="a">Ваш ответ: ${q.a[a]}<br>Верно: <b>${q.a[q.ok]}</b><br>${q.why}</div></details>`).join(""):`<h3>Ни одной ошибки</h3>`;
+};
+function toAudit(){
+  const txt=C.dmText.replace("{code}",lastRes.lv.code);
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Текст скопирован. Вставьте его в сообщение")).catch(()=>toast(txt));
+  setTimeout(()=>window.open(C.dm,"_blank","noopener"),700);
+}
+
+show(location.hash.slice(1)||"home");
+</script>
+</body>
+</html>
