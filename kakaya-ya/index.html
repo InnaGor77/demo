@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>«Какая Я?» · 7 дней с Татьяной Устиновой</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#110809;      /* фон, им же красится шапка Telegram */
+    --deep:#1C0D10;
+    --wine:#3A0F16;
+    --red:#E3192F;        /* главный алый */
+    --red-hot:#FF3B4E;
+    --cream:#F6ECE3;
+    --paper:#FBF5EF;
+    --blush:#F2C6C0;
+    --ink:#1A0B0D;
+    --muted:rgba(246,236,227,.62);
+    --line:rgba(246,236,227,.12);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Manrope", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --neon:"Marck Script", cursive;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--night)}
+  body{color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+  button,input,textarea{font-family:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--red-hot);outline-offset:3px}
+  ::selection{background:var(--red);color:#fff}
+  #app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;overflow-x:clip;background:var(--night)}
+  /* зерно поверх всего, как плёнка */
+  #app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .view{display:none;min-height:100vh}
+  .view.on{display:block;animation:viewIn .55s var(--ease)}
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* неоновый росчерк */
+  .neon{font-family:var(--neon);color:#FFD9DC;font-weight:400;
+    text-shadow:0 0 4px #fff3,0 0 10px var(--red-hot),0 0 22px var(--red),0 0 44px var(--red);
+    animation:flicker 6s infinite}
+  @keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+
+  /* ---------- ГЛАВНАЯ ---------- */
+  .hero{position:relative;padding:22px 22px 30px;overflow:hidden;min-height:540px}
+  .hero::before{content:"";position:absolute;width:520px;height:520px;right:-260px;top:-160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(227,25,47,.55),rgba(227,25,47,0) 65%);filter:blur(10px);animation:breatheGlow 7s ease-in-out infinite}
+  @keyframes breatheGlow{50%{transform:scale(1.12);opacity:.8}}
+  .top{position:relative;display:flex;align-items:center;gap:12px}
+  .ava{width:46px;height:46px;border-radius:50%;padding:2px;background:conic-gradient(var(--red),var(--blush),var(--red));flex:none}
+  .ava div{width:100%;height:100%;border-radius:50%;background:var(--wine);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--cream);border:2px solid var(--night)}
+  .top small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+  .top b{font-weight:600;font-size:15px}
+  .hello{position:relative;margin-top:34px;font-size:15px;color:var(--muted)}
+  .title{position:relative;font-family:var(--serif);font-weight:700;font-size:76px;line-height:.92;letter-spacing:-.02em;margin-top:8px}
+  .title i{display:block;font-weight:500;color:var(--red-hot)}
+  .title .neon{position:absolute;right:4px;bottom:-34px;font-size:46px;transform:rotate(-8deg)}
+  .lead{position:relative;margin-top:54px;font-size:17px;line-height:1.55;max-width:330px;color:rgba(246,236,227,.86)}
+
+  .path{position:relative;margin:26px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .path::before{content:"";position:absolute;left:18px;right:18px;top:50%;height:1px;background:var(--line)}
+  .path::after{content:"";position:absolute;left:18px;top:50%;height:1px;width:var(--fill,0%);background:var(--red);transition:width 1s var(--ease)}
+  .dot{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:16px;background:var(--night);border:1px solid var(--line);color:var(--muted)}
+  .dot.open{background:var(--cream);color:var(--ink);border-color:var(--cream);box-shadow:0 0 0 6px rgba(227,25,47,.25)}
+  .dot.done{background:var(--red);color:#fff;border-color:var(--red)}
+  .dot svg{width:13px;height:13px;opacity:.7}
+
+  /* кнопка-капсула с кругом-стрелкой */
+  .cta{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:28px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--red);color:#fff;font-size:17px;font-weight:600;overflow:hidden;isolation:isolate;transition:transform .2s var(--ease)}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);transform:translateX(-101%);transition:transform .5s var(--ease)}
+  .cta:hover::before,.cta:focus-visible::before{transform:none}
+  .cta:hover,.cta:focus-visible{color:var(--ink)}
+  .cta:active{transform:scale(.97)}
+  .cta .arr{width:50px;height:50px;border-radius:50%;background:var(--night);display:grid;place-items:center;transition:transform .5s var(--ease)}
+  .cta:hover .arr{transform:rotate(-45deg)}
+  .cta .arr svg{width:20px;height:20px;stroke:#fff}
+  .cta.light{background:var(--cream);color:var(--ink)}
+  .cta.light::before{background:var(--red)}
+  .cta.light:hover{color:#fff}
+
+  .section{padding:34px 22px}
+  .h2{font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:500}
+  .h2 i{color:var(--red-hot)}
+  .sub{margin-top:8px;color:var(--muted);font-size:15px}
+
+  .days{margin-top:18px;display:grid;gap:10px}
+  .day-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:rgba(246,236,227,.03)}
+  .day-row .n{font-family:var(--serif);font-size:28px;width:34px;color:var(--muted)}
+  .day-row b{display:block;font-weight:600}
+  .day-row span{font-size:14px;color:var(--muted)}
+  .day-row.open{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .day-row.open .n{color:var(--red)}
+  .day-row.open span{color:#6b5557}
+  .day-row .lock{margin-left:auto;opacity:.5}
+
+  .diary{margin-top:18px;border-radius:24px;background:var(--paper);color:var(--ink);padding:22px}
+  .diary .empty{color:#7a6668;font-size:15px}
+  .entry{padding:12px 0;border-top:1px solid #eadfd8}
+  .entry:first-child{border-top:0;padding-top:0}
+  .entry small{display:block;color:#9a8385;font-size:13px}
+
+  .foot{padding:10px 22px 60px;color:var(--muted);font-size:13px;line-height:1.5}
+
+  /* ---------- ДЕНЬ ---------- */
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(17,8,9,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+  .back svg{width:18px;height:18px;stroke:var(--cream)}
+  .bar .meta{flex:1;font-size:14px;color:var(--muted)}
+  .bar .meta b{color:var(--cream);font-weight:600}
+  .prog{height:3px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--red);transition:width .8s var(--ease)}
+
+  .dayhead{position:relative;padding:34px 22px 10px;overflow:hidden}
+  .dayhead .num{position:absolute;right:-10px;top:-30px;font-family:var(--serif);font-weight:700;font-size:230px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(227,25,47,.45)}
+  .dayhead h1{position:relative;font-family:var(--serif);font-size:54px;line-height:.98;font-weight:700}
+  .dayhead h1 i{font-weight:500;color:var(--red-hot)}
+  .dayhead p{position:relative;margin-top:16px;color:rgba(246,236,227,.82);font-size:16px;max-width:340px}
+
+  .step{margin:18px 14px 0;border-radius:28px;padding:24px 20px;background:var(--deep);border:1px solid var(--line);position:relative}
+  .step.paper{background:var(--paper);color:var(--ink);border-color:transparent}
+  .step .tag{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .step.paper .tag{color:#8b7173}
+  .step .tag em{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:12px}
+  .step .tag .ok{margin-left:auto;opacity:0;transition:opacity .4s;color:var(--red-hot);font-weight:600}
+  .step.done .tag .ok{opacity:1}
+  .step h3{font-family:var(--serif);font-size:26px;line-height:1.15;font-weight:500}
+  .step h3 i{color:var(--red)}
+  .step:not(.paper) h3 i{color:var(--red-hot)}
+  .step p.t{margin-top:8px;font-size:15px;opacity:.82}
+
+  /* голосовое */
+  .voice{margin-top:18px;display:flex;align-items:center;gap:14px}
+  .play{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;box-shadow:0 0 0 0 rgba(227,25,47,.6);transition:transform .2s}
+  .play.on{animation:ping 1.6s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 16px rgba(227,25,47,0)}100%{box-shadow:0 0 0 0 rgba(227,25,47,0)}}
+  .play:active{transform:scale(.93)}
+  .play svg{width:22px;height:22px;fill:#fff}
+  .wave{flex:1;display:flex;align-items:center;gap:3px;height:44px}
+  .wave span{flex:1;border-radius:2px;background:rgba(246,236,227,.25);transition:background .2s}
+  .wave span.p{background:var(--red-hot)}
+  .vtime{font-size:13px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+
+  /* дыхание */
+  .breath{position:relative;height:250px;display:grid;place-items:center;margin-top:10px}
+  .ring{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b78,var(--red) 55%,#8c0b19);box-shadow:0 0 60px rgba(227,25,47,.55);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+  .ring2{position:absolute;width:200px;height:200px;border-radius:50%;border:1px dashed rgba(246,236,227,.2)}
+  .blabel{position:relative;font-family:var(--serif);font-style:italic;font-size:22px;color:#fff;text-align:center;line-height:1.1}
+  .blabel small{display:block;font-family:var(--sans);font-style:normal;font-size:13px;opacity:.8;margin-top:4px}
+  .ghost{display:block;margin:6px auto 0;padding:13px 26px;border-radius:999px;border:1px solid rgba(246,236,227,.35);font-weight:600;font-size:15px;transition:background .3s,color .3s}
+  .ghost:hover{background:var(--cream);color:var(--ink)}
+  .step.paper .ghost{border-color:rgba(26,11,13,.25)}
+  .step.paper .ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* МАК-карты */
+  .deck{position:relative;height:330px;margin-top:16px;perspective:1200px}
+  .card{position:absolute;left:50%;top:10px;width:196px;height:290px;margin-left:-98px;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+  .card .face,.card .backside{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .card .backside{background:var(--red);border:1px solid rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .card .backside::before{content:"";position:absolute;inset:10px;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+    background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.07) 9px 10px)}
+  .card .backside b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--neon);font-weight:400;font-size:40px;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.4)}
+  .card .face{transform:rotateY(180deg);background:var(--cream);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .card .face svg{flex:1;width:100%}
+  .card .face img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+  .card .face div{padding:10px 14px 14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;border-top:1px solid #e3d4cb}
+  .card.flip{transform:translateY(0) rotateY(180deg) !important}
+  .deck.shuffle .card:nth-child(odd){animation:shufL .5s ease-in-out 2}
+  .deck.shuffle .card:nth-child(even){animation:shufR .5s ease-in-out 2}
+  @keyframes shufL{50%{transform:translateX(-70px) rotate(-8deg)}}
+  @keyframes shufR{50%{transform:translateX(70px) rotate(8deg)}}
+  .cardq{display:none;margin-top:24px}
+  .cardq.on{display:block;animation:viewIn .6s var(--ease)}
+  .cardq h4{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.25;text-align:center}
+  .ctalk .msg.t{background:#efe3da;color:var(--ink)}
+  .ctalk .msg.me{white-space:pre-wrap}
+  .ctalk .who{font-size:12px;color:#9a8385;margin:6px 0 -2px 4px}
+  .ctalk textarea{margin-top:4px;min-height:72px}
+  .ctalk .ghost{margin:8px 0 0 auto}
+  .ctalk .typing{background:#efe3da}.ctalk .typing i{background:var(--ink)}
+
+  textarea,.wish input{width:100%;border-radius:18px;border:1px solid rgba(26,11,13,.14);background:#fff;padding:14px 16px;font-size:16px;line-height:1.45;color:var(--ink);resize:none;transition:border-color .3s,box-shadow .3s}
+  .dark textarea{background:rgba(246,236,227,.05);border-color:var(--line);color:var(--cream)}
+  textarea:focus,.wish input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(227,25,47,.15)}
+  textarea{min-height:96px;margin-top:14px}
+
+  .wish{margin-top:14px;display:grid;gap:10px}
+  .wish label{position:relative;display:block}
+  .wish label span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-style:italic;color:var(--red);pointer-events:none}
+  .wish input{padding-left:92px}
+  .allow{margin-top:22px}
+  .allow .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .allow .row p{font-size:15px;max-width:220px}
+  .allow .big{font-family:var(--serif);font-size:54px;line-height:1;color:var(--red)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin-top:14px;
+    background:linear-gradient(90deg,var(--red) var(--v,50%),#e8d9d1 var(--v,50%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 4px 14px rgba(227,25,47,.35)}
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+  .allow .hint{margin-top:10px;font-size:14px;color:#7a6668;min-height:42px}
+
+  .task{margin-top:16px;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+  .task .box{width:28px;height:28px;border-radius:9px;border:1.5px solid rgba(246,236,227,.45);flex:none;display:grid;place-items:center;transition:all .3s var(--ease)}
+  .task .box svg{width:16px;height:16px;stroke:#fff;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .1s}
+  .task.on .box{background:var(--red);border-color:var(--red)}
+  .task.on .box svg{stroke-dashoffset:0}
+  .task.on{border-color:rgba(227,25,47,.6)}
+
+  /* удерживай, чтобы завершить */
+  .hold-wrap{padding:30px 22px 70px;text-align:center}
+  .hold-wrap p{color:var(--muted);font-size:14px;margin-top:12px}
+  .hold{position:relative;width:100%;height:72px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+  .hold i{position:absolute;inset:0;z-index:-1;background:var(--red);transform-origin:left;transform:scaleX(var(--h,0))}
+  .hold.full{color:#fff}
+
+  /* ---------- ИТОГ ---------- */
+  .finish{position:relative;min-height:100vh;padding:40px 22px 60px;background:var(--red);overflow:hidden}
+  .finish::before{content:"";position:absolute;inset:auto -40% -30% -40%;height:70%;background:radial-gradient(ellipse at center,rgba(17,8,9,.55),transparent 70%)}
+  .finish > *{position:relative}
+  .finish .k{font-size:15px;opacity:.85}
+  .finish h1{font-family:var(--serif);font-weight:700;font-size:60px;line-height:.95;margin-top:12px}
+  .finish h1 i{font-weight:500;display:block}
+  .finish .neon{display:block;font-size:40px;margin-top:10px;transform:rotate(-4deg);text-shadow:0 0 6px #fff,0 0 18px #fff8}
+  .sum{margin-top:30px;border-radius:26px;background:var(--paper);color:var(--ink);padding:22px}
+  .sum h3{font-family:var(--serif);font-size:22px;font-weight:500}
+  .sum ul{list-style:none;margin-top:10px}
+  .sum li{padding:10px 0;border-top:1px solid #eadfd8;font-size:15px}
+  .sum li small{display:block;color:#9a8385;font-size:13px}
+  .next{margin-top:14px;border-radius:26px;background:var(--night);padding:22px}
+  .next b{font-family:var(--serif);font-size:22px;font-weight:500;display:block;margin-top:4px}
+  .next .timer{font-family:var(--serif);font-size:38px;margin-top:8px;color:var(--red-hot);font-variant-numeric:tabular-nums}
+  .petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--cream);opacity:.85;animation:fall linear forwards;z-index:3}
+  @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r));opacity:.2}}
+
+  .toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);padding:13px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:all .4s var(--ease);max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* подкаст */
+  .pod{display:flex;gap:16px;align-items:center}
+  .pod-cover{position:relative;width:96px;height:96px;flex:none;border-radius:18px;background:radial-gradient(circle at 30% 20%,#5a1420,var(--night) 75%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .pod-cover .neon{font-size:30px;transform:rotate(-6deg)}
+  .pod-cover b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:16px;margin-top:2px}
+  .pod-cover small{font-size:10px;color:var(--muted);margin-top:4px}
+  .pod-ep{font-size:13px;color:var(--muted)}
+  .speed{padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--cream)}
+  .chap{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+  .chap li{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer;transition:color .3s}
+  .chap li span{color:var(--muted);font-variant-numeric:tabular-nums;width:40px;flex:none}
+  .chap li.now{color:var(--red-hot)}
+  .chap li.now span{color:var(--red-hot)}
+  .demo-note{margin-top:10px;font-size:13px;color:var(--muted)}
+
+  /* разговор */
+  .chat{margin-top:16px;display:flex;flex-direction:column;gap:8px;min-height:60px}
+  .msg{max-width:84%;padding:11px 15px;border-radius:20px;font-size:15px;line-height:1.45;animation:pop .45s var(--ease)}
+  .msg.t{align-self:flex-start;background:rgba(246,236,227,.08);border-bottom-left-radius:6px}
+  .msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  .typing{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;border-radius:20px;background:rgba(246,236,227,.08)}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--cream);opacity:.5;animation:tdot 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tdot{50%{opacity:1;transform:translateY(-3px)}}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .opts button{padding:11px 16px;border-radius:999px;border:1px solid rgba(246,236,227,.3);font-size:15px;font-weight:500;animation:pop .45s var(--ease) backwards;transition:background .25s,color .25s,border-color .25s}
+  .opts button:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+  /* аффирмация */
+  .aff{position:relative;border-radius:22px;padding:30px 22px 26px;background:var(--red);overflow:hidden}
+  .aff::after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+  .aff-t{position:relative;font-family:var(--serif);font-size:30px;line-height:1.15;color:#fff;font-weight:500}
+  .aff-t i{font-weight:700}
+  .aff .neon{position:relative;display:block;text-align:right;font-size:28px;margin-top:12px;text-shadow:0 0 6px #fff,0 0 14px #fff8}
+  .aff.glow{animation:affGlow 1.2s var(--ease)}
+  @keyframes affGlow{40%{box-shadow:0 0 0 10px rgba(227,25,47,.35),0 0 60px rgba(255,59,78,.8)}}
+  .say{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;font-weight:600}
+  .say svg{width:44px;height:44px;transform:rotate(-90deg)}
+  .say circle{fill:none;stroke:var(--line);stroke-width:3}
+  .say #sayRing{stroke:var(--red-hot);stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset .6s var(--ease);stroke-linecap:round}
+
+  /* круг */
+  .circle{margin-top:14px;border-radius:26px;background:var(--paper);color:var(--ink);padding:22px}
+  .circle h3{font-family:var(--serif);font-size:22px;font-weight:500}
+  .circle h3 i{color:var(--red)}
+  .circle > p{font-size:14px;color:#7a6668;margin-top:4px}
+  .circle > small{display:block;font-size:12px;color:#9a8385;margin-top:10px}
+  .cm{display:flex;gap:10px;padding:12px 0;border-top:1px solid #eadfd8;font-size:15px;animation:pop .45s var(--ease)}
+  .cm:first-child{margin-top:12px}
+  .cm b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:500;color:#fff;background:var(--c,#b4223a)}
+  .circle-in{display:flex;gap:8px;margin-top:8px}
+  .circle-in input{flex:1;min-width:0;border-radius:999px;border:1px solid rgba(26,11,13,.15);padding:12px 16px;font-size:15px;color:var(--ink);background:#fff}
+  .circle-in input:focus{outline:none;border-color:var(--red)}
+  .circle-in button{width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+  .circle-in svg{width:18px;height:18px;stroke:#fff}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section class="view on" id="home">
+  <div class="hero">
+    <div class="top">
+      <div class="ava"><div>Т</div></div>
+      <div><b>Татьяна Устинова</b><small>психолог, сексолог · твой кабинет</small></div>
+    </div>
+    <p class="hello" id="hello">Привет! Это твоё место на 7 дней.</p>
+    <h1 class="title">Какая<i>Я?</i><span class="neon">люби себя</span></h1>
+    <p class="lead">Семь дней, чтобы остановиться, услышать свои желания и увидеть свою ценность. Не становиться другой, а проявить ту, кто ты уже есть.</p>
+    <div class="path" id="path"></div>
+    <button class="cta" id="startBtn" onclick="openDay()"><span id="startTxt">Начать день 1</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  </div>
+
+  <div class="section reveal">
+    <h2 class="h2">Твой путь <i>на неделю</i></h2>
+    <p class="sub">Каждое утро открывается новый день. Около 15 минут, в любое время, только для тебя.</p>
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="section reveal">
+    <h2 class="h2">Мой <i>дневник</i></h2>
+    <p class="sub">Здесь собираются твои ответы. Их видишь только ты.</p>
+    <div class="diary" id="diary"></div>
+  </div>
+
+  <p class="foot">Демо одного дня для показа. Тексты и упражнения примерные, их пишет ведущая.</p>
+</section>
+
+<!-- ================= ДЕНЬ 1 ================= -->
+<section class="view" id="day">
+  <div class="bar">
+    <button class="back" onclick="go('home')" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="meta"><b>День 1</b> · сделано <span id="cnt">0</span> из 7<div class="prog"><i id="progBar"></i></div></div>
+  </div>
+
+  <div class="dayhead">
+    <div class="num">1</div>
+    <h1>Остано&shy;виться<br><i>и выдохнуть</i></h1>
+    <p>Сегодня никуда не спешим. Ты просто замечаешь себя: как дышишь, чего хочешь и что тебе сейчас откликается.</p>
+  </div>
+
+  <!-- 1. Подкаст -->
+  <div class="step reveal" data-step="voice">
+    <div class="tag"><em>1</em>Подкаст · 18 минут<span class="ok">✓ сделано</span></div>
+    <div class="pod">
+      <div class="pod-cover"><span class="neon">Love</span><b>доктор</b><small>подкаст</small></div>
+      <div><small class="pod-ep">Выпуск 1</small><h3>Почему мы <i>забываем о себе</i></h3></div>
+    </div>
+    <div class="voice">
+      <button class="play" id="playBtn" onclick="togglePlay()" aria-label="Слушать"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="wave" id="wave"></div>
+    </div>
+    <div class="vtime"><span id="vcur">0:00</span><button class="speed" id="speed" onclick="cycleSpeed()">1×</button><span>18:00</span></div>
+    <ol class="chap" id="chap"></ol>
+    <p class="demo-note">В демо звука нет, здесь будет её запись.</p>
+  </div>
+
+  <!-- 2. Дыхание -->
+  <div class="step reveal" data-step="breath">
+    <div class="tag"><em>2</em>Практика · 1 минута<span class="ok">✓ сделано</span></div>
+    <h3>Подыши <i>вместе с кругом</i></h3>
+    <p class="t">Вдох, пока круг растёт. Выдох, пока он становится меньше. Четыре раза.</p>
+    <div class="breath">
+      <div class="ring2"></div>
+      <div class="ring" id="ring"></div>
+      <div class="blabel" id="blabel">Готова?<small>нажми «начать»</small></div>
+    </div>
+    <button class="ghost" id="bBtn" onclick="toggleBreath()">Начать</button>
+  </div>
+
+  <!-- 3. Разговор -->
+  <div class="step reveal" data-step="talk">
+    <div class="tag"><em>3</em>Разговор с Татьяной<span class="ok">✓ сделано</span></div>
+    <h3>Честно, <i>как на тренинге</i></h3>
+    <div class="chat" id="chat"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <!-- 4. МАК-карта -->
+  <div class="step paper reveal" data-step="card">
+    <div class="tag"><em>4</em>Метафорическая карта<span class="ok">✓ сделано</span></div>
+    <h3>Вытяни <i>карту дня</i></h3>
+    <p class="t">Не думай, просто нажми. Первое, что ты увидишь на карте, и есть ответ.</p>
+    <div class="deck" id="deck"></div>
+    <button class="ghost" id="drawBtn" onclick="drawCard()">Перемешать и вытянуть</button>
+    <div class="cardq" id="cardq">
+      <h4 id="cardQ"></h4>
+      <textarea id="cardNote" placeholder="Что ты видишь? Что эта карта говорит про тебя сегодня…"></textarea>
+      <button class="ghost" id="shareCard" onclick="cardTalk()" style="margin-top:14px">Поделиться с Татьяной</button>
+      <div class="chat ctalk" id="ctalk"></div>
+    </div>
+  </div>
+
+  <!-- 4. Желания -->
+  <div class="step paper reveal" data-step="wish">
+    <div class="tag"><em>5</em>Письменная практика<span class="ok">✓ сделано</span></div>
+    <h3>Три желания, <i>без «но»</i></h3>
+    <p class="t">Допиши фразы. Не выбирай правильные, пиши то, что приходит первым.</p>
+    <div class="wish">
+      <label><span>Я хочу</span><input id="w1" placeholder="…"></label>
+      <label><span>Я хочу</span><input id="w2" placeholder="…"></label>
+      <label><span>Я хочу</span><input id="w3" placeholder="…"></label>
+    </div>
+    <div class="allow">
+      <div class="row"><p>Насколько ты разрешаешь себе этого хотеть?</p><div class="big" id="allowV">5</div></div>
+      <input type="range" min="0" max="10" value="5" id="allow">
+      <p class="hint" id="allowHint"></p>
+    </div>
+  </div>
+
+  <!-- 6. Аффирмация -->
+  <div class="step reveal" data-step="aff">
+    <div class="tag"><em>6</em>Аффирмация дня<span class="ok">✓ сделано</span></div>
+    <div class="aff" id="aff">
+      <p class="aff-t">Я имею право <i>хотеть.</i> Мои желания важны, и я слышу их.</p>
+      <span class="neon">Love доктор</span>
+    </div>
+    <button class="say" id="say" onclick="sayAff()"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="sayRing" cx="22" cy="22" r="19"/></svg><span id="sayTxt">Скажи вслух и нажми · 0 из 3</span></button>
+  </div>
+
+  <!-- 7. Задание -->
+  <div class="step reveal dark" data-step="task">
+    <div class="tag"><em>7</em>Задание до вечера<span class="ok">✓ сделано</span></div>
+    <h3>Сделай одну вещь <i>только для себя</i></h3>
+    <p class="t">Маленькую: кофе в тишине, красивое бельё под обычную одежду, прогулку без телефона. И не объясняй её никому.</p>
+    <button class="task" id="task" onclick="toggleTask()"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>Я сделала это для себя сегодня</span></button>
+  </div>
+
+  <div class="hold-wrap">
+    <button class="hold" id="hold"><i></i><span id="holdTxt">Удерживай, чтобы завершить день</span></button>
+    <p>Можно завершить, даже если сделала не всё.</p>
+  </div>
+</section>
+
+<!-- ================= ИТОГ ================= -->
+<section class="view" id="finish">
+  <div class="finish" id="finishBox">
+    <p class="k">День 1 из 7 пройден</p>
+    <h1>Ты оста&shy;новилась.<i>Это уже много.</i></h1>
+    <span class="neon">я выбираю себя</span>
+    <div class="sum">
+      <h3>Что ты сегодня узнала о себе</h3>
+      <ul id="sumList"></ul>
+    </div>
+    <div class="circle">
+      <h3>Круг <i>этого потока</i></h3>
+      <p>Девочки делятся одной фразой: что они поняли сегодня. Без имён.</p>
+      <div id="circle"></div>
+      <div class="circle-in"><input id="circleIn" maxlength="140" placeholder="Твоя фраза…"><button onclick="addCircle()" aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <small>В демо это примеры. В настоящем потоке здесь фразы участниц.</small>
+    </div>
+    <div class="next">
+      <span style="color:var(--muted);font-size:14px">Откроется через</span>
+      <div class="timer" id="timer">00:00:00</div>
+      <b>День 2 · Услышать свои желания</b>
+    </div>
+    <button class="cta light" onclick="sendResult()"><span>Отправить итог Татьяне</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="ghost" style="margin-top:14px;color:#fff;border-color:rgba(255,255,255,.5)" onclick="go('home')">В мой кабинет</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ================= ВСЁ СОДЕРЖИМОЕ ЗДЕСЬ ================= */
+const CONFIG = {
+  days: [
+    { t: "Остановиться", s: "подкаст, разговор, карта и аффирмация" },
+    { t: "Услышать свои желания", s: "чего хочу я, а не от меня" },
+    { t: "Увидеть свою ценность", s: "письмо себе и карта ресурса" },
+    { t: "Почувствовать тело", s: "практика присутствия" },
+    { t: "Женственность", s: "какая она у меня" },
+    { t: "Новые грани", s: "роли, маски, свобода" },
+    { t: "Проявиться", s: "какая Я на самом деле" }
+  ],
+  openDays: 1,
+  // карты нарисованы кодом для демо; в настоящем продукте — авторская колода
+  cards: [
+    { img: "cards/dver.webp", n: "Дверь",   q: "Куда тебя зовёт эта дверь? Что за ней тебя ждёт?", f: ["Ты на пороге. Что тебя пока держит по эту сторону?", "Представь, что ты уже шагнула. Что ты чувствуешь в теле прямо сейчас?"] },
+    { img: "cards/luna.webp", n: "Луна",    q: "Что в тебе живёт тихо, в тени, и ждёт, когда его заметят?", f: ["Что из этого ты давно никому не показывала?", "Если бы это «спрятанное» могло сказать тебе одну фразу, какой бы она была?"] },
+    { img: "cards/ogon.webp", n: "Огонь",   q: "Что сегодня тебя зажигает? А что гасит?", f: ["Когда ты последний раз горела по-настоящему? Где это было?", "Кто или что гасит твой огонь чаще всего?"] },
+    { img: "cards/volna.webp", n: "Волна",   q: "Какое чувство накрывает тебя чаще всего? Ты плывёшь или сопротивляешься?", f: ["Ты на этой карте держишься или отпускаешь себя?", "Что тебе нужно, чтобы довериться и перестать грести против волны?"] },
+    { img: "cards/klyuch.webp", n: "Ключ",    q: "К чему в своей жизни ты уже держишь ключ, но не открываешь?", f: ["Что ты бы открыла первым, если бы точно знала, что тебе можно?", "Кто когда-то сказал тебе, что этот ключ брать нельзя?"] },
+    { img: "cards/zerkalo.webp", n: "Зеркало", q: "Кого ты видишь в отражении? Что тебе хочется ей сказать?", f: ["Чем ты отличаешься от той, в отражении? А что у вас общего?", "Что ей нужно, чтобы выйти из зеркала в твою жизнь?"] },
+    { img: "cards/tsvetok.webp", n: "Цветок",  q: "Что в тебе сейчас распускается?", f: ["Что в тебе раскрывается прямо сейчас, хоть немного?", "Что этому цветку нужно, чтобы расти дальше: свет, тишина, чьё-то внимание?"] }
+  ]
+};
+
+const ART = {
+  "Дверь":`<circle cx="100" cy="112" r="58" fill="#E3192F" opacity=".14"/><path d="M68 196V108a32 32 0 0 1 64 0v88" stroke="#3A0F16" stroke-width="2" fill="none"/><path d="M80 196v-84a20 20 0 0 1 40 0v84" fill="#E3192F"/><circle cx="111" cy="160" r="2.6" fill="#F6ECE3"/><path d="M60 196h80" stroke="#3A0F16" stroke-width="2"/><path d="M100 70v-22M78 76l-9-18M122 76l9-18" stroke="#E3192F" stroke-width="1.6" stroke-linecap="round"/>`,
+  "Луна":`<circle cx="104" cy="112" r="50" fill="#E3192F"/><circle cx="124" cy="98" r="46" fill="#F6ECE3"/><circle cx="56" cy="62" r="2.4" fill="#3A0F16"/><circle cx="150" cy="170" r="2" fill="#3A0F16"/><circle cx="66" cy="180" r="1.6" fill="#3A0F16"/><path d="M150 54l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#3A0F16"/>`,
+  "Огонь":`<path d="M100 44c18 30 46 46 46 90a46 46 0 0 1-92 0c0-24 14-36 22-50 4 14 10 22 18 26-2-28 0-46 6-66z" fill="#E3192F"/><path d="M100 120c10 14 20 20 20 36a20 20 0 0 1-40 0c0-12 8-20 20-36z" fill="#F6ECE3"/><path d="M56 196h88" stroke="#3A0F16" stroke-width="2"/>`,
+  "Волна":`<circle cx="100" cy="100" r="40" fill="#E3192F"/><path d="M30 140c18-14 34-14 52 0s34 14 52 0 34-14 36 0" stroke="#3A0F16" stroke-width="2.2" fill="none"/><path d="M30 158c18-14 34-14 52 0s34 14 52 0 34-14 36 0" stroke="#E3192F" stroke-width="2.2" fill="none"/><path d="M30 176c18-14 34-14 52 0s34 14 52 0 34-14 36 0" stroke="#3A0F16" stroke-width="2.2" fill="none"/><rect x="20" y="128" width="160" height="12" fill="#F6ECE3"/>`,
+  "Ключ":`<circle cx="100" cy="74" r="28" fill="#E3192F"/><circle cx="100" cy="74" r="11" fill="#F6ECE3"/><path d="M100 102v92M100 160h20M100 178h14" stroke="#3A0F16" stroke-width="5" stroke-linecap="round"/><path d="M62 40l8 8M138 40l-8 8" stroke="#E3192F" stroke-width="1.6" stroke-linecap="round"/>`,
+  "Зеркало":`<ellipse cx="100" cy="108" rx="46" ry="64" fill="none" stroke="#3A0F16" stroke-width="2.2"/><ellipse cx="100" cy="108" rx="38" ry="56" fill="#E3192F" opacity=".16"/><circle cx="100" cy="92" r="15" fill="#E3192F"/><path d="M70 152c4-24 16-36 30-36s26 12 30 36" fill="#E3192F"/><path d="M100 172v24M84 196h32" stroke="#3A0F16" stroke-width="2.2"/>`,
+  "Цветок":`<g transform="translate(100 96)" fill="#E3192F">${[0,60,120,180,240,300].map(r=>`<ellipse rx="14" ry="32" cy="-26" transform="rotate(${r})" opacity=".9"/>`).join("")}</g><circle cx="100" cy="96" r="12" fill="#F6ECE3" stroke="#3A0F16" stroke-width="2"/><path d="M100 128v68M100 170c-14-2-24-12-26-26M100 160c12-2 20-10 22-22" stroke="#3A0F16" stroke-width="2" fill="none"/>`
+};
+
+/* ================= ЛОГИКА ================= */
+const tg = window.Telegram && window.Telegram.WebApp;
+const inTg = tg && tg.platform && tg.platform !== "unknown";
+if (inTg){ tg.ready(); tg.expand(); try{tg.setHeaderColor("#110809");tg.setBackgroundColor("#110809");}catch(e){} }
+const KEY = "kakaya-ya-demo";
+/* память: если браузер не даёт сохранять (просмотр файла, приватный режим), работаем без неё */
+let store=null; try{ store=window.localStorage; store.setItem("__t","1"); store.removeItem("__t"); }catch(e){ store=null; }
+let S={}; try{ S=JSON.parse((store&&store.getItem(KEY))||"{}")||{}; }catch(e){ S={}; }
+S.steps = S.steps || {};
+function save(){ try{ store && store.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const $ = id => document.getElementById(id);
+function haptic(t="light"){ try{ tg.HapticFeedback.impactOccurred(t); }catch(e){} }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); }
+
+const name = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
+if (name) $("hello").textContent = `Привет, ${name}! Это твоё место на 7 дней.`;
+
+const lock = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+
+function renderHome(){
+  const done = !!S.finished;
+  $("path").innerHTML = CONFIG.days.map((d,i)=>{
+    const cls = i===0 ? (done?"done":"open") : "";
+    return `<div class="dot ${cls}">${i===0 ? (done?"✓":"1") : lock}</div>`;
+  }).join("");
+  $("path").style.setProperty("--fill", done ? "15%" : "0%");
+  $("startTxt").textContent = done ? "Пересмотреть день 1" : (Object.keys(S.steps).length ? "Продолжить день 1" : "Начать день 1");
+  $("days").innerHTML = CONFIG.days.map((d,i)=>`
+    <div class="day-row ${i<CONFIG.openDays?"open":""}" ${i<CONFIG.openDays?'onclick="openDay()" style="cursor:pointer"':''}>
+      <div class="n">${i+1}</div><div><b>${d.t}</b><span>${i<CONFIG.openDays ? d.s : "откроется "+(i===1?"завтра":"через "+i+" "+(i<5?"дня":"дней"))}</span></div>
+      ${i>=CONFIG.openDays?`<span class="lock">${lock.replace('<svg','<svg width="18" height="18"')}</span>`:""}
+    </div>`).join("");
+  const e = [];
+  if (S.card) e.push(`<div class="entry"><small>Карта дня · ${S.card}</small>${esc(S.cardNote)||"<i>без записи</i>"}</div>`);
+  const w = (S.wishes||[]).filter(Boolean);
+  if (w.length) e.push(`<div class="entry"><small>Мои желания · разрешаю себе на ${S.allow}/10</small>${w.map(x=>"Я хочу "+esc(x)).join("<br>")}</div>`);
+  $("diary").innerHTML = e.length ? e.join("") : `<p class="empty">Пока пусто. После первого дня здесь появятся твоя карта и твои желания.</p>`;
+}
+function esc(s){ return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function go(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $(id).classList.add("on"); window.scrollTo(0,0);
+  if (id==="home") renderHome();
+  observe();
+}
+function openDay(){ haptic(); go("day"); }
+
+function mark(step){
+  if (S.steps[step]) return;
+  S.steps[step] = 1; save(); haptic("medium");
+  document.querySelector(`[data-step="${step}"]`).classList.add("done");
+  updProg();
+}
+function updProg(){
+  const n = Object.keys(S.steps).length;
+  $("cnt").textContent = n; $("progBar").style.width = (n/7*100)+"%";
+  Object.keys(S.steps).forEach(k=>{ const el=document.querySelector(`[data-step="${k}"]`); el && el.classList.add("done"); });
+}
+
+/* подкаст (демо: без звука, время идёт быстрее, чтобы показать) */
+const POD_LEN=1080;
+const CHAPTERS=[[0,"Почему «потом» не наступает"],[240,"Где теряется женщина в роли мамы и жены"],[540,"Остановка — это не лень"],[840,"Что ты сделаешь сегодня"]];
+const BARS = 34; $("wave").innerHTML = Array.from({length:BARS},(_,i)=>`<span style="height:${18+Math.abs(Math.sin(i*1.7)*60+Math.cos(i*.6)*22)}%"></span>`).join("");
+$("chap").innerHTML=CHAPTERS.map(([s,t],k)=>`<li data-s="${s}"><span>${fmt(s)}</span>${t}</li>`).join("");
+[...$("chap").children].forEach(li=>li.onclick=()=>{ vSec=+li.dataset.s; drawPod(); if(!vT) togglePlay(); });
+let vT=null, vSec=0, spd=1;
+function fmt(s){ return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+function cycleSpeed(){ spd = spd===1?1.5:spd===1.5?2:1; $("speed").textContent=spd+"×"; haptic(); }
+function drawPod(){
+  $("vcur").textContent=fmt(vSec);
+  const p=Math.round(vSec/POD_LEN*BARS); [...$("wave").children].forEach((s,i)=>s.classList.toggle("p",i<p));
+  let cur=0; CHAPTERS.forEach(([s],k)=>{ if(vSec>=s) cur=k; });
+  [...$("chap").children].forEach((li,k)=>li.classList.toggle("now",k===cur));
+}
+function togglePlay(){
+  const b=$("playBtn");
+  if (vT){ clearInterval(vT); vT=null; b.classList.remove("on"); $("playIco").innerHTML='<path d="M8 5v14l11-7z"/>'; return; }
+  b.classList.add("on"); $("playIco").innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; haptic();
+  vT=setInterval(()=>{ vSec+=Math.round(6*spd); if(vSec>=POD_LEN){vSec=POD_LEN;togglePlay();}
+    drawPod(); if (vSec>=60) mark("voice");
+  },1000/6);
+}
+drawPod();
+
+/* разговор */
+const TALK=[
+  { t:["Привет! Я Татьяна, ваша Love доктор ❤️","Как ты себя чувствуешь прямо сейчас? Только честно."],
+    o:[["Устала","Спасибо, что сказала. Усталость — это сигнал, а не слабость. Сегодня мы как раз про это."],
+       ["Спокойно","Как хорошо. Тогда тебе будет легко услышать себя сегодня."],
+       ["Сама не знаю","Это очень частый ответ. Мы так привыкли думать о других, что не слышим себя. Будем учиться."]] },
+  { t:["А когда ты последний раз делала что-то только для себя? Не для детей, не для мужа, не для работы."],
+    o:[["На этой неделе","Ты молодец. Значит, у тебя уже есть эта привычка, будем её беречь."],
+       ["Давно","Понимаю. За семь дней мы это поменяем, обещаю."],
+       ["Не помню","Вот поэтому мы и начинаем с остановки. Это не страшно, это точка старта."]] },
+  { t:["Запомни своё ощущение. А теперь давай вытянем карту 👇"], o:[] }
+];
+let talkI=0;
+function talkStep(){
+  const st=TALK[talkI]; if(!st) return;
+  $("opts").innerHTML="";
+  let d=0;
+  st.t.forEach(txt=>{ d+=900; typingThen(d, ()=>addMsg("t",txt)); d+=300; });
+  setTimeout(()=>{
+    if(!st.o.length){ mark("talk"); S.talkDone=1; save(); return; }
+    $("opts").innerHTML=st.o.map((o,k)=>`<button style="animation-delay:${k*.08}s" data-k="${k}">${o[0]}</button>`).join("");
+    [...$("opts").children].forEach(b=>b.onclick=()=>{
+      const o=st.o[+b.dataset.k]; haptic(); $("opts").innerHTML="";
+      addMsg("me",o[0]); (S.talk=S.talk||[]).push(o[0]); save();
+      typingThen(900,()=>{ addMsg("t",o[1]); talkI++; setTimeout(talkStep,500); });
+    });
+  }, d+200);
+}
+function typingThen(ms,fn){ setTimeout(()=>{ const ty=document.createElement("div"); ty.className="typing"; ty.innerHTML="<i></i><i></i><i></i>"; $("chat").appendChild(ty); setTimeout(()=>{ ty.remove(); fn(); },650); }, Math.max(ms-650,0)); }
+function addMsg(who,txt){ const m=document.createElement("div"); m.className="msg "+who; m.textContent=txt; $("chat").appendChild(m); }
+let talkStarted=false;
+new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting && !talkStarted){ talkStarted=true; talkStep(); o.disconnect(); } }),{threshold:.5}).observe(document.querySelector('[data-step="talk"]'));
+
+/* аффирмация */
+let said=0;
+function sayAff(){
+  if(said>=3){ said=0; }
+  said++; haptic("medium");
+  $("sayRing").style.strokeDashoffset=119.4*(1-said/3);
+  $("sayTxt").textContent= said<3 ? `Ещё раз, громче · ${said} из 3` : "Ты сказала это себе. Запомни.";
+  const a=$("aff"); a.classList.remove("glow"); void a.offsetWidth; a.classList.add("glow");
+  if(said===3){ mark("aff"); haptic("heavy"); }
+}
+
+/* круг */
+const CIRCLE=[["А","#b4223a","Поняла, что давно ничего не хотела. Просто жила."],["М","#7a1a2a","Вытянула карту «Зеркало» и заплакала. В хорошем смысле."],["О","#d4475a","Буду пить кофе одна, в тишине. Это мой час."]];
+function renderCircle(){
+  const mine=(S.circle||[]).map(t=>["Я","#E3192F",t]);
+  $("circle").innerHTML=[...CIRCLE,...mine].map(([l,c,t])=>`<div class="cm"><b style="--c:${c}">${l}</b><span>${esc(t)}</span></div>`).join("");
+}
+function addCircle(){ const v=$("circleIn").value.trim(); if(!v) return; (S.circle=S.circle||[]).push(v); save(); $("circleIn").value=""; renderCircle(); haptic("medium"); toast("Твоя фраза в круге"); }
+$("circleIn").addEventListener("keydown",e=>{ if(e.key==="Enter") addCircle(); });
+renderCircle();
+
+/* дыхание */
+let bRun=false, bTimers=[];
+function toggleBreath(){
+  if (bRun){ stopBreath(); return; }
+  bRun=true; $("bBtn").textContent="Остановить"; haptic();
+  let cycle=0;
+  const ring=$("ring"), lab=$("blabel");
+  const phase=()=>{
+    if(!bRun) return;
+    if(cycle>=4){ stopBreath(true); return; }
+    cycle++;
+    ring.style.transitionDuration="4s"; ring.style.transform="scale(1.6)"; lab.innerHTML=`вдох<small>${cycle} из 4</small>`;
+    bTimers.push(setTimeout(()=>{ lab.innerHTML=`пауза<small>${cycle} из 4</small>`; },4000));
+    bTimers.push(setTimeout(()=>{ ring.style.transitionDuration="6s"; ring.style.transform="scale(1)"; lab.innerHTML=`выдох<small>${cycle} из 4</small>`; haptic("soft"); },6000));
+    bTimers.push(setTimeout(phase,12000));
+  };
+  phase();
+}
+function stopBreath(fin){
+  bRun=false; bTimers.forEach(clearTimeout); bTimers=[];
+  $("ring").style.transitionDuration="1s"; $("ring").style.transform="scale(1)";
+  $("bBtn").textContent= fin ? "Ещё раз" : "Начать";
+  $("blabel").innerHTML = fin ? "Ты здесь.<small>отлично</small>" : "Готова?<small>нажми «начать»</small>";
+  if (fin) mark("breath");
+}
+
+/* карты */
+function buildDeck(){
+  $("deck").innerHTML = CONFIG.cards.map((c,i)=>`
+    <div class="card" style="transform:translateY(${i*-2}px) rotate(${(i-3)*1.6}deg);z-index:${i}">
+      <div class="backside"><b>Какая Я?</b></div>
+      <div class="face">${c.img?`<img src="${c.img}" alt="${c.n}" onerror="this.outerHTML=ART_SVG('${c.n}')">`:ART_SVG(c.n)}<div>${c.n}</div></div>
+    </div>`).join("");
+}
+function ART_SVG(n){ return `<svg viewBox="0 0 200 220">${ART[n]}</svg>`; }
+function drawCard(){
+  buildDeck(); $("cardq").classList.remove("on"); $("ctalk").innerHTML=""; $("shareCard").style.display=""; $("cardNote").readOnly=false; $("cardNote").value=""; S.cardNote="";
+  const deck=$("deck"); deck.classList.add("shuffle"); haptic("medium");
+  $("drawBtn").disabled=true;
+  setTimeout(()=>{
+    deck.classList.remove("shuffle");
+    const i=Math.floor(Math.random()*CONFIG.cards.length);
+    const cards=[...deck.children];
+    cards.forEach((c,k)=>{ if(k!==i){ c.style.opacity=".0"; c.style.transition="opacity .5s"; } });
+    cards[i].style.zIndex=99; cards[i].classList.add("flip"); haptic("heavy");
+    S.card=CONFIG.cards[i].n; save();
+    $("cardQ").textContent=CONFIG.cards[i].q;
+    setTimeout(()=>{ $("cardq").classList.add("on"); $("drawBtn").disabled=false; $("drawBtn").textContent="Вытянуть другую"; },700);
+    mark("card");
+  },1100);
+}
+$("cardNote").addEventListener("input",e=>{ S.cardNote=e.target.value; save(); });
+/* после карты: вопросы от ведущей, как на тренинге */
+let curCard=null;
+function cardTalk(){
+  const v=$("cardNote").value.trim();
+  if(!v){ $("cardNote").focus(); toast("Напиши хоть пару слов, что ты видишь"); return; }
+  $("shareCard").style.display="none"; $("cardNote").readOnly=true;
+  const c=CONFIG.cards.find(x=>x.n===S.card); S.cardTalk=[]; save();
+  const box=$("ctalk"); box.innerHTML="";
+  const ask=k=>{
+    if(k>=c.f.length){ ctTyping(()=>ctMsg("t","Спасибо, что была честной. Сохрани это в себе, завтра мы к этому вернёмся ❤️")); return; }
+    ctTyping(()=>{
+      if(k===0) box.insertAdjacentHTML("beforeend",'<div class="who">Татьяна</div>');
+      ctMsg("t",c.f[k]);
+      const ta=document.createElement("textarea"); ta.placeholder="Твой ответ…";
+      const b=document.createElement("button"); b.className="ghost"; b.textContent="Ответить";
+      b.onclick=()=>{ const a=ta.value.trim(); if(!a){ta.focus();return;} ta.remove(); b.remove(); ctMsg("me",a); S.cardTalk.push([c.f[k],a]); save(); haptic(); ask(k+1); };
+      box.append(ta,b);
+    });
+  };
+  haptic("medium"); ask(0);
+}
+function ctMsg(w,t){ const m=document.createElement("div"); m.className="msg "+w; m.textContent=t; $("ctalk").appendChild(m); }
+function ctTyping(fn){ const ty=document.createElement("div"); ty.className="typing"; ty.innerHTML="<i></i><i></i><i></i>"; $("ctalk").appendChild(ty); setTimeout(()=>{ ty.remove(); fn(); },1100); }
+
+/* желания */
+const hints=["Ноль тоже честный ответ. Завтра поговорим, откуда он.","Ноль тоже честный ответ. Завтра поговорим, откуда он.","Хотеть пока страшно. Это нормально, мы как раз про это.","Хотеть пока страшно. Это нормально, мы как раз про это.","Ты на середине: желание есть, разрешения пока мало.","Ты на середине: желание есть, разрешения пока мало.","Ты на середине: желание есть, разрешения пока мало.","Ты уже разрешаешь себе многое. Заметь, как это ощущается.","Ты уже разрешаешь себе многое. Заметь, как это ощущается.","Вот она, проявленность. Запомни это чувство.","Вот она, проявленность. Запомни это чувство."];
+function updAllow(){ const v=+$("allow").value; $("allowV").textContent=v; $("allow").style.setProperty("--v",v*10+"%"); $("allowHint").textContent=hints[v]; S.allow=v; save(); }
+$("allow").addEventListener("input",()=>{ updAllow(); haptic("soft"); });
+["w1","w2","w3"].forEach((id,k)=>$(id).addEventListener("input",()=>{
+  S.wishes=["w1","w2","w3"].map(x=>$(x).value); save();
+  if (S.wishes.filter(x=>x.trim()).length>=1) mark("wish");
+}));
+
+/* задание */
+function toggleTask(){ const t=$("task"); t.classList.toggle("on"); S.task=t.classList.contains("on"); save(); if(S.task) mark("task"); haptic("medium"); }
+
+/* удержание */
+(function(){
+  const b=$("hold"); let raf=null, start=0; const DUR=1300;
+  const tick=t=>{ const p=Math.min((t-start)/DUR,1); b.style.setProperty("--h",p); if(p>=1){ b.classList.add("full"); haptic("heavy"); finish(); return; } raf=requestAnimationFrame(tick); };
+  const down=e=>{ e.preventDefault(); start=performance.now(); raf=requestAnimationFrame(tick); $("holdTxt").textContent="Держи…"; };
+  const up=()=>{ if(!raf) return; cancelAnimationFrame(raf); raf=null; if(!b.classList.contains("full")){ b.style.setProperty("--h",0); $("holdTxt").textContent="Удерживай, чтобы завершить день"; } };
+  b.addEventListener("pointerdown",down); ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,up));
+  b.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ if(!raf) down(e);} });
+  b.addEventListener("keyup",up);
+})();
+
+function finish(){
+  S.finished=true; save();
+  const li=[];
+  li.push(`<li><small>Практик сделано</small>${Object.keys(S.steps).length} из 7</li>`);
+  if (S.card) li.push(`<li><small>Твоя карта</small>${S.card}${S.cardNote?" — «"+esc(S.cardNote)+"»":""}</li>`);
+  const w=(S.wishes||[]).filter(x=>x&&x.trim());
+  if (w.length) li.push(`<li><small>Ты хочешь</small>${w.map(esc).join(", ")}</li>`);
+  if (S.allow!=null) li.push(`<li><small>Разрешаешь себе</small>${S.allow} из 10</li>`);
+  $("sumList").innerHTML=li.join("");
+  setTimeout(()=>{ go("finish"); petals(); const h=$("hold"); h.classList.remove("full"); h.style.setProperty("--h",0); $("holdTxt").textContent="Удерживай, чтобы завершить день"; },350);
+}
+function petals(){
+  const box=$("finishBox");
+  for(let i=0;i<26;i++){ const p=document.createElement("span"); p.className="petal";
+    p.style.left=Math.random()*100+"%"; p.style.setProperty("--x",(Math.random()*120-60)+"px"); p.style.setProperty("--r",(Math.random()*720)+"deg");
+    p.style.animationDuration=(3+Math.random()*3)+"s"; p.style.animationDelay=(Math.random()*1.2)+"s"; box.appendChild(p); setTimeout(()=>p.remove(),7000); }
+}
+setInterval(()=>{ const n=new Date(), m=new Date(n); m.setHours(24,0,0,0); let s=Math.floor((m-n)/1000);
+  $("timer").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":"); },1000);
+function sendResult(){ haptic("medium"); toast("В демо не отправляется. В настоящем — итог уйдёт Татьяне в Telegram"); }
+
+/* появление при прокрутке */
+let io;
+function observe(){
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')); return; }
+  io && io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll(".view.on .reveal:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* восстановить сохранённое */
+buildDeck();
+if (S.cardNote) $("cardNote").value=S.cardNote;
+(S.wishes||[]).forEach((v,k)=>{ $("w"+(k+1)).value=v||""; });
+if (S.allow!=null) $("allow").value=S.allow;
+updAllow();
+if (S.task) $("task").classList.add("on");
+updProg(); renderHome(); observe();
+</script>
+</body>
+</html>
