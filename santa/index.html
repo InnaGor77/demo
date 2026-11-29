@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайный Санта — образец</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7EFE5; --cream2:#EFE3D3; --red:#B23A3A; --red2:#8E2A2C;
+  --pine:#2F5D50; --gold:#D8A657; --cocoa:#4A3B33; --night:#1F2C47; --night2:#2E3F5F;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-variant-numeric:lining-nums;background:var(--night);color:var(--cocoa);font-family:var(--sans);font-size:16px;line-height:1.5}
+body{overflow-x:clip;min-height:100vh;max-width:480px;margin:0 auto;position:relative;box-shadow:0 0 80px rgba(0,0,0,.4)}
+.cta{max-width:448px;margin:0 auto}
+.demo{white-space:nowrap}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- Главная ---------- */
+.hero{position:relative;height:calc(min(178vw,854px) + 60px);background:#2E3F5F url(img/hero.webp) center 60px/100% auto no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,52,.55) 0%,rgba(20,30,52,0) 45%,rgba(247,239,229,0) 80%,var(--cream) 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.glow{position:absolute;left:33%;top:71%;width:46%;height:16%;transform:translate(-50%,-50%);z-index:1;
+  background:radial-gradient(ellipse at center,rgba(255,206,120,.75),rgba(255,180,80,.25) 45%,transparent 70%);
+  mix-blend-mode:screen;animation:flick 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes flick{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:.7}}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE1A3;box-shadow:0 0 8px 2px rgba(255,200,110,.8);z-index:2;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-120px)}}
+.hero-text{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top));z-index:3;text-align:center;color:var(--cream);padding:0 24px}
+.kicker{font-size:12px;letter-spacing:.04em;opacity:.8}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:.9;margin:8px 0 14px;text-shadow:0 4px 24px rgba(10,16,30,.45)}
+.hero h1 i{font-size:72px}
+.hero h1 i{font-weight:500;color:var(--gold)}
+.lead{font-size:15px;opacity:.9;max-width:300px;margin:0 auto}
+
+.timer{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.tcell{text-align:center}
+.flip{position:relative;width:56px;height:64px;perspective:300px}
+.flip span{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;
+  background:rgba(247,239,229,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(247,239,229,.22);font-family:var(--serif);font-size:36px;font-weight:600;color:var(--cream)}
+.flip.go span{animation:flipIn .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flipIn{from{transform:rotateX(-90deg);opacity:.3}to{transform:rotateX(0);opacity:1}}
+.tlab{font-size:11px;color:rgba(247,239,229,.75);margin-top:4px}
+
+.sheet{position:relative;z-index:4;background:var(--cream);margin-top:-28px;border-radius:28px 28px 0 0;padding:28px 20px 120px}
+.status{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 24px rgba(74,59,51,.08)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 0 rgba(216,166,87,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(216,166,87,0)}100%{box-shadow:0 0 0 0 rgba(216,166,87,0)}}
+.status b{font-weight:600}
+.status small{display:block;font-size:13px;color:#7d6c62}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 28px}
+.stat{background:var(--cream2);border-radius:18px;padding:16px}
+.stat .n{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;color:var(--red)}
+.stat .l{font-size:13px;margin-top:4px}
+h2{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.05;margin-bottom:16px}
+h2 i{font-weight:500;color:var(--red)}
+.steps{list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pine);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:600}
+.steps p{font-size:15px}.steps p b{display:block;font-weight:600}
+.fox-row{display:flex;align-items:flex-end;gap:12px;margin-top:28px;background:var(--pine);color:var(--cream);border-radius:24px;padding:20px 16px 0 20px;overflow:hidden}
+.fox-row p{flex:1;padding-bottom:20px;font-size:15px}
+.fox-row p b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;line-height:1.1;margin-bottom:6px;color:var(--gold)}
+.fox-row img{width:120px;flex:none;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+
+.cta{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;height:56px;border-radius:18px;background:var(--red);color:var(--cream);font-weight:600;font-size:16px;box-shadow:0 10px 30px rgba(142,42,44,.35);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.tg .cta{display:none}
+
+/* ---------- Анкета ---------- */
+.form-top{background:var(--pine);color:var(--cream);padding:calc(24px + env(safe-area-inset-top)) 20px 0;display:flex;align-items:flex-end;gap:8px;border-radius:0 0 28px 28px;overflow:hidden}
+.form-top div{flex:1;padding-bottom:24px}
+.form-top h2{color:var(--cream);margin-bottom:6px}.form-top h2 i{color:var(--gold)}
+.form-top p{font-size:14px;opacity:.85}
+.form-top img{width:110px;flex:none}
+.form{background:var(--cream);padding:24px 20px 120px;min-height:70vh}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.field .hint{font-weight:400;color:#8a786d;font-size:13px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--cocoa);background:#fff;border:1.5px solid transparent;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:88px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{height:52px;border-radius:14px;background:#fff;font-weight:600;border:1.5px solid transparent;transition:all .2s}
+.seg button.on{border-color:var(--red);background:#FBEDEA;color:var(--red2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--cream2);font-size:14px;transition:all .2s}
+.chip.on{background:var(--pine);color:var(--cream)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#7d6c62;margin-top:8px}
+.consent input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:1px}
+.consent a{color:var(--red)}
+.done{text-align:center;padding:48px 24px 140px;background:var(--cream);min-height:100vh}
+.done img{width:180px;animation:hop 1s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(60px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.done h2{margin-top:16px}
+.done p{max-width:300px;margin:0 auto}
+
+/* ---------- Раскрытие ---------- */
+.reveal{background:radial-gradient(120% 80% at 50% 30%,var(--night2),var(--night));min-height:100vh;color:var(--cream);text-align:center;padding:calc(80px + env(safe-area-inset-top)) 20px 140px;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:60%;width:320px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(216,166,87,.28),transparent 65%);animation:flick 3s ease-in-out infinite}
+.reveal h2{color:var(--cream)}.reveal h2 i{color:var(--gold)}
+.reveal .lead{margin-bottom:12px}
+.tapcount{font-size:13px;color:var(--gold);height:20px}
+.stage{position:relative;height:300px;display:grid;place-items:center;margin-top:8px}
+.burst{position:absolute;left:50%;top:55%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,220,150,.95),rgba(255,190,90,.3) 40%,transparent 70%);opacity:0;pointer-events:none}
+.burst.go{animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{opacity:1;width:10px;height:10px}100%{opacity:0;width:700px;height:700px}}
+.box{position:relative;width:200px;height:189px;cursor:pointer;margin-top:110px}
+.box .base{position:absolute;left:0;bottom:0;width:200px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+.box .lid{position:absolute;left:-14.5px;top:-102.5px;width:229px;z-index:2;transform-origin:30% 90%;transition:transform .25s;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.box .crack{position:absolute;left:0;right:0;top:20px;height:40px;border-radius:50%;background:radial-gradient(ellipse,#FFE6A8,rgba(255,200,100,.6) 50%,transparent 75%);filter:blur(6px);opacity:0;transition:opacity .3s;z-index:1}
+.box.s1 .crack{opacity:.7}.box.s2 .crack{opacity:1}
+.box.s1 .lid{transform:translateY(-8px) rotate(-3deg)}.box.s2 .lid{transform:translateY(-28px) rotate(5deg)}
+.box.s0{animation:idle 3s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.box.shake1{animation:shake .5s}
+.box.shake2{animation:shake .5s 2}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-4px)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg) translateY(-6px)}80%{transform:rotate(3deg)}}
+.box.open .lid{animation:lidOff 1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes lidOff{to{transform:translate(110px,-320px) rotate(60deg);opacity:0}}
+.box.open{animation:none}
+.box.gone{transition:transform .6s .5s,opacity .6s .5s;transform:scale(.6) translateY(80px);opacity:0}
+
+.ward{display:none;text-align:left;background:var(--cream);color:var(--cocoa);border-radius:28px;padding:24px 20px;margin-top:-200px;position:relative;z-index:5;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ward.on{display:block;animation:cardUp .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes cardUp{from{opacity:0;transform:translateY(80px) scale(.9)}to{opacity:1;transform:none}}
+.ward .who{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ward .ava{width:56px;height:56px;border-radius:50%;background:var(--pine);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:28px;font-weight:600;flex:none}
+.ward .who small{font-size:13px;color:#8a786d}
+.ward .who b{display:block;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+.ward h3{font-size:13px;font-weight:600;color:#8a786d;margin:16px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:8px 14px;border-radius:999px;background:#fff;font-size:14px}
+.tag.no{background:#FBEDEA;color:var(--red2)}
+.pick{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;font-size:14px}
+.pick .mk{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.ward .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.ward .acts button{height:52px;border-radius:14px;font-weight:600;font-size:14px}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-line{background:var(--cream2)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+
+/* ---------- Моя игра ---------- */
+.game{background:var(--cream);min-height:100vh;padding:calc(72px + env(safe-area-inset-top)) 20px 120px}
+.game h2{margin-bottom:6px}
+.game .sub{font-size:14px;color:#8a786d;margin-bottom:20px}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 24px rgba(74,59,51,.07);margin-bottom:16px}
+.card .lbl{font-size:12px;font-weight:600;color:#8a786d;margin-bottom:12px}
+.card .who{display:flex;align-items:center;gap:12px}
+.card .ava{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:600;flex:none;overflow:hidden}
+.card .ava img{width:150%;margin-top:30%}
+.card .who b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+.card .who small{display:block;font-size:13px;color:#8a786d}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.row3 button,.row2 button{height:48px;border-radius:14px;font-size:14px;font-weight:600;background:var(--cream2)}
+.row3 button.red,.row2 button.red{background:var(--red);color:var(--cream)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.track{position:relative;height:56px;margin:4px 8px 4px}
+.track .line{position:absolute;left:0;right:0;top:34px;height:4px;border-radius:2px;background:var(--cream2)}
+.track .fill{position:absolute;left:0;top:34px;height:4px;border-radius:2px;background:var(--gold);width:0;transition:width 1.6s cubic-bezier(.3,.8,.3,1)}
+.track .pts{position:absolute;left:-8px;right:-8px;top:28px;display:flex;justify-content:space-between}
+.track .pts i{width:16px;height:16px;border-radius:50%;background:var(--cream2);border:3px solid #fff;transition:background .4s .8s}
+.track .pts i.on{background:var(--gold)}
+.track .rider{position:absolute;top:-8px;left:0;width:36px;transform:translateX(-50%);transition:left 1.6s cubic-bezier(.3,.8,.3,1)}
+.track-lbl{display:flex;justify-content:space-between;font-size:12px;color:#8a786d}
+.env-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:16px;padding:14px;border-radius:16px;background:#FBF3E6}
+.env-ico{position:relative;width:52px;height:38px;flex:none;background:#F3E3C8;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(74,59,51,.1);overflow:hidden}
+.env-ico::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#E6CFAC;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env-ico b{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-40%);border-radius:50%;background:var(--red)}
+.env-btn .badge{margin-left:auto;background:var(--red);color:var(--cream);font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px}
+.qr-mini{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px;color:#7d6c62}
+.qr-mini canvas{width:72px;height:72px;border-radius:8px;background:#fff;flex:none;box-shadow:0 0 0 1px var(--cream2)}
+
+/* ---------- Нижние листы ---------- */
+.veil{position:fixed;inset:0;background:rgba(20,28,46,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet2{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;z-index:51;background:var(--cream);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1);max-height:92vh;overflow:auto}
+.sheet2.on{transform:none}
+.sheet2 .grab{width:40px;height:4px;border-radius:2px;background:#d8c9b6;margin:0 auto 16px}
+.sheet2 h2{font-size:28px;margin-bottom:4px}
+.sheet2 .sub{font-size:14px;color:#8a786d;margin-bottom:16px}
+.big-btn{width:100%;height:56px;border-radius:18px;background:var(--red);color:var(--cream);font-weight:600;font-size:16px;margin-top:16px}
+.big-btn:disabled{opacity:.4}
+
+/* открытка */
+.postcard{position:relative;background:#FFFBF4;border-radius:16px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(74,59,51,.12);background-image:repeating-linear-gradient(transparent 0 31px,rgba(178,58,58,.12) 31px 32px);transform-origin:50% 100%}
+.postcard .stamp{position:absolute;right:14px;top:14px;width:58px;height:70px;background:var(--pine);border-radius:4px;overflow:hidden;outline:2px dashed rgba(255,255,255,.7);outline-offset:-5px}
+.postcard .stamp img{width:100%;margin-top:6px}
+.postcard .to{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--red);margin-bottom:6px;padding-right:70px}
+.postcard textarea{background:transparent;border:0;border-radius:0;padding:0;min-height:128px;line-height:32px;font-size:16px;font-family:var(--sans)}
+.postcard .sign{text-align:right;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--cocoa)}
+.postcard.fold{animation:fold 1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes fold{40%{transform:scale(.6) rotateX(30deg)}100%{transform:translateY(-120vh) scale(.3) rotate(-12deg);opacity:0}}
+.quick{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+.quick button{flex:none;padding:8px 14px;border-radius:999px;background:var(--cream2);font-size:13px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:60;background:var(--pine);color:var(--cream);padding:12px 18px;border-radius:16px;font-size:14px;font-weight:500;opacity:0;transition:all .35s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* конверт */
+.envelope{position:relative;width:280px;height:180px;margin:32px auto 8px;perspective:800px;cursor:pointer;transition:margin .6s}
+.envelope .back{position:absolute;inset:0;background:#EBD7B8;border-radius:10px}
+.envelope .letter{position:absolute;left:16px;right:16px;top:14px;height:156px;background:#FFFBF4;border-radius:8px;padding:14px 16px;text-align:left;font-size:15px;line-height:28px;transition:transform .8s .45s cubic-bezier(.3,1.2,.4,1),height .8s .45s;z-index:1;background-image:repeating-linear-gradient(transparent 0 27px,rgba(178,58,58,.12) 27px 28px);overflow:hidden}
+.envelope .letter b{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--red);display:block}
+.envelope .front{position:absolute;inset:0;z-index:2;border-radius:10px;overflow:hidden;pointer-events:none}
+.envelope .front::before{content:"";position:absolute;inset:0;background:#F3E3C8;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;transition:transform .5s,z-index 0s .25s;pointer-events:none}
+.envelope .flap::before{content:"";position:absolute;inset:0;background:#E6CFAC;clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope .seal{position:absolute;left:50%;top:100%;width:44px;height:44px;transform:translate(-50%,-60%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#C8504E,var(--red2));box-shadow:0 3px 6px rgba(0,0,0,.25);display:grid;place-items:center;color:#F3C9B5;font-family:var(--serif);font-size:22px;font-weight:600;transition:opacity .2s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter{transform:translateY(-185px);height:320px}
+.envelope.open{margin-top:210px}
+.tap-hint{font-size:13px;color:#8a786d;text-align:center}
+
+/* QR загрузка */
+.upload{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#fff;border:1.5px dashed #d8c9b6;margin-top:8px;cursor:pointer}
+.upload .ph{width:64px;height:64px;border-radius:10px;background:var(--cream2);display:grid;place-items:center;font-size:24px;flex:none;overflow:hidden}
+.upload .ph img{width:100%;height:100%;object-fit:cover}
+.upload small{display:block;color:#8a786d;font-size:13px}
+.note{font-size:13px;color:#7d6c62;background:#FBF3E6;border-radius:14px;padding:12px 14px;margin-top:12px}
+
+/* панель показа (только в образце) */
+.demo{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:rgba(31,44,71,.8);backdrop-filter:blur(8px);padding:4px;border-radius:999px}
+.demo button{padding:6px 12px;border-radius:999px;font-size:12px;color:var(--cream)}
+.demo button.on{background:var(--cream);color:var(--night)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demo">
+  <button data-go="home" class="on">Главная</button>
+  <button data-go="form">Анкета</button>
+  <button data-go="reveal">11 декабря</button>
+  <button data-go="game">Игра</button>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<section class="screen on" id="home">
+  <div class="hero">
+    <div class="glow"></div>
+    <canvas id="snow"></canvas>
+    <div class="hero-text">
+      <div class="kicker">Игра 2026 · подарок вслепую</div>
+      <h1>Тайный<br><i>Санта</i></h1>
+      <p class="lead">Угадай вкус человека, которого никогда не видела</p>
+      <div class="timer" id="timer"></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="status"><span class="dot"></span><div><b>Запись открыта до 10 декабря</b><small>Подопечную узнаешь 11 декабря утром</small></div></div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="cnt">0</div><div class="l">уже в игре</div></div>
+      <div class="stat"><div class="n">1 500 ₽</div><div class="l">бюджет подарка</div></div>
+    </div>
+    <h2>Как <i>играем</i></h2>
+    <ol class="steps">
+      <li><span class="num">1</span><p><b>Заполни анкету</b>Что любишь, что не дарить и где забрать посылку на Ozon или WB.</p></li>
+      <li><span class="num">2</span><p><b>11 декабря открой коробку</b>Внутри имя подопечной и её вишлист. Кто твой Санта, ты не узнаешь.</p></li>
+      <li><span class="num">3</span><p><b>Отправь подарок до 20 декабря</b>Задай вопрос письмом от Санты, если не уверена. Она не узнает, кто спрашивает.</p></li>
+    </ol>
+    <div class="fox-row">
+      <p><b>Угадать важнее, чем потратить</b>Пиши в анкете честно, тогда и тебе угадают.</p>
+      <img src="img/lis.webp" alt="">
+    </div>
+  </div>
+  <button class="cta" data-go="form">Заполнить анкету</button>
+</section>
+
+<!-- АНКЕТА -->
+<section class="screen" id="form">
+  <div class="form-top">
+    <div><h2>Анкета <i>для Санты</i></h2><p>Её увидит только твой Санта</p></div>
+    <img src="img/lis.webp" alt="">
+  </div>
+  <div class="form" id="formBody">
+    <div class="field"><label>Имя и фамилия <span class="hint">как в паспорте, по ним выдадут заказ</span></label><input type="text" placeholder="Мария Иванова"></div>
+    <div class="field"><label>Телефон <span class="hint">сюда придёт СМС о посылке</span></label><input type="tel" placeholder="+7"></div>
+    <div class="field"><label>Где удобнее забрать</label>
+      <div class="seg" id="seg"><button class="on">Ozon</button><button>Wildberries</button></div></div>
+    <div class="field"><label>Адрес пункта выдачи</label><input type="text" placeholder="Город, улица, дом"></div>
+    <div class="field"><label>Что я люблю <span class="hint">нажми или напиши своё</span></label>
+      <textarea id="love" placeholder="Например: уютные вечера, травяной чай, детективы"></textarea>
+      <div class="chips" id="chips">
+        <button class="chip">🕯 свечи</button><button class="chip">аромапалочки</button><button class="chip">📚 книги</button>
+        <button class="chip">☕ кофе и чай</button><button class="chip">уход и косметика</button><button class="chip">декор для дома</button>
+        <button class="chip">🧶 хобби</button><button class="chip">сладкое</button><button class="chip">для релакса</button>
+      </div></div>
+    <div class="field"><label>Что мне точно не дарить</label><input type="text" placeholder="Например: сладкое, статуэтки"></div>
+    <div class="field"><label>Ссылки на товары <span class="hint">по желанию</span></label><input type="text" placeholder="ozon.ru/..."></div>
+    <label class="consent"><input type="checkbox" checked><span>Согласна на обработку моих данных для игры. Данные увидит только мой Санта, в январе их удалят. <a href="#">Политика</a></span></label>
+  </div>
+  <div class="done" id="formDone" hidden>
+    <img src="img/lis.webp" alt="">
+    <h2>Ты <i>в игре!</i></h2>
+    <p>11 декабря утром бот пришлёт тебе сообщение. Не пропусти: внутри коробки будет твоя подопечная.</p>
+  </div>
+  <button class="cta" id="send">Отправить анкету</button>
+</section>
+
+<!-- РАСКРЫТИЕ -->
+<section class="screen reveal" id="reveal">
+  <h2>Жеребьёвка <i>прошла</i></h2>
+  <p class="lead" id="rlead">Стучи по коробке, чтобы открыть</p>
+  <div class="tapcount" id="tapcount"></div>
+  <div class="stage">
+    <div class="burst" id="burst"></div>
+    <div class="box s0" id="box">
+      <img class="base" src="img/box-base.webp" alt="">
+      <div class="crack"></div>
+      <img class="lid" src="img/box-lid.webp" alt="Подарок">
+    </div>
+  </div>
+  <div class="ward" id="ward">
+    <div class="who"><div class="ava">М</div><div><small>Твоя подопечная</small><b>Мария</b></div></div>
+    <h3>Что любит</h3>
+    <div class="tags"><span class="tag">🕯 свечи</span><span class="tag">аромапалочки</span><span class="tag">для релакса</span><span class="tag">травяной чай</span><span class="tag">мягкие пледы</span></div>
+    <h3>Не дарить</h3>
+    <div class="tags"><span class="tag no">сладкое</span><span class="tag no">статуэтки</span></div>
+    <h3>Куда отправить</h3>
+    <div class="pick"><span class="mk" style="background:#005BFF">Ozon</span><div><b>Казань</b>, ул. Баумана, 44<br><span style="color:#8a786d">до 1 500 ₽ · отправить до 20 декабря</span></div></div>
+    <div class="acts"><button class="btn-line" onclick="openCompose('ward')">✉ Письмо от Санты</button><button class="btn-red" onclick="openGift()">Я дарю</button></div>
+    <button class="big-btn" style="background:var(--pine)" data-go="game">К моей игре</button>
+  </div>
+</section>
+
+
+<!-- МОЯ ИГРА (после 11 декабря) -->
+<section class="screen game" id="game">
+  <h2>Моя <i>игра</i></h2>
+  <p class="sub">Подарки отправляем до 20 декабря</p>
+
+  <div class="card">
+    <div class="lbl">Я ТАЙНЫЙ САНТА ДЛЯ</div>
+    <div class="who"><div class="ava" style="background:var(--pine);color:var(--cream)">М</div><div><b>Мария</b><small>Казань · Ozon · до 1 500 ₽</small></div></div>
+    <div class="track-lbl" style="margin-top:16px"><span>Узнала</span><span>Отправила</span><span>Получила</span></div>
+    <div class="track" id="trackGive"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
+    <div class="row3"><button data-go="reveal-card">Вишлист</button><button onclick="openCompose('ward')">✉ Письмо</button><button class="red" id="giveBtn" onclick="openGift()">Я дарю</button></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">МОЙ ТАЙНЫЙ САНТА</div>
+    <div class="who"><div class="ava" style="background:var(--cream2)"><img src="img/lis.webp" alt=""></div><div><b>Тайный Санта</b><small>Кто это, так и останется тайной</small></div></div>
+    <button class="env-btn" onclick="openLetter()"><span class="env-ico"><b></b></span><span><b style="font-weight:600">Письмо от Санты</b><br><small style="color:#8a786d">сегодня, 14:20</small></span><span class="badge" id="newBadge">новое</span></button>
+    <div class="track-lbl" style="margin-top:16px"><span>Выбирает</span><span>В пути</span><span>Получила</span></div>
+    <div class="track" id="trackGet"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i class="on"></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
+    <div class="qr-mini" id="qrMini"><canvas id="qrDemo" width="72" height="72"></canvas><span>Санта прислал QR-код. Покажи его в пункте Wildberries, чтобы забрать подарок.</span></div>
+    <div class="row2"><button onclick="openCompose('santa')">Ответить Санте</button><button class="red" id="gotBtn" onclick="gotGift()">Получила 🎉</button></div>
+  </div>
+</section>
+
+<div class="veil" id="veil" onclick="closeSheets()"></div>
+
+<!-- лист: написать письмо -->
+<div class="sheet2" id="shCompose">
+  <div class="grab"></div>
+  <h2 id="cTitle">Письмо <i>Марии</i></h2>
+  <p class="sub" id="cSub">Она не узнает, кто пишет. Подпись будет «Тайный Санта»</p>
+  <div class="postcard" id="postcard">
+    <div class="stamp"><img src="img/lis.webp" alt=""></div>
+    <div class="to" id="cTo">Дорогая Мария!</div>
+    <textarea id="cText" placeholder="Напиши вопрос или пожелание"></textarea>
+    <div class="sign" id="cSign">Твой Тайный Санта</div>
+  </div>
+  <div class="quick" id="quick">
+    <button>Какие ароматы ты любишь?</button><button>Что из вишлиста хочется больше всего?</button><button>Какой у тебя размер?</button><button>Любишь чай или кофе?</button>
+  </div>
+  <button class="big-btn" id="cSend" disabled onclick="sendLetter()">Отправить письмо</button>
+</div>
+
+<!-- лист: прочитать письмо -->
+<div class="sheet2" id="shLetter">
+  <div class="grab"></div>
+  <h2>Тебе <i>письмо</i></h2>
+  <p class="sub">От твоего Тайного Санты</p>
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="back"></div>
+    <div class="letter"><b>Привет, Аня!</b>Я уже знаю, что ты любишь книги. А какой жанр больше: детективы или что-то уютное, про любовь?<br><span style="font-family:var(--serif);font-style:italic;font-size:18px">Твой Тайный Санта</span></div>
+    <div class="front"></div>
+    <div class="flap"><div class="seal">С</div></div>
+  </div>
+  <p class="tap-hint" id="tapHint">Нажми на печать, чтобы открыть</p>
+  <button class="big-btn" onclick="closeSheets();setTimeout(()=>openCompose('santa'),350)">Ответить Санте</button>
+</div>
+
+<!-- лист: я дарю -->
+<div class="sheet2" id="shGift">
+  <div class="grab"></div>
+  <h2>Я <i>дарю</i></h2>
+  <p class="sub">Мария выбрала Ozon: Казань, ул. Баумана, 44. Оформи заказ на её имя и телефон, свои данные указывать не нужно.</p>
+  <div class="field"><label>Где заказала</label><div class="seg" id="gSeg"><button class="on" data-m="ozon">Ozon</button><button data-m="wb">Wildberries</button></div></div>
+  <div id="gWB" hidden>
+    <label style="display:block">
+      <span style="font-weight:600;font-size:14px">QR-код для получения <span style="font-weight:400;color:#8a786d;font-size:13px">обязательно для WB</span></span>
+      <span class="upload"><span class="ph" id="qrPh">▦</span><span><b style="font-weight:600">Прикрепить скриншот QR</b><small>Его увидит только Мария</small></span></span>
+      <input type="file" accept="image/*" id="qrFile" hidden></label>
+    <div class="note">Без этого QR Мария не сможет забрать заказ в пункте Wildberries. Он появится в приложении WB после оплаты.</div>
+  </div>
+  <div id="gOzon"><div class="field" style="margin:4px 0 0"><label>Номер заказа <span class="hint">по желанию</span></label><input type="text" placeholder="Например, 12345678-0001"></div>
+    <div class="note">Ozon сам пришлёт Марии СМС, когда заказ приедет в пункт.</div></div>
+  <button class="big-btn" id="gSend" onclick="sendGift()">Подарок отправлен</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+const inTG = tg && tg.platform && tg.platform !== "unknown";
+if (inTG){ tg.ready(); tg.expand(); document.body.classList.add("tg"); tg.setHeaderColor("#1F2C47"); tg.setBackgroundColor("#1F2C47"); }
+const haptic = (t="light") => { try{ inTG && tg.HapticFeedback.impactOccurred(t) }catch(e){} };
+const notify = (t="success") => { try{ inTG && tg.HapticFeedback.notificationOccurred(t) }catch(e){} };
+
+// ---- Настройки образца ----
+const CONFIG = {
+  revealAt: "2026-12-11T10:00:00+03:00", // когда приходят письма
+  players: 24,
+};
+
+// ---- экраны ----
+function go(id){
+  if(id==="reveal-card") return;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
+  document.querySelectorAll("#demo button").forEach(b=>b.classList.toggle("on", b.dataset.go===id));
+  window.scrollTo(0,0);
+  if(id==="reveal") resetBox();
+  setMain(id);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{haptic();go(b.dataset.go)}));
+
+function setMain(id){
+  if(!inTG) return;
+  tg.MainButton.offClick(mainHandler);
+  if(id==="home"){ tg.MainButton.setParams({text:"Заполнить анкету",color:"#B23A3A",text_color:"#F7EFE5"}).show() }
+  else if(id==="form"){ tg.MainButton.setParams({text:"Отправить анкету",color:"#B23A3A",text_color:"#F7EFE5"}).show() }
+  else tg.MainButton.hide();
+  tg.MainButton.onClick(mainHandler);
+}
+function mainHandler(){ const on=document.querySelector(".screen.on").id; if(on==="home") go("form"); else if(on==="form") sendForm(); }
+
+// ---- таймер ----
+const units=[["d","дней"],["h","часов"],["m","минут"],["s","секунд"]];
+const timerEl=document.getElementById("timer");
+timerEl.innerHTML=units.map(([k,l])=>`<div class="tcell"><div class="flip" id="f${k}"><span>00</span></div><div class="tlab">${l}</div></div>`).join("");
+const target=new Date(CONFIG.revealAt).getTime();
+function tick(){
+  let s=Math.max(0,Math.floor((target-Date.now())/1000));
+  const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+  for(const [k] of units){
+    const f=document.getElementById("f"+k), sp=f.firstChild, t=String(v[k]).padStart(2,"0");
+    if(sp.textContent!==t){ sp.textContent=t; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+  }
+}
+tick(); setInterval(tick,1000);
+
+// ---- счётчик ----
+(function(){ const el=document.getElementById("cnt"); let n=0; const id=setInterval(()=>{ n++; el.textContent=n; if(n>=CONFIG.players) clearInterval(id) },45) })();
+
+// ---- снег ----
+(function(){
+  const c=document.getElementById("snow"), x=c.getContext("2d"); let W,H,fl=[];
+  function size(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
+  size(); addEventListener("resize",size);
+  for(let i=0;i<70;i++) fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.4+.2,w:Math.random()*6});
+  (function loop(t){
+    x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.85)";
+    for(const f of fl){ f.y+=f.s/400; if(f.y>1) f.y=-.02; const px=(f.x+Math.sin(t/2000+f.w)*.01)*W;
+      x.beginPath(); x.arc(px,f.y*H,f.r*devicePixelRatio,0,7); x.fill(); }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+// ---- искорки из коробки на картинке ----
+setInterval(()=>{
+  if(!document.getElementById("home").classList.contains("on")) return;
+  const s=document.createElement("i"); s.className="spark";
+  s.style.left=(20+Math.random()*24)+"%"; s.style.top="70%";
+  s.style.setProperty("--dx",(Math.random()*60-30)+"px");
+  s.style.animationDuration=(1.5+Math.random()*1.5)+"s";
+  document.querySelector(".hero").appendChild(s); setTimeout(()=>s.remove(),3200);
+},350);
+
+// ---- анкета ----
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{haptic();document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  haptic(); c.classList.toggle("on");
+  const love=document.getElementById("love"); const word=c.textContent.replace(/^[^\wа-яё]+/i,"").trim();
+  let parts=love.value.split(",").map(s=>s.trim()).filter(Boolean);
+  parts = c.classList.contains("on") ? [...parts,word] : parts.filter(p=>p!==word);
+  love.value=parts.join(", ");
+});
+function sendForm(){
+  notify(); document.getElementById("formBody").hidden=true; document.querySelector(".form-top").hidden=true;
+  document.getElementById("formDone").hidden=false; document.getElementById("send").hidden=true;
+  if(inTG) tg.MainButton.hide(); confetti(90); window.scrollTo(0,0);
+}
+document.getElementById("send").onclick=sendForm;
+
+// ---- коробка ----
+const box=document.getElementById("box"), ward=document.getElementById("ward"), tc=document.getElementById("tapcount");
+let taps=0;
+function resetBox(){
+  taps=0; box.className="box s0"; ward.classList.remove("on"); tc.textContent=""; document.getElementById("rlead").textContent="Стучи по коробке, чтобы открыть";
+  document.getElementById("burst").classList.remove("go");
+}
+box.addEventListener("click",()=>{
+  if(taps>=3) return; taps++;
+  box.classList.remove("s0","shake1","shake2"); void box.offsetWidth;
+  if(taps===1){ haptic("light"); box.classList.add("shake1","s1"); tc.textContent="Ещё разок…"; }
+  if(taps===2){ haptic("medium"); box.classList.add("shake2","s2"); tc.textContent="Она уже светится!"; }
+  if(taps===3){ haptic("heavy"); tc.textContent="";
+    box.classList.add("open"); document.getElementById("burst").classList.add("go");
+    setTimeout(()=>{ notify(); confetti(160); box.classList.add("gone"); },500);
+    setTimeout(()=>{ward.classList.add("on");document.getElementById("rlead").textContent="Вот кому ты даришь подарок";},1100);
+  }
+});
+
+// ---- конфетти ----
+function confetti(n){
+  const c=document.getElementById("confetti"), x=c.getContext("2d"), d=devicePixelRatio;
+  c.width=innerWidth*d; c.height=innerHeight*d;
+  const cols=["#B23A3A","#D8A657","#2F5D50","#F7EFE5","#E8C27A"];
+  const ps=Array.from({length:n},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*16*d,vy:(-Math.random()*16-6)*d,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0],sq:Math.random()<.5}));
+  let f=0;
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    for(const p of ps){ p.vy+=.45*d; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c;
+      if(p.sq) x.fillRect(-p.r*d/2,-p.r*d/4,p.r*d,p.r*d/2); else {x.beginPath();x.arc(0,0,p.r*d/2.5,0,7);x.fill()}
+      x.restore(); }
+    if(++f<150) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+// ---- моя игра: письма и подарки ----
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2800); }
+function openSheet(id){ document.getElementById("veil").classList.add("on"); document.getElementById(id).classList.add("on"); haptic(); if(inTG) tg.MainButton.hide(); }
+function closeSheets(){ document.getElementById("veil").classList.remove("on"); document.querySelectorAll(".sheet2").forEach(x=>x.classList.remove("on")); }
+function setTrack(id,step){
+  const t=document.getElementById(id), pct=step*50;
+  t.querySelector(".fill").style.width=pct+"%"; t.querySelector(".rider").style.left=pct+"%";
+  t.querySelectorAll(".pts i").forEach((p,i)=>p.classList.toggle("on",i<=step));
+}
+let composeTo="ward";
+function openCompose(to){
+  composeTo=to; document.getElementById("postcard").classList.remove("fold");
+  const w=to==="ward";
+  document.getElementById("cTitle").innerHTML= w ? "Письмо <i>Марии</i>" : "Ответ <i>Санте</i>";
+  document.getElementById("cSub").textContent= w ? "Она не узнает, кто пишет. Подпись будет «Тайный Санта»" : "Санта увидит только то, что ты напишешь";
+  document.getElementById("cTo").textContent= w ? "Дорогая Мария!" : "Дорогой Санта!";
+  document.getElementById("cSign").textContent= w ? "Твой Тайный Санта" : "Аня";
+  document.getElementById("quick").style.display= w ? "flex" : "none";
+  document.getElementById("cText").value=""; document.getElementById("cSend").disabled=true;
+  openSheet("shCompose");
+}
+document.getElementById("cText").addEventListener("input",e=>document.getElementById("cSend").disabled=!e.target.value.trim());
+document.querySelectorAll("#quick button").forEach(b=>b.onclick=()=>{haptic();const t=document.getElementById("cText");t.value=(t.value?t.value+" ":"")+b.textContent;document.getElementById("cSend").disabled=false});
+function sendLetter(){
+  notify(); document.getElementById("postcard").classList.add("fold");
+  setTimeout(()=>{ closeSheets(); toast(composeTo==="ward" ? "Письмо улетело к Марии ✉" : "Ответ улетел к Санте ✉"); },900);
+}
+function openLetter(){
+  document.getElementById("envelope").classList.remove("open"); document.getElementById("tapHint").style.visibility="visible";
+  document.getElementById("newBadge").style.display="none"; openSheet("shLetter");
+}
+function openEnvelope(){ const e=document.getElementById("envelope"); if(e.classList.contains("open")) return; e.classList.add("open"); haptic("medium"); document.getElementById("tapHint").style.visibility="hidden"; }
+let market="ozon", qrOk=false;
+document.querySelectorAll("#gSeg button").forEach(b=>b.onclick=()=>{haptic();market=b.dataset.m;
+  document.querySelectorAll("#gSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  document.getElementById("gWB").hidden=market!=="wb"; document.getElementById("gOzon").hidden=market!=="ozon";
+  document.getElementById("gSend").disabled= market==="wb" && !qrOk;});
+document.getElementById("qrFile").addEventListener("change",e=>{const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{document.getElementById("qrPh").innerHTML='<img src="'+r.result+'">'; qrOk=true; document.getElementById("gSend").disabled=false; haptic()}; r.readAsDataURL(f);});
+function openGift(){ if(!document.getElementById("game").classList.contains("on")) go("game"); setTimeout(()=>openSheet("shGift"),150); }
+function sendGift(){
+  notify(); closeSheets(); setTimeout(()=>setTrack("trackGive",1),300);
+  const b=document.getElementById("giveBtn"); b.textContent="В пути"; b.classList.remove("red");
+  setTimeout(()=>toast("Готово! Марии придёт: «Твой подарок уже в пути 🎁»"),500);
+}
+function gotGift(){
+  notify(); setTrack("trackGet",2); confetti(140);
+  const b=document.getElementById("gotBtn"); b.textContent="Получила ✓"; b.classList.remove("red"); b.disabled=true;
+  setTimeout(()=>toast("Твой Санта узнает, что подарок дошёл"),600);
+}
+(function(){ const c=document.getElementById("qrDemo"), x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,72,72); x.fillStyle="#4A3B33";
+  for(let i=0;i<18;i++)for(let j=0;j<18;j++) if(Math.random()<.45) x.fillRect(i*4,j*4,4,4);
+  [[0,0],[50,0],[0,50]].forEach(([a,b])=>{x.fillStyle="#4A3B33";x.fillRect(a,b,22,22);x.fillStyle="#fff";x.fillRect(a+4,b+4,14,14);x.fillStyle="#4A3B33";x.fillRect(a+7,b+7,8,8)}); })();
+document.querySelectorAll('[data-go="reveal-card"]').forEach(b=>b.addEventListener("click",()=>{ go("reveal"); setTimeout(()=>{box.className="box gone";ward.classList.add("on");document.getElementById("rlead").textContent="Вот кому ты даришь подарок";},50); }));
+setTimeout(()=>{setTrack("trackGive",0);setTrack("trackGet",1);},100);
+
+setMain("home");
+</script>
+</body>
+</html>
