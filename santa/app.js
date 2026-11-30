@@ -265,7 +265,7 @@ document.querySelectorAll(".org-name").forEach(e => e.textContent = ORGANIZER);
 function openForm() {
   const p = ME.profile || {};
   $("fName").value = p.name || ""; $("fPhone").value = p.phone || ""; $("fCity").value = p.city || "";
-  $("fAddr").value = p.address || ""; $("fPoint").value = p.point || ""; $("love").value = p.love || ""; $("fNo").value = p.nolove || ""; $("fLinks").value = p.links || "";
+  $("fAddr").value = p.address || ""; $("love").value = p.love || ""; $("fNo").value = p.nolove || ""; $("fLinks").value = p.links || "";
   $("fConsent").checked = !!p.consent; setMarket(p.market || "ozon"); syncChips();
   document.querySelectorAll("#formBody .err").forEach(e => e.classList.remove("err"));
   $("formBody").hidden = false; document.querySelector(".form-top").hidden = false; $("formDone").hidden = true;
@@ -284,7 +284,7 @@ async function saveForm() {
   if (saving) return;
   const v = id => $(id).value.trim();
   const miss = ["fName", "fPhone", "fCity", "fAddr", "love"].filter(id => !v(id));
-  if (v("fPhone") && !miss.includes("fPhone") && v("fPhone").replace(/\D/g, "").length < 10) miss.push("fPhone");
+  if (v("fPhone") && v("fPhone").replace(/\D/g, "").length < 10) miss.push("fPhone");
   miss.forEach(id => $(id).classList.add("err"));
   if (miss.length) { notify("error"); toast("Заполни поля, отмеченные красным"); $(miss[0]).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   if (!$("fConsent").checked) { notify("error"); $("consentRow").classList.add("err"); toast("Отметь согласие на обработку данных"); $("consentRow").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -292,7 +292,7 @@ async function saveForm() {
   if (inTG) tg.MainButton.showProgress();
   try {
     const allowed = await askWrite();
-    await api("save_profile", { profile: { name: v("fName"), phone: v("fPhone"), market, city: v("fCity"), address: v("fAddr"), point: v("fPoint"),
+    await api("save_profile", { profile: { name: v("fName"), phone: v("fPhone"), market, city: v("fCity"), address: v("fAddr"),
       love: v("love"), nolove: v("fNo"), links: v("fLinks"), consent: true } });
     ME = await api("me");
     notify();
@@ -321,8 +321,7 @@ function fillWard() {
   const [bg, lbl] = MK_STYLE[w.market] || ["#8a786d", "?"]; $("rMk").style.background = bg; $("rMk").textContent = lbl;
   $("rCity").textContent = w.city ? w.city + "," : ""; $("rAddr").textContent = w.address;
   $("rBudget").textContent = `${MK[w.market] || ""} · до ${ME.budget} · отправить до ${dDate(ME.sendBy)}`;
-  $("rFull").textContent = w.name; $("rPhone").textContent = w.phone || ""; $("rPhoneRow").hidden = !w.phone;
-  $("rPoint").textContent = w.point || ""; $("rPointRow").hidden = !w.point;
+  $("rFull").textContent = w.name; $("rPhone").textContent = w.phone;
 }
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy($(b.dataset.copy).textContent));
 function showBox(opened) {
@@ -444,7 +443,7 @@ $("codeFull").onclick = () => $("codeFull").classList.remove("on");
 function openGift() {
   const w = ME.ward; if (cur !== "game") go("game");
   $("gSheetSub").textContent = `${first(w.name)} выбрала ${MK[w.market] || "маркетплейс"}: ${[w.city, w.address].filter(Boolean).join(", ")}. `
-    + (w.point ? `Номер пункта: ${w.point}. ` : "") + "Оформи заказ в этот пункт на себя, тогда она не увидит, что внутри. Когда придёт, пришли ей QR-код здесь, в игре.";
+    + "Оформи заказ на её имя и телефон, свои данные указывать не нужно.";
   setGiftMk(w.market || "ozon"); $("gOrder").value = "";
   setTimeout(() => openSheet("shGift"), 150);
 }
@@ -683,7 +682,7 @@ function confetti(n) {
 // Подставной сервер повторяет ответы настоящего, чтобы приложение можно было посмотреть в браузере.
 const DM = { phase: "reg", profile: null, tw: [], ts: [], wg: { status: "none" }, mg: { status: "sent", market: "wb" }, excl: [] };
 const D_WARD = { name: "Мария Иванова", phone: "+7 900 123-45-67", market: "ozon", city: "Казань", address: "ул. Баумана, 44",
-  point: "160013", love: "свечи, аромапалочки, для релакса, травяной чай, мягкие пледы", nolove: "сладкое, статуэтки", links: "ozon.ru/t/Bx7Qa2 https://www.wildberries.ru/catalog/123456/detail.aspx" };
+  love: "свечи, аромапалочки, для релакса, травяной чай, мягкие пледы", nolove: "сладкое, статуэтки", links: "ozon.ru/t/Bx7Qa2 https://www.wildberries.ru/catalog/123456/detail.aspx" };
 const D_ME = { name: "Анна Смирнова", phone: "+7 912 000-00-00", market: "wb", city: "Пермь", address: "ул. Ленина, 10",
   love: "книги, кофе и чай", nolove: "", links: "", complete: true, consent: 1 };
 const D_USERS = ["Ольга Петрова", "Светлана Ким", "Дарья Орлова", "Елена Соколова", "Наталья Белова", "Ирина Козлова"];

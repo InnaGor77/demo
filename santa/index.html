@@ -349,13 +349,12 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
     <img src="img/lis.webp" alt="">
   </div>
   <div class="form" id="formBody">
-    <div class="field"><label for="fName">Имя и фамилия <span class="hint">чтобы Санта не перепутал, если в игре две Марии</span></label><input type="text" id="fName" maxlength="80" autocomplete="name" placeholder="Мария Иванова"></div>
-    <div class="field"><label for="fPhone">Телефон <span class="hint">на всякий случай, если с посылкой что-то пойдёт не так</span></label><input type="tel" id="fPhone" maxlength="20" autocomplete="tel" placeholder="+7"></div>
+    <div class="field"><label for="fName">Имя и фамилия</label><input type="text" id="fName" maxlength="80" autocomplete="name" placeholder="Мария Иванова"></div>
+    <div class="field"><label for="fPhone">Телефон</label><input type="tel" id="fPhone" maxlength="20" autocomplete="tel" placeholder="+7"></div>
     <div class="field"><label>Где удобнее забрать</label>
       <div class="seg" id="seg"><button data-m="ozon" class="on">Ozon</button><button data-m="wb">Wildberries</button></div></div>
     <div class="field"><label for="fCity">Город</label><input type="text" id="fCity" maxlength="60" placeholder="Казань"></div>
     <div class="field"><label for="fAddr">Адрес пункта выдачи <span class="hint">улица, дом</span></label><input type="text" id="fAddr" maxlength="200" placeholder="ул. Баумана, 44"></div>
-    <div class="field"><label for="fPoint">Номер пункта <span class="hint">по желанию, есть в приложении Ozon или WB</span></label><input type="text" id="fPoint" maxlength="40" placeholder="Например, 123456"></div>
     <div class="field"><label for="love">Что я люблю <span class="hint">нажми или напиши своё</span></label>
       <textarea id="love" maxlength="600" placeholder="Например: уютные вечера, травяной чай, детективы"></textarea>
       <div class="chips" id="chips">
@@ -397,8 +396,7 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
     <h3>Куда отправить</h3>
     <div class="pick"><span class="mk" id="rMk">Ozon</span><div><b id="rCity"></b> <span id="rAddr"></span><br><span style="color:#8a786d" id="rBudget"></span></div></div>
     <div class="copyrow"><div><small>Получатель</small><span id="rFull"></span></div><button data-copy="rFull">Копировать</button></div>
-    <div class="copyrow" id="rPointRow"><div><small>Номер пункта</small><span id="rPoint"></span></div><button data-copy="rPoint">Копировать</button></div>
-    <div class="copyrow" id="rPhoneRow"><div><small>Телефон</small><span id="rPhone"></span></div><button data-copy="rPhone">Копировать</button></div>
+    <div class="copyrow"><div><small>Телефон</small><span id="rPhone"></span></div><button data-copy="rPhone">Копировать</button></div>
     <div class="acts"><button class="btn-line" id="rLetter">✉ Письмо от Санты</button><button class="btn-red" id="rGift">Я дарю</button></div>
     <button class="big-btn" style="background:var(--pine)" id="toGame">К моей игре</button>
   </div>
@@ -531,7 +529,7 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
   <h2>Как храним <i>данные</i></h2>
   <p class="sub">Коротко и честно</p>
   <p><b>Кто отвечает за данные.</b> Организатор игры <span class="org-name"></span>. Связаться можно через этого бота или в личке.</p>
-  <p><b>Что собираем.</b> Имя и фамилию, город, адрес и номер пункта выдачи Ozon или Wildberries, телефон, пожелания и ссылки на товары, твой номер в Telegram.</p>
+  <p><b>Что собираем.</b> Имя и фамилию, телефон, город и адрес пункта выдачи Ozon или Wildberries, пожелания и ссылки на товары, твой номер в Telegram.</p>
   <p><b>Зачем.</b> Только для игры: чтобы твой Тайный Санта отправил тебе подарок и мог задать вопрос письмом.</p>
   <p><b>Кто видит.</b> Анкету целиком видит только твой Санта, и только после жеребьёвки. Организатор видит список имён, чтобы следить за игрой. Пары, письма и коды она не видит.</p>
   <p><b>Где хранится.</b> На серверах Яндекс Облака в России. Код получения хранится один день и стирается, когда подарок забрали.</p>
@@ -559,6 +557,6 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
