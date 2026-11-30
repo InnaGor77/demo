@@ -283,8 +283,8 @@ let saving = false;
 async function saveForm() {
   if (saving) return;
   const v = id => $(id).value.trim();
-  const miss = ["fName", "fCity", "fAddr", "love"].filter(id => !v(id));
-  if (v("fPhone") && v("fPhone").replace(/\D/g, "").length < 10) miss.push("fPhone");
+  const miss = ["fName", "fPhone", "fCity", "fAddr", "love"].filter(id => !v(id));
+  if (v("fPhone") && !miss.includes("fPhone") && v("fPhone").replace(/\D/g, "").length < 10) miss.push("fPhone");
   miss.forEach(id => $(id).classList.add("err"));
   if (miss.length) { notify("error"); toast("Заполни поля, отмеченные красным"); $(miss[0]).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   if (!$("fConsent").checked) { notify("error"); $("consentRow").classList.add("err"); toast("Отметь согласие на обработку данных"); $("consentRow").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -444,7 +444,7 @@ $("codeFull").onclick = () => $("codeFull").classList.remove("on");
 function openGift() {
   const w = ME.ward; if (cur !== "game") go("game");
   $("gSheetSub").textContent = `${first(w.name)} выбрала ${MK[w.market] || "маркетплейс"}: ${[w.city, w.address].filter(Boolean).join(", ")}. `
-    + (w.point ? `Номер пункта: ${w.point}. ` : "") + "Оформи заказ в этот пункт, а забирать она будет по твоему коду получения.";
+    + (w.point ? `Номер пункта: ${w.point}. ` : "") + "Оформи заказ в этот пункт на себя, тогда она не увидит, что внутри. Когда придёт, пришли ей QR-код здесь, в игре.";
   setGiftMk(w.market || "ozon"); $("gOrder").value = "";
   setTimeout(() => openSheet("shGift"), 150);
 }

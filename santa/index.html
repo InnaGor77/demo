@@ -350,7 +350,7 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
   </div>
   <div class="form" id="formBody">
     <div class="field"><label for="fName">Имя и фамилия <span class="hint">чтобы Санта не перепутал, если в игре две Марии</span></label><input type="text" id="fName" maxlength="80" autocomplete="name" placeholder="Мария Иванова"></div>
-    <div class="field"><label for="fPhone">Телефон <span class="hint">по желанию, на всякий случай</span></label><input type="tel" id="fPhone" maxlength="20" autocomplete="tel" placeholder="+7"></div>
+    <div class="field"><label for="fPhone">Телефон <span class="hint">на всякий случай, если с посылкой что-то пойдёт не так</span></label><input type="tel" id="fPhone" maxlength="20" autocomplete="tel" placeholder="+7"></div>
     <div class="field"><label>Где удобнее забрать</label>
       <div class="seg" id="seg"><button data-m="ozon" class="on">Ozon</button><button data-m="wb">Wildberries</button></div></div>
     <div class="field"><label for="fCity">Город</label><input type="text" id="fCity" maxlength="60" placeholder="Казань"></div>
@@ -531,7 +531,7 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
   <h2>Как храним <i>данные</i></h2>
   <p class="sub">Коротко и честно</p>
   <p><b>Кто отвечает за данные.</b> Организатор игры <span class="org-name"></span>. Связаться можно через этого бота или в личке.</p>
-  <p><b>Что собираем.</b> Имя и фамилию, город, адрес и номер пункта выдачи Ozon или Wildberries, телефон (если укажешь), пожелания и ссылки на товары, твой номер в Telegram.</p>
+  <p><b>Что собираем.</b> Имя и фамилию, город, адрес и номер пункта выдачи Ozon или Wildberries, телефон, пожелания и ссылки на товары, твой номер в Telegram.</p>
   <p><b>Зачем.</b> Только для игры: чтобы твой Тайный Санта отправил тебе подарок и мог задать вопрос письмом.</p>
   <p><b>Кто видит.</b> Анкету целиком видит только твой Санта, и только после жеребьёвки. Организатор видит список имён, чтобы следить за игрой. Пары, письма и коды она не видит.</p>
   <p><b>Где хранится.</b> На серверах Яндекс Облака в России. Код получения хранится один день и стирается, когда подарок забрали.</p>
@@ -559,6 +559,6 @@ select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
