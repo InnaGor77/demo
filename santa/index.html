@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тайный Санта — образец</title>
+<title>Тайный Санта</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,8 +179,29 @@ textarea{min-height:88px;resize:vertical}
 .env-ico::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#E6CFAC;clip-path:polygon(0 0,100% 0,50% 100%)}
 .env-ico b{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-40%);border-radius:50%;background:var(--red)}
 .env-btn .badge{margin-left:auto;background:var(--red);color:var(--cream);font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px}
-.qr-mini{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px;color:#7d6c62}
-.qr-mini canvas{width:72px;height:72px;border-radius:8px;background:#fff;flex:none;box-shadow:0 0 0 1px var(--cream2)}
+.track-lbl span{flex:1;text-align:center;white-space:nowrap}
+.track-lbl span:first-child{text-align:left}
+.track-lbl span:last-child{text-align:right}
+.gstate{margin-top:10px;font-size:13px;line-height:1.45;color:#7d6c62}
+.ask{margin-top:12px;padding:12px 14px;border-radius:14px;background:#FBEAE4;font-size:13px;line-height:1.45;color:var(--cocoa);animation:askIn .5s cubic-bezier(.3,1.4,.5,1)}
+.ask b{display:block;font-size:14px;margin-bottom:2px}
+@keyframes askIn{from{transform:scale(.9);opacity:0}}
+.code-box{display:flex;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px var(--gold);animation:askIn .6s cubic-bezier(.3,1.4,.5,1)}
+.code-box[hidden],.ask[hidden],.code-box [hidden]{display:none}
+.code-box{cursor:pointer}
+.code-box .cimg{flex:none;width:96px;height:96px;border-radius:8px;overflow:hidden;background:#fff}
+.code-box .cimg canvas,.code-box .cimg img{width:100%;height:100%;object-fit:contain;display:block}
+.code-box small{display:block;font-size:11px;color:#a8988c;margin-top:6px}
+.code-full{position:fixed;inset:0;z-index:70;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.code-full.on{display:flex}
+.code-full img{max-width:100%;max-height:70vh;object-fit:contain}
+.code-full p{font-size:15px;color:var(--cocoa);line-height:1.5}
+.code-full span{font-size:12px;color:#a8988c}
+.code-box b{display:block;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.12em;line-height:1}
+.code-box span{display:block;font-size:13px;color:#7d6c62;margin-top:4px}
+.code-box em{display:inline-block;white-space:nowrap;margin-top:6px;font-style:normal;font-size:12px;font-weight:600;color:var(--red);background:#FBEAE4;border-radius:999px;padding:2px 8px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-size:12px;color:#8a786d}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#e2d4c2}
 
 /* ---------- Нижние листы ---------- */
 .veil{position:fixed;inset:0;background:rgba(20,28,46,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -226,7 +247,7 @@ textarea{min-height:88px;resize:vertical}
 /* QR загрузка */
 .upload{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#fff;border:1.5px dashed #d8c9b6;margin-top:8px;cursor:pointer}
 .upload .ph{width:64px;height:64px;border-radius:10px;background:var(--cream2);display:grid;place-items:center;font-size:24px;flex:none;overflow:hidden}
-.upload .ph img{width:100%;height:100%;object-fit:cover}
+.upload .ph img{width:100%;height:100%;object-fit:contain;background:#fff}
 .upload small{display:block;color:#8a786d;font-size:13px}
 .note{font-size:13px;color:#7d6c62;background:#FBF3E6;border-radius:14px;padding:12px 14px;margin-top:12px}
 
@@ -235,15 +256,57 @@ textarea{min-height:88px;resize:vertical}
 .demo button{padding:6px 12px;border-radius:999px;font-size:12px;color:var(--cream)}
 .demo button.on{background:var(--cream);color:var(--night)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Настоящее приложение: дополнения к образцу ---------- */
+[hidden]{display:none!important}
+.tg .game,.tg .adm{padding-top:calc(28px + env(safe-area-inset-top))}
+.tcap{font-size:12px;color:rgba(247,239,229,.75);margin-top:8px}
+.status.err .dot{background:var(--red);animation:none}
+input.err,textarea.err{border-color:var(--red)}
+.consent.err span{color:var(--red2)}
+.ghost{display:block;margin:20px auto 0;font-size:14px;color:#8a786d;text-decoration:underline;text-underline-offset:3px}
+.adm-link{display:block;width:100%;margin-top:16px;padding:14px;border-radius:16px;background:var(--cream2);font-weight:600;font-size:14px}
+.copyrow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px}
+.copyrow small{display:block;font-size:12px;color:#8a786d}
+.copyrow button{margin-left:auto;flex:none;font-size:12px;font-weight:600;color:var(--red);background:#FBEDEA;border-radius:999px;padding:5px 10px}
+.links{display:grid;gap:6px;font-size:14px}
+.links a{color:var(--red);word-break:break-all}
+.has-new{position:relative}
+.has-new::after{content:"";position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.row3 button.red.has-new::after{background:var(--gold)}
+.msgs{display:grid;gap:10px;margin:4px 0;max-height:50vh;overflow:auto;padding:4px 2px}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.them{justify-self:start;background:#FFFBF4;box-shadow:0 4px 14px rgba(74,59,51,.08);border-bottom-left-radius:4px}
+.msg.me{justify-self:end;background:var(--pine);color:var(--cream);border-bottom-right-radius:4px}
+.msg small{display:block;font-size:11px;opacity:.6;margin-top:4px}
+.empty{text-align:center;color:#8a786d;font-size:14px;padding:18px 0}
+.adm{background:var(--cream);min-height:100vh;padding:calc(72px + env(safe-area-inset-top)) 20px 120px}
+.adm .sub{font-size:14px;color:#7d6c62;margin-bottom:16px}
+.urow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eadcc9;font-size:15px}
+.urow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow em{font-style:normal;font-size:12px;border-radius:999px;padding:3px 9px;background:var(--cream2);flex:none}
+.urow em.ok{background:#E1ECE7;color:var(--pine)}
+.urow em.warn{background:#FBEDEA;color:var(--red2)}
+.urow .x{width:32px;height:32px;border-radius:50%;background:var(--cream2);color:#8a786d;flex:none}
+.abtn{width:100%;min-height:52px;border-radius:16px;background:var(--cream2);font-weight:600;margin-top:10px;padding:0 14px}
+.abtn.red{background:var(--red);color:var(--cream)}
+.abtn.danger{background:transparent;color:var(--red2);box-shadow:inset 0 0 0 1.5px rgba(178,58,58,.5);margin-top:28px}
+.adm h3{font-size:13px;font-weight:600;color:#8a786d;margin:24px 0 6px}
+.exrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
+select{width:100%;font:inherit;font-size:15px;color:var(--cocoa);background:#fff;border:0;border-radius:14px;padding:12px;outline:none;appearance:none}
+.exrow button{width:48px;border-radius:14px;background:var(--pine);color:var(--cream);font-size:22px}
+.policy p{font-size:14px;margin-bottom:10px}
+.policy b{font-weight:600}
+.big-btn.line{background:var(--cream2);color:var(--cocoa)}
 </style>
 </head>
 <body>
 
-<div class="demo" id="demo">
-  <button data-go="home" class="on">Главная</button>
-  <button data-go="form">Анкета</button>
-  <button data-go="reveal">11 декабря</button>
-  <button data-go="game">Игра</button>
+<div class="demo" id="demo" hidden>
+  <button data-demo="reg">Запись</button>
+  <button data-demo="joined">В игре</button>
+  <button data-demo="reveal">11 дек</button>
+  <button data-demo="game">Игра</button>
+  <button data-demo="admin">Панель</button>
 </div>
 
 <!-- ГЛАВНАЯ -->
@@ -256,26 +319,27 @@ textarea{min-height:88px;resize:vertical}
       <h1>Тайный<br><i>Санта</i></h1>
       <p class="lead">Угадай вкус человека, которого никогда не видела</p>
       <div class="timer" id="timer"></div>
+      <div class="tcap" id="tcap"></div>
     </div>
   </div>
   <div class="sheet">
-    <div class="status"><span class="dot"></span><div><b>Запись открыта до 10 декабря</b><small>Подопечную узнаешь 11 декабря утром</small></div></div>
+    <div class="status" id="status"><span class="dot"></span><div><b id="stTitle">Загружаю игру…</b><small id="stSub">Секунду</small></div></div>
     <div class="stats">
       <div class="stat"><div class="n" id="cnt">0</div><div class="l">уже в игре</div></div>
-      <div class="stat"><div class="n">1 500 ₽</div><div class="l">бюджет подарка</div></div>
+      <div class="stat"><div class="n" id="budget">1 500 ₽</div><div class="l">бюджет подарка</div></div>
     </div>
     <h2>Как <i>играем</i></h2>
     <ol class="steps">
-      <li><span class="num">1</span><p><b>Заполни анкету</b>Что любишь, что не дарить и где забрать посылку на Ozon или WB.</p></li>
-      <li><span class="num">2</span><p><b>11 декабря открой коробку</b>Внутри имя подопечной и её вишлист. Кто твой Санта, ты не узнаешь.</p></li>
-      <li><span class="num">3</span><p><b>Отправь подарок до 20 декабря</b>Задай вопрос письмом от Санты, если не уверена. Она не узнает, кто спрашивает.</p></li>
+      <li><span class="num">1</span><p><b>Заполни анкету</b>Что любишь, что не дарить и где забрать посылку на Ozon или WB. Запись до <span class="d-reg">10 декабря</span>.</p></li>
+      <li><span class="num">2</span><p><b><span class="d-reveal">11 декабря</span> открой коробку</b>Внутри имя подопечной и её вишлист. Кто твой Санта, ты не узнаешь.</p></li>
+      <li><span class="num">3</span><p><b>Отправь подарок до <span class="d-send">20 декабря</span></b>Задай вопрос письмом от Санты, если не уверена. Она не узнает, кто спрашивает.</p></li>
     </ol>
     <div class="fox-row">
       <p><b>Угадать важнее, чем потратить</b>Пиши в анкете честно, тогда и тебе угадают.</p>
       <img src="img/lis.webp" alt="">
     </div>
+    <button class="adm-link" id="admLink" hidden>Панель организатора</button>
   </div>
-  <button class="cta" data-go="form">Заполнить анкету</button>
 </section>
 
 <!-- АНКЕТА -->
@@ -285,28 +349,29 @@ textarea{min-height:88px;resize:vertical}
     <img src="img/lis.webp" alt="">
   </div>
   <div class="form" id="formBody">
-    <div class="field"><label>Имя и фамилия <span class="hint">как в паспорте, по ним выдадут заказ</span></label><input type="text" placeholder="Мария Иванова"></div>
-    <div class="field"><label>Телефон <span class="hint">сюда придёт СМС о посылке</span></label><input type="tel" placeholder="+7"></div>
+    <div class="field"><label for="fName">Имя и фамилия <span class="hint">как в паспорте, по ним выдадут заказ</span></label><input type="text" id="fName" maxlength="80" autocomplete="name" placeholder="Мария Иванова"></div>
+    <div class="field"><label for="fPhone">Телефон <span class="hint">сюда придёт СМС о посылке</span></label><input type="tel" id="fPhone" maxlength="20" autocomplete="tel" placeholder="+7"></div>
     <div class="field"><label>Где удобнее забрать</label>
-      <div class="seg" id="seg"><button class="on">Ozon</button><button>Wildberries</button></div></div>
-    <div class="field"><label>Адрес пункта выдачи</label><input type="text" placeholder="Город, улица, дом"></div>
-    <div class="field"><label>Что я люблю <span class="hint">нажми или напиши своё</span></label>
-      <textarea id="love" placeholder="Например: уютные вечера, травяной чай, детективы"></textarea>
+      <div class="seg" id="seg"><button data-m="ozon" class="on">Ozon</button><button data-m="wb">Wildberries</button></div></div>
+    <div class="field"><label for="fCity">Город</label><input type="text" id="fCity" maxlength="60" placeholder="Казань"></div>
+    <div class="field"><label for="fAddr">Адрес пункта выдачи <span class="hint">улица, дом</span></label><input type="text" id="fAddr" maxlength="200" placeholder="ул. Баумана, 44"></div>
+    <div class="field"><label for="love">Что я люблю <span class="hint">нажми или напиши своё</span></label>
+      <textarea id="love" maxlength="600" placeholder="Например: уютные вечера, травяной чай, детективы"></textarea>
       <div class="chips" id="chips">
         <button class="chip">🕯 свечи</button><button class="chip">аромапалочки</button><button class="chip">📚 книги</button>
         <button class="chip">☕ кофе и чай</button><button class="chip">уход и косметика</button><button class="chip">декор для дома</button>
         <button class="chip">🧶 хобби</button><button class="chip">сладкое</button><button class="chip">для релакса</button>
       </div></div>
-    <div class="field"><label>Что мне точно не дарить</label><input type="text" placeholder="Например: сладкое, статуэтки"></div>
-    <div class="field"><label>Ссылки на товары <span class="hint">по желанию</span></label><input type="text" placeholder="ozon.ru/..."></div>
-    <label class="consent"><input type="checkbox" checked><span>Согласна на обработку моих данных для игры. Данные увидит только мой Санта, в январе их удалят. <a href="#">Политика</a></span></label>
+    <div class="field"><label for="fNo">Что мне точно не дарить</label><input type="text" id="fNo" maxlength="300" placeholder="Например: сладкое, статуэтки"></div>
+    <div class="field"><label for="fLinks">Ссылки на товары <span class="hint">по желанию</span></label><textarea id="fLinks" maxlength="600" style="min-height:64px" placeholder="ozon.ru/..."></textarea></div>
+    <label class="consent" id="consentRow"><input type="checkbox" id="fConsent"><span>Согласна на обработку моих данных для игры. Данные увидит только мой Санта, в январе их удалят. <a href="#" id="policyLink">Подробнее</a></span></label>
+    <button class="ghost" id="leaveBtn" hidden>Выйти из игры и удалить анкету</button>
   </div>
   <div class="done" id="formDone" hidden>
     <img src="img/lis.webp" alt="">
     <h2>Ты <i>в игре!</i></h2>
-    <p>11 декабря утром бот пришлёт тебе сообщение. Не пропусти: внутри коробки будет твоя подопечная.</p>
+    <p id="doneText">11 декабря утром бот пришлёт тебе сообщение. Не пропусти: внутри коробки будет твоя подопечная.</p>
   </div>
-  <button class="cta" id="send">Отправить анкету</button>
 </section>
 
 <!-- РАСКРЫТИЕ -->
@@ -323,284 +388,175 @@ textarea{min-height:88px;resize:vertical}
     </div>
   </div>
   <div class="ward" id="ward">
-    <div class="who"><div class="ava">М</div><div><small>Твоя подопечная</small><b>Мария</b></div></div>
+    <div class="who"><div class="ava" id="rAva">М</div><div><small>Твоя подопечная</small><b id="rName">Мария</b></div></div>
     <h3>Что любит</h3>
-    <div class="tags"><span class="tag">🕯 свечи</span><span class="tag">аромапалочки</span><span class="tag">для релакса</span><span class="tag">травяной чай</span><span class="tag">мягкие пледы</span></div>
-    <h3>Не дарить</h3>
-    <div class="tags"><span class="tag no">сладкое</span><span class="tag no">статуэтки</span></div>
+    <div class="tags" id="rLove"></div>
+    <div id="rNoWrap"><h3>Не дарить</h3><div class="tags" id="rNo"></div></div>
+    <div id="rLinksWrap"><h3>Ссылки на товары</h3><div class="links" id="rLinks"></div></div>
     <h3>Куда отправить</h3>
-    <div class="pick"><span class="mk" style="background:#005BFF">Ozon</span><div><b>Казань</b>, ул. Баумана, 44<br><span style="color:#8a786d">до 1 500 ₽ · отправить до 20 декабря</span></div></div>
-    <div class="acts"><button class="btn-line" onclick="openCompose('ward')">✉ Письмо от Санты</button><button class="btn-red" onclick="openGift()">Я дарю</button></div>
-    <button class="big-btn" style="background:var(--pine)" data-go="game">К моей игре</button>
+    <div class="pick"><span class="mk" id="rMk">Ozon</span><div><b id="rCity"></b> <span id="rAddr"></span><br><span style="color:#8a786d" id="rBudget"></span></div></div>
+    <div class="copyrow"><div><small>Получатель</small><span id="rFull"></span></div><button data-copy="rFull">Копировать</button></div>
+    <div class="copyrow"><div><small>Телефон</small><span id="rPhone"></span></div><button data-copy="rPhone">Копировать</button></div>
+    <div class="acts"><button class="btn-line" id="rLetter">✉ Письмо от Санты</button><button class="btn-red" id="rGift">Я дарю</button></div>
+    <button class="big-btn" style="background:var(--pine)" id="toGame">К моей игре</button>
   </div>
 </section>
 
-
-<!-- МОЯ ИГРА (после 11 декабря) -->
+<!-- МОЯ ИГРА -->
 <section class="screen game" id="game">
   <h2>Моя <i>игра</i></h2>
-  <p class="sub">Подарки отправляем до 20 декабря</p>
+  <p class="sub" id="gSub">Подарки отправляем до 20 декабря</p>
 
-  <div class="card">
+  <div class="card" id="giveCard">
     <div class="lbl">Я ТАЙНЫЙ САНТА ДЛЯ</div>
-    <div class="who"><div class="ava" style="background:var(--pine);color:var(--cream)">М</div><div><b>Мария</b><small>Казань · Ozon · до 1 500 ₽</small></div></div>
-    <div class="track-lbl" style="margin-top:16px"><span>Узнала</span><span>Отправила</span><span>Получила</span></div>
-    <div class="track" id="trackGive"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
-    <div class="row3"><button data-go="reveal-card">Вишлист</button><button onclick="openCompose('ward')">✉ Письмо</button><button class="red" id="giveBtn" onclick="openGift()">Я дарю</button></div>
+    <div class="who"><div class="ava" style="background:var(--pine);color:var(--cream)" id="wAva">М</div><div><b id="wName">Мария</b><small id="wMeta"></small></div></div>
+    <div class="track-lbl" style="margin-top:16px"><span>Выбираю</span><span>В пути</span><span>В пункте</span><span>Код</span><span>Получила</span></div>
+    <div class="track" id="trackGive"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i></i><i></i><i></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
+    <div class="gstate" id="giveState"></div>
+    <div class="ask" id="giveAsk" hidden><b id="giveAskT"></b><span id="giveAskS"></span></div>
+    <div class="row3"><button id="wishBtn">Вишлист</button><button id="wardLetters">✉ Письма</button><button class="red" id="giveBtn">Я дарю</button></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="getCard">
     <div class="lbl">МОЙ ТАЙНЫЙ САНТА</div>
     <div class="who"><div class="ava" style="background:var(--cream2)"><img src="img/lis.webp" alt=""></div><div><b>Тайный Санта</b><small>Кто это, так и останется тайной</small></div></div>
-    <button class="env-btn" onclick="openLetter()"><span class="env-ico"><b></b></span><span><b style="font-weight:600">Письмо от Санты</b><br><small style="color:#8a786d">сегодня, 14:20</small></span><span class="badge" id="newBadge">новое</span></button>
-    <div class="track-lbl" style="margin-top:16px"><span>Выбирает</span><span>В пути</span><span>Получила</span></div>
-    <div class="track" id="trackGet"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i class="on"></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
-    <div class="qr-mini" id="qrMini"><canvas id="qrDemo" width="72" height="72"></canvas><span>Санта прислал QR-код. Покажи его в пункте Wildberries, чтобы забрать подарок.</span></div>
-    <div class="row2"><button onclick="openCompose('santa')">Ответить Санте</button><button class="red" id="gotBtn" onclick="gotGift()">Получила 🎉</button></div>
+    <button class="env-btn" id="envBtn"><span class="env-ico"><b></b></span><span><b style="font-weight:600">Письма от Санты</b><br><small style="color:#8a786d" id="envWhen">Писем пока нет</small></span><span class="badge" id="newBadge" hidden>новое</span></button>
+    <div class="track-lbl" style="margin-top:16px"><span>Выбирает</span><span>В пути</span><span>В пункте</span><span>Код</span><span>Получила</span></div>
+    <div class="track" id="trackGet"><div class="line"></div><div class="fill"></div><div class="pts"><i class="on"></i><i></i><i></i><i></i><i></i></div><img class="rider" src="img/lis.webp" alt=""></div>
+    <div class="gstate" id="getState"></div>
+    <div class="code-box" id="codeBox" hidden><div class="cimg" id="codeBoxImg"></div><div><b id="codeBoxTxt"></b><span id="codeBoxNote"></span><em>Действует только сегодня</em><small id="codeBoxTap">Нажми на код, чтобы открыть на весь экран</small></div></div>
+    <div class="row2"><button id="santaLetters">Ответить Санте</button><button class="red" id="getBtn">Иду за подарком</button></div>
   </div>
 </section>
 
-<div class="veil" id="veil" onclick="closeSheets()"></div>
+<!-- ПАНЕЛЬ ОРГАНИЗАТОРА -->
+<section class="screen adm" id="admin">
+  <h2>Панель <i>организатора</i></h2>
+  <p class="sub" id="aPhase">Загружаю…</p>
+  <div class="stats" style="margin:0 0 8px">
+    <div class="stat"><div class="n" id="aCount">0</div><div class="l">анкет заполнено</div></div>
+    <div class="stat"><div class="n" id="aSent">—</div><div class="l" id="aSentL">подарков отправлено</div></div>
+  </div>
+  <button class="abtn red" id="aDraw" hidden>Провести жеребьёвку сейчас</button>
+  <button class="abtn red" id="aReveal" hidden>Разослать «Тук-тук!» сейчас</button>
+  <button class="abtn red" id="aRemind" hidden>Напомнить, кто не отправил</button>
+  <button class="abtn" id="aSummary" hidden>Сводка в бот: кто не отправил</button>
+  <div id="aExclWrap" hidden>
+    <h3>НЕ СТАВИТЬ В ПАРУ <span style="font-weight:400">(подруги, сёстры)</span></h3>
+    <div id="aExcl"></div>
+    <div class="exrow"><select id="exA"></select><select id="exB"></select><button id="exAdd" aria-label="Добавить">+</button></div>
+  </div>
+  <h3>УЧАСТНИЦЫ</h3>
+  <div id="aList"></div>
+  <button class="abtn danger" id="aFinish">Завершить игру и удалить все данные</button>
+  <button class="ghost" id="aBack">Назад</button>
+</section>
+
+<button class="cta" id="cta" hidden>Заполнить анкету</button>
+
+<div class="veil" id="veil"></div>
+
+<!-- лист: переписка -->
+<div class="sheet2" id="shThread">
+  <div class="grab"></div>
+  <h2 id="tTitle">Переписка</h2>
+  <p class="sub" id="tSub"></p>
+  <div class="msgs" id="tList"></div>
+  <button class="big-btn" id="tWrite">Написать письмо</button>
+  <button class="ghost" id="tComplain">Пожаловаться организатору</button>
+</div>
 
 <!-- лист: написать письмо -->
 <div class="sheet2" id="shCompose">
   <div class="grab"></div>
-  <h2 id="cTitle">Письмо <i>Марии</i></h2>
-  <p class="sub" id="cSub">Она не узнает, кто пишет. Подпись будет «Тайный Санта»</p>
+  <h2 id="cTitle">Письмо</h2>
+  <p class="sub" id="cSub"></p>
   <div class="postcard" id="postcard">
     <div class="stamp"><img src="img/lis.webp" alt=""></div>
-    <div class="to" id="cTo">Дорогая Мария!</div>
-    <textarea id="cText" placeholder="Напиши вопрос или пожелание"></textarea>
-    <div class="sign" id="cSign">Твой Тайный Санта</div>
+    <div class="to" id="cTo"></div>
+    <textarea id="cText" maxlength="1000" placeholder="Напиши вопрос или пожелание"></textarea>
+    <div class="sign" id="cSign"></div>
   </div>
   <div class="quick" id="quick">
-    <button>Какие ароматы ты любишь?</button><button>Что из вишлиста хочется больше всего?</button><button>Какой у тебя размер?</button><button>Любишь чай или кофе?</button>
+    <button>Какие ароматы ты любишь?</button><button>Что из вишлиста хочется больше всего?</button><button>Какой у тебя размер?</button><button>Любишь чай или кофе?</button><button>Какой цвет тебе ближе?</button>
   </div>
-  <button class="big-btn" id="cSend" disabled onclick="sendLetter()">Отправить письмо</button>
+  <button class="big-btn" id="cSend" disabled>Отправить письмо</button>
 </div>
 
-<!-- лист: прочитать письмо -->
+<!-- лист: новое письмо в конверте -->
 <div class="sheet2" id="shLetter">
   <div class="grab"></div>
   <h2>Тебе <i>письмо</i></h2>
   <p class="sub">От твоего Тайного Санты</p>
-  <div class="envelope" id="envelope" onclick="openEnvelope()">
+  <div class="envelope" id="envelope">
     <div class="back"></div>
-    <div class="letter"><b>Привет, Аня!</b>Я уже знаю, что ты любишь книги. А какой жанр больше: детективы или что-то уютное, про любовь?<br><span style="font-family:var(--serif);font-style:italic;font-size:18px">Твой Тайный Санта</span></div>
+    <div class="letter"><b id="lTo">Привет!</b><span id="lText"></span><br><span style="font-family:var(--serif);font-style:italic;font-size:18px">Твой Тайный Санта</span></div>
     <div class="front"></div>
     <div class="flap"><div class="seal">С</div></div>
   </div>
   <p class="tap-hint" id="tapHint">Нажми на печать, чтобы открыть</p>
-  <button class="big-btn" onclick="closeSheets();setTimeout(()=>openCompose('santa'),350)">Ответить Санте</button>
+  <button class="big-btn" id="lReply">Ответить Санте</button>
+  <button class="ghost" id="lAll">Вся переписка</button>
 </div>
 
 <!-- лист: я дарю -->
 <div class="sheet2" id="shGift">
   <div class="grab"></div>
   <h2>Я <i>дарю</i></h2>
-  <p class="sub">Мария выбрала Ozon: Казань, ул. Баумана, 44. Оформи заказ на её имя и телефон, свои данные указывать не нужно.</p>
+  <p class="sub" id="gSheetSub"></p>
   <div class="field"><label>Где заказала</label><div class="seg" id="gSeg"><button class="on" data-m="ozon">Ozon</button><button data-m="wb">Wildberries</button></div></div>
-  <div id="gWB" hidden>
-    <label style="display:block">
-      <span style="font-weight:600;font-size:14px">QR-код для получения <span style="font-weight:400;color:#8a786d;font-size:13px">обязательно для WB</span></span>
-      <span class="upload"><span class="ph" id="qrPh">▦</span><span><b style="font-weight:600">Прикрепить скриншот QR</b><small>Его увидит только Мария</small></span></span>
-      <input type="file" accept="image/*" id="qrFile" hidden></label>
-    <div class="note">Без этого QR Мария не сможет забрать заказ в пункте Wildberries. Он появится в приложении WB после оплаты.</div>
-  </div>
-  <div id="gOzon"><div class="field" style="margin:4px 0 0"><label>Номер заказа <span class="hint">по желанию</span></label><input type="text" placeholder="Например, 12345678-0001"></div>
-    <div class="note">Ozon сам пришлёт Марии СМС, когда заказ приедет в пункт.</div></div>
-  <button class="big-btn" id="gSend" onclick="sendGift()">Подарок отправлен</button>
+  <div class="field" style="margin:4px 0 0"><label for="gOrder">Номер заказа <span class="hint">по желанию</span></label><input type="text" id="gOrder" maxlength="60" placeholder="Например, 12345678-0001"></div>
+  <div class="note">Код получения сейчас не нужен: он действует только в день, когда подопечная пойдёт в пункт. В этот день она нажмёт «Иду за подарком», и тебе придёт просьба прислать код.</div>
+  <button class="big-btn" id="gSend">Подарок отправлен 🦊</button>
+</div>
+
+<!-- лист: код получения -->
+<div class="sheet2" id="shCode">
+  <div class="grab"></div>
+  <h2>Код <i>получения</i></h2>
+  <p class="sub">Открой заказ в приложении <span id="codeMk">Ozon</span> и найди код получения. Его увидит только подопечная, и только сегодня.</p>
+  <label style="display:block">
+    <span class="upload"><span class="ph" id="qrPh">▦</span><span><b style="font-weight:600">Загрузить скриншот QR</b><small id="qrHint">Из галереи телефона</small></span></span>
+    <input type="file" accept="image/*" id="qrFile" hidden></label>
+  <div class="or">или</div>
+  <div class="field" style="margin:0"><label for="codeTxt">Цифры кода</label><input type="text" id="codeTxt" maxlength="40" inputmode="numeric" placeholder="Например, 4821"></div>
+  <button class="big-btn" id="codeSend" disabled>Отправить код</button>
+</div>
+
+<!-- лист: политика -->
+<div class="sheet2 policy" id="shPolicy">
+  <div class="grab"></div>
+  <h2>Как храним <i>данные</i></h2>
+  <p class="sub">Коротко и честно</p>
+  <p><b>Кто отвечает за данные.</b> Организатор игры <span class="org-name"></span>. Связаться можно через этого бота или в личке.</p>
+  <p><b>Что собираем.</b> Имя и фамилию, телефон, город и адрес пункта выдачи Ozon или Wildberries, пожелания и ссылки на товары, твой номер в Telegram.</p>
+  <p><b>Зачем.</b> Только для игры: чтобы твой Тайный Санта отправил тебе подарок и мог задать вопрос письмом.</p>
+  <p><b>Кто видит.</b> Анкету целиком видит только твой Санта, и только после жеребьёвки. Организатор видит список имён, чтобы следить за игрой. Пары, письма и коды она не видит.</p>
+  <p><b>Где хранится.</b> На серверах Яндекс Облака в России. Код получения хранится один день и стирается, когда подарок забрали.</p>
+  <p><b>Сколько.</b> До конца игры. В январе 2027 все анкеты, письма и пары удаляются.</p>
+  <p><b>Как отозвать согласие.</b> До жеребьёвки нажми «Выйти из игры» в анкете, после неё напиши организатору. Данные удалим.</p>
+  <button class="big-btn line" onclick="closeSheets()">Понятно</button>
+</div>
+
+<!-- лист: завершить игру -->
+<div class="sheet2" id="shFinish">
+  <div class="grab"></div>
+  <h2>Завершить <i>игру</i></h2>
+  <p class="sub">Всем участницам придёт «Спасибо за игру», потом удалятся все анкеты, пары, письма и коды. Отменить нельзя.</p>
+  <div class="field"><label for="finWord">Впиши слово УДАЛИТЬ</label><input type="text" id="finWord" autocomplete="off"></div>
+  <button class="big-btn" id="finGo" disabled>Удалить все данные</button>
+</div>
+
+<!-- код на весь экран: так его удобнее сканировать в пункте -->
+<div class="code-full" id="codeFull">
+  <img id="fullImg" alt="QR-код получения">
+  <p id="fullTxt">Покажи этот экран в пункте выдачи.<br>Если не сканируется, прибавь яркость.</p>
+  <span>Нажми, чтобы закрыть</span>
 </div>
 
 <div class="toast" id="toast"></div>
-
 <canvas id="confetti"></canvas>
 
-<script>
-const tg = window.Telegram && Telegram.WebApp;
-const inTG = tg && tg.platform && tg.platform !== "unknown";
-if (inTG){ tg.ready(); tg.expand(); document.body.classList.add("tg"); tg.setHeaderColor("#1F2C47"); tg.setBackgroundColor("#1F2C47"); }
-const haptic = (t="light") => { try{ inTG && tg.HapticFeedback.impactOccurred(t) }catch(e){} };
-const notify = (t="success") => { try{ inTG && tg.HapticFeedback.notificationOccurred(t) }catch(e){} };
-
-// ---- Настройки образца ----
-const CONFIG = {
-  revealAt: "2026-12-11T10:00:00+03:00", // когда приходят письма
-  players: 24,
-};
-
-// ---- экраны ----
-function go(id){
-  if(id==="reveal-card") return;
-  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
-  document.querySelectorAll("#demo button").forEach(b=>b.classList.toggle("on", b.dataset.go===id));
-  window.scrollTo(0,0);
-  if(id==="reveal") resetBox();
-  setMain(id);
-}
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{haptic();go(b.dataset.go)}));
-
-function setMain(id){
-  if(!inTG) return;
-  tg.MainButton.offClick(mainHandler);
-  if(id==="home"){ tg.MainButton.setParams({text:"Заполнить анкету",color:"#B23A3A",text_color:"#F7EFE5"}).show() }
-  else if(id==="form"){ tg.MainButton.setParams({text:"Отправить анкету",color:"#B23A3A",text_color:"#F7EFE5"}).show() }
-  else tg.MainButton.hide();
-  tg.MainButton.onClick(mainHandler);
-}
-function mainHandler(){ const on=document.querySelector(".screen.on").id; if(on==="home") go("form"); else if(on==="form") sendForm(); }
-
-// ---- таймер ----
-const units=[["d","дней"],["h","часов"],["m","минут"],["s","секунд"]];
-const timerEl=document.getElementById("timer");
-timerEl.innerHTML=units.map(([k,l])=>`<div class="tcell"><div class="flip" id="f${k}"><span>00</span></div><div class="tlab">${l}</div></div>`).join("");
-const target=new Date(CONFIG.revealAt).getTime();
-function tick(){
-  let s=Math.max(0,Math.floor((target-Date.now())/1000));
-  const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
-  for(const [k] of units){
-    const f=document.getElementById("f"+k), sp=f.firstChild, t=String(v[k]).padStart(2,"0");
-    if(sp.textContent!==t){ sp.textContent=t; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
-  }
-}
-tick(); setInterval(tick,1000);
-
-// ---- счётчик ----
-(function(){ const el=document.getElementById("cnt"); let n=0; const id=setInterval(()=>{ n++; el.textContent=n; if(n>=CONFIG.players) clearInterval(id) },45) })();
-
-// ---- снег ----
-(function(){
-  const c=document.getElementById("snow"), x=c.getContext("2d"); let W,H,fl=[];
-  function size(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
-  size(); addEventListener("resize",size);
-  for(let i=0;i<70;i++) fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.4+.2,w:Math.random()*6});
-  (function loop(t){
-    x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.85)";
-    for(const f of fl){ f.y+=f.s/400; if(f.y>1) f.y=-.02; const px=(f.x+Math.sin(t/2000+f.w)*.01)*W;
-      x.beginPath(); x.arc(px,f.y*H,f.r*devicePixelRatio,0,7); x.fill(); }
-    requestAnimationFrame(loop);
-  })(0);
-})();
-
-// ---- искорки из коробки на картинке ----
-setInterval(()=>{
-  if(!document.getElementById("home").classList.contains("on")) return;
-  const s=document.createElement("i"); s.className="spark";
-  s.style.left=(20+Math.random()*24)+"%"; s.style.top="70%";
-  s.style.setProperty("--dx",(Math.random()*60-30)+"px");
-  s.style.animationDuration=(1.5+Math.random()*1.5)+"s";
-  document.querySelector(".hero").appendChild(s); setTimeout(()=>s.remove(),3200);
-},350);
-
-// ---- анкета ----
-document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{haptic();document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b))});
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
-  haptic(); c.classList.toggle("on");
-  const love=document.getElementById("love"); const word=c.textContent.replace(/^[^\wа-яё]+/i,"").trim();
-  let parts=love.value.split(",").map(s=>s.trim()).filter(Boolean);
-  parts = c.classList.contains("on") ? [...parts,word] : parts.filter(p=>p!==word);
-  love.value=parts.join(", ");
-});
-function sendForm(){
-  notify(); document.getElementById("formBody").hidden=true; document.querySelector(".form-top").hidden=true;
-  document.getElementById("formDone").hidden=false; document.getElementById("send").hidden=true;
-  if(inTG) tg.MainButton.hide(); confetti(90); window.scrollTo(0,0);
-}
-document.getElementById("send").onclick=sendForm;
-
-// ---- коробка ----
-const box=document.getElementById("box"), ward=document.getElementById("ward"), tc=document.getElementById("tapcount");
-let taps=0;
-function resetBox(){
-  taps=0; box.className="box s0"; ward.classList.remove("on"); tc.textContent=""; document.getElementById("rlead").textContent="Стучи по коробке, чтобы открыть";
-  document.getElementById("burst").classList.remove("go");
-}
-box.addEventListener("click",()=>{
-  if(taps>=3) return; taps++;
-  box.classList.remove("s0","shake1","shake2"); void box.offsetWidth;
-  if(taps===1){ haptic("light"); box.classList.add("shake1","s1"); tc.textContent="Ещё разок…"; }
-  if(taps===2){ haptic("medium"); box.classList.add("shake2","s2"); tc.textContent="Она уже светится!"; }
-  if(taps===3){ haptic("heavy"); tc.textContent="";
-    box.classList.add("open"); document.getElementById("burst").classList.add("go");
-    setTimeout(()=>{ notify(); confetti(160); box.classList.add("gone"); },500);
-    setTimeout(()=>{ward.classList.add("on");document.getElementById("rlead").textContent="Вот кому ты даришь подарок";},1100);
-  }
-});
-
-// ---- конфетти ----
-function confetti(n){
-  const c=document.getElementById("confetti"), x=c.getContext("2d"), d=devicePixelRatio;
-  c.width=innerWidth*d; c.height=innerHeight*d;
-  const cols=["#B23A3A","#D8A657","#2F5D50","#F7EFE5","#E8C27A"];
-  const ps=Array.from({length:n},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*16*d,vy:(-Math.random()*16-6)*d,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0],sq:Math.random()<.5}));
-  let f=0;
-  (function loop(){
-    x.clearRect(0,0,c.width,c.height);
-    for(const p of ps){ p.vy+=.45*d; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
-      x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c;
-      if(p.sq) x.fillRect(-p.r*d/2,-p.r*d/4,p.r*d,p.r*d/2); else {x.beginPath();x.arc(0,0,p.r*d/2.5,0,7);x.fill()}
-      x.restore(); }
-    if(++f<150) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height);
-  })();
-}
-
-// ---- моя игра: письма и подарки ----
-function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2800); }
-function openSheet(id){ document.getElementById("veil").classList.add("on"); document.getElementById(id).classList.add("on"); haptic(); if(inTG) tg.MainButton.hide(); }
-function closeSheets(){ document.getElementById("veil").classList.remove("on"); document.querySelectorAll(".sheet2").forEach(x=>x.classList.remove("on")); }
-function setTrack(id,step){
-  const t=document.getElementById(id), pct=step*50;
-  t.querySelector(".fill").style.width=pct+"%"; t.querySelector(".rider").style.left=pct+"%";
-  t.querySelectorAll(".pts i").forEach((p,i)=>p.classList.toggle("on",i<=step));
-}
-let composeTo="ward";
-function openCompose(to){
-  composeTo=to; document.getElementById("postcard").classList.remove("fold");
-  const w=to==="ward";
-  document.getElementById("cTitle").innerHTML= w ? "Письмо <i>Марии</i>" : "Ответ <i>Санте</i>";
-  document.getElementById("cSub").textContent= w ? "Она не узнает, кто пишет. Подпись будет «Тайный Санта»" : "Санта увидит только то, что ты напишешь";
-  document.getElementById("cTo").textContent= w ? "Дорогая Мария!" : "Дорогой Санта!";
-  document.getElementById("cSign").textContent= w ? "Твой Тайный Санта" : "Аня";
-  document.getElementById("quick").style.display= w ? "flex" : "none";
-  document.getElementById("cText").value=""; document.getElementById("cSend").disabled=true;
-  openSheet("shCompose");
-}
-document.getElementById("cText").addEventListener("input",e=>document.getElementById("cSend").disabled=!e.target.value.trim());
-document.querySelectorAll("#quick button").forEach(b=>b.onclick=()=>{haptic();const t=document.getElementById("cText");t.value=(t.value?t.value+" ":"")+b.textContent;document.getElementById("cSend").disabled=false});
-function sendLetter(){
-  notify(); document.getElementById("postcard").classList.add("fold");
-  setTimeout(()=>{ closeSheets(); toast(composeTo==="ward" ? "Письмо улетело к Марии ✉" : "Ответ улетел к Санте ✉"); },900);
-}
-function openLetter(){
-  document.getElementById("envelope").classList.remove("open"); document.getElementById("tapHint").style.visibility="visible";
-  document.getElementById("newBadge").style.display="none"; openSheet("shLetter");
-}
-function openEnvelope(){ const e=document.getElementById("envelope"); if(e.classList.contains("open")) return; e.classList.add("open"); haptic("medium"); document.getElementById("tapHint").style.visibility="hidden"; }
-let market="ozon", qrOk=false;
-document.querySelectorAll("#gSeg button").forEach(b=>b.onclick=()=>{haptic();market=b.dataset.m;
-  document.querySelectorAll("#gSeg button").forEach(x=>x.classList.toggle("on",x===b));
-  document.getElementById("gWB").hidden=market!=="wb"; document.getElementById("gOzon").hidden=market!=="ozon";
-  document.getElementById("gSend").disabled= market==="wb" && !qrOk;});
-document.getElementById("qrFile").addEventListener("change",e=>{const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{document.getElementById("qrPh").innerHTML='<img src="'+r.result+'">'; qrOk=true; document.getElementById("gSend").disabled=false; haptic()}; r.readAsDataURL(f);});
-function openGift(){ if(!document.getElementById("game").classList.contains("on")) go("game"); setTimeout(()=>openSheet("shGift"),150); }
-function sendGift(){
-  notify(); closeSheets(); setTimeout(()=>setTrack("trackGive",1),300);
-  const b=document.getElementById("giveBtn"); b.textContent="В пути"; b.classList.remove("red");
-  setTimeout(()=>toast("Готово! Марии придёт: «Твой подарок уже в пути 🎁»"),500);
-}
-function gotGift(){
-  notify(); setTrack("trackGet",2); confetti(140);
-  const b=document.getElementById("gotBtn"); b.textContent="Получила ✓"; b.classList.remove("red"); b.disabled=true;
-  setTimeout(()=>toast("Твой Санта узнает, что подарок дошёл"),600);
-}
-(function(){ const c=document.getElementById("qrDemo"), x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,72,72); x.fillStyle="#4A3B33";
-  for(let i=0;i<18;i++)for(let j=0;j<18;j++) if(Math.random()<.45) x.fillRect(i*4,j*4,4,4);
-  [[0,0],[50,0],[0,50]].forEach(([a,b])=>{x.fillStyle="#4A3B33";x.fillRect(a,b,22,22);x.fillStyle="#fff";x.fillRect(a+4,b+4,14,14);x.fillStyle="#4A3B33";x.fillRect(a+7,b+7,8,8)}); })();
-document.querySelectorAll('[data-go="reveal-card"]').forEach(b=>b.addEventListener("click",()=>{ go("reveal"); setTimeout(()=>{box.className="box gone";ward.classList.add("on");document.getElementById("rlead").textContent="Вот кому ты даришь подарок";},50); }));
-setTimeout(()=>{setTrack("trackGive",0);setTrack("trackGet",1);},100);
-
-setMain("home");
-</script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
