@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арсений и Вероника — приглашение на свадьбу 11.09.2027</title>
+<meta name="description" content="Арсений и Вероника приглашают вас на свою свадьбу 11 сентября 2027 года в Москве.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A0812">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Превью ссылки в Telegram, ВК, WhatsApp. После публикации заменить og.jpg и адрес на полный: https://домен/og.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Арсений и Вероника">
+<meta property="og:title" content="Арсений и Вероника приглашают вас на свадьбу">
+<meta property="og:description" content="11 сентября 2027, усадьба «Липовый сад». Откройте конверт: внутри дата, программа дня и анкета гостя.">
+<meta property="og:image" content="https://innagor77.github.io/demo/svadba-burgundi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Арсений и Вероника, приглашение на свадьбу 11.09.2027">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Лепестки поверх всего -->
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+<!-- Звук: кнопка появится, только если в папке есть music.mp3 -->
+<button class="sound" id="sound" type="button" aria-label="Выключить музыку" hidden>
+  <span></span><span></span><span></span><span></span>
+</button>
+
+<!-- ВСТУПЛЕНИЕ: конверт -->
+<div class="intro" id="intro">
+  <div class="intro-glow" aria-hidden="true"></div>
+
+  <div class="env-stage" id="envStage">
+    <div class="envelope" id="env">
+      <div class="env-back"></div>
+
+      <div class="letter" id="letter">
+        <div class="letter-frame">
+          <span class="letter-mono">А<i>&amp;</i>В</span>
+          <span class="letter-date">11 · 09 · 2027</span>
+        </div>
+      </div>
+
+      <div class="env-pocket" id="pocket" aria-hidden="true">
+        <span class="pk-wrap"><i class="pk pk-l"></i></span>
+        <span class="pk-wrap"><i class="pk pk-r"></i></span>
+        <span class="pk-wrap pk-wrap-b"><i class="pk pk-b"></i></span>
+      </div>
+
+      <p class="env-to" id="envTo"><small>приглашение для</small><span id="envName">вас</span></p>
+
+      <div class="env-flap" id="flap">
+        <div class="flap-face flap-out"></div>
+        <div class="flap-face flap-in"></div>
+      </div>
+
+      <button class="seal" id="seal" type="button" aria-label="Открыть приглашение">
+        <img class="seal-half seal-l" src="img/seal.webp" alt="" draggable="false">
+        <img class="seal-half seal-r" src="img/seal.webp" alt="" draggable="false">
+      </button>
+    </div>
+  </div>
+
+  <p class="hint" id="hint">коснитесь печати</p>
+</div>
+
+
+
+<main class="page" id="page">
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero" id="hero" aria-label="Приглашение">
+    <div class="hero-frame" aria-hidden="true"></div>
+    <img class="rose rose-tl" src="img/roses.webp" alt="" aria-hidden="true">
+    <img class="rose rose-br" src="img/roses.webp" alt="" aria-hidden="true">
+
+    <p class="hero-greet h-in"><span id="greetName">Дорогие наши</span>,<br><em>приглашаем вас на нашу свадьбу</em></p>
+
+    <figure class="arch h-in">
+      <img src="img/couple.webp" alt="Арсений и Вероника" width="733" height="1100">
+    </figure>
+
+    <svg class="names" id="names" viewBox="0 0 400 290" role="img" aria-label="Арсений и Вероника">
+      <defs>
+        <clipPath id="sweep"><rect id="sweepRect" x="0" y="0" width="0" height="290"/></clipPath>
+      </defs>
+      <g clip-path="url(#sweep)">
+        <text class="nm" x="196" y="100" text-anchor="middle" font-size="88">Арсений</text>
+        <text class="nm amp" x="206" y="168" text-anchor="middle" font-size="58">&amp;</text>
+        <text class="nm" x="206" y="258" text-anchor="middle" font-size="88">Вероника</text>
+      </g>
+    </svg>
+
+    <div class="hero-date h-in">
+      <span>суббота</span>
+      <b>11 <i>сентября</i> 2027</b>
+      <span>Москва</span>
+    </div>
+
+    <a class="scroll-cue h-in" href="#guests">
+      <span>листайте</span>
+      <svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2 V32 M4 24 L12 32 L20 24"/></svg>
+    </a>
+  </section>
+
+  <!-- ДОРОГИЕ ГОСТИ -->
+  <section class="guests" id="guests">
+    <img class="torn" src="img/torn.webp" alt="" aria-hidden="true">
+    <h2 class="script-title rv">Дорогие гости!</h2>
+    <p class="rv">В нашей жизни скоро случится самый тёплый и важный день, и нам очень хочется прожить его рядом с теми, кто нам дорог.</p>
+    <p class="rv">Будем счастливы видеть вас среди гостей и разделить с вами этот вечер.</p>
+    <div class="heart-line rv" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 24 22"><path d="M12 20 C4 14 1 10 1 6.5 C1 3.5 3.5 1 6.5 1 C8.8 1 10.8 2.4 12 4.4 C13.2 2.4 15.2 1 17.5 1 C20.5 1 23 3.5 23 6.5 C23 10 20 14 12 20 Z"/></svg>
+      <i></i>
+    </div>
+    <img class="torn torn-down" src="img/torn.webp" alt="" aria-hidden="true">
+  </section>
+
+  <!-- НАША ИСТОРИЯ -->
+  <section class="story" id="story" aria-label="Наша история">
+    <div class="story-pin">
+      <header class="story-head">
+        <p class="kicker">наша история</p>
+        <h2 class="script-title">Как всё начиналось</h2>
+      </header>
+      <div class="story-stack" id="storyStack">
+        <article class="story-card" style="--r:-2.5deg">
+          <div class="sc-photo"><img src="img/story1.webp" decoding="async" alt="Осень, ливень, Арсений держит зонт над Вероникой у кофейни"></div>
+          <div class="sc-text">
+            <span class="sc-year">осень 2021</span>
+            <h3 class="sc-title">Один зонт на двоих</h3>
+            <p>Ливень у кофейни на Покровке. Он предложил зонт, она предложила допить кофе вместе.</p>
+          </div>
+        </article>
+        <article class="story-card" style="--r:2deg">
+          <div class="sc-photo"><img src="img/story2.webp" alt="Зимний каток, Арсений держит Веронику за руку"></div>
+          <div class="sc-text">
+            <span class="sc-year">зима 2022</span>
+            <h3 class="sc-title">Первое свидание</h3>
+            <p>Каток в парке Горького. Вероника падала, Арсений ловил. Так и решили: дальше вместе.</p>
+          </div>
+        </article>
+        <article class="story-card" style="--r:-1.5deg">
+          <div class="sc-photo"><img src="img/story3.webp" alt="Белая ночь в Петербурге, пара на набережной смотрит на мост"></div>
+          <div class="sc-text">
+            <span class="sc-year">лето 2023</span>
+            <h3 class="sc-title">Белые ночи</h3>
+            <p>Первое путешествие: Петербург, набережная и разведённые мосты до самого утра.</p>
+          </div>
+        </article>
+        <article class="story-card" style="--r:1.5deg">
+          <div class="sc-photo"><img src="img/story4.webp" alt="Закат на крыше, Арсений делает предложение Веронике"></div>
+          <div class="sc-text">
+            <span class="sc-year">осень 2025</span>
+            <h3 class="sc-title">Самое важное «да»</h3>
+            <p>Крыша, закат, дорожка из лепестков и кольцо, которое он прятал три месяца.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЕНДАРЬ -->
+  <section class="sec-wine calendar" id="calendar" aria-label="Дата свадьбы">
+    <img class="torn" src="img/torn.webp" alt="" aria-hidden="true">
+    <p class="kicker rv">сохраните дату</p>
+    <h2 class="script-title rv">Сентябрь 2027</h2>
+    <div class="cal rv">
+      <div class="cal-head" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+      <div class="cal-grid">
+            <span class="cal-day is-empty"></span>
+            <span class="cal-day is-empty"></span>
+            <span class="cal-day">1</span>
+            <span class="cal-day is-we">2</span>
+            <span class="cal-day is-we">3</span>
+            <span class="cal-day">4</span>
+            <span class="cal-day">5</span>
+            <span class="cal-day">6</span>
+            <span class="cal-day">7</span>
+            <span class="cal-day">8</span>
+            <span class="cal-day is-we">9</span>
+            <span class="cal-day is-we">10</span>
+            <span class="cal-day is-date" aria-label="11 сентября, день свадьбы"><b>11</b>
+              <svg class="cal-heart" viewBox="0 0 60 56" aria-hidden="true"><path d="M27 49 C 13 39, 4 30, 5 19 C 6 9, 16 4, 23 8 C 27 10, 29.5 14, 30 18 C 31 12, 35.5 6.5, 42.5 6 C 52 5.5, 57.5 13, 55.5 23 C 53.5 33, 43 41.5, 31 50.5 C 26 54, 21 50, 24 46"/></svg></span>
+            <span class="cal-day">12</span>
+            <span class="cal-day">13</span>
+            <span class="cal-day">14</span>
+            <span class="cal-day">15</span>
+            <span class="cal-day is-we">16</span>
+            <span class="cal-day is-we">17</span>
+            <span class="cal-day">18</span>
+            <span class="cal-day">19</span>
+            <span class="cal-day">20</span>
+            <span class="cal-day">21</span>
+            <span class="cal-day">22</span>
+            <span class="cal-day is-we">23</span>
+            <span class="cal-day is-we">24</span>
+            <span class="cal-day">25</span>
+            <span class="cal-day">26</span>
+            <span class="cal-day">27</span>
+            <span class="cal-day">28</span>
+            <span class="cal-day">29</span>
+            <span class="cal-day is-we">30</span>
+      </div>
+    </div>
+    <p class="count-label rv">до нашего дня осталось</p>
+    <div class="countdown rv" id="countdown" role="timer" aria-live="off">
+      <div><b data-k="d">000</b><span data-l="d">дней</span></div>
+      <div><b data-k="h">00</b><span data-l="h">часов</span></div>
+      <div><b data-k="m">00</b><span data-l="m">минут</span></div>
+      <div><b data-k="s">00</b><span data-l="s">секунд</span></div>
+    </div>
+    <button class="btn-gold rv" id="addCal" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+      Добавить в календарь
+    </button>
+    <img class="torn torn-down" src="img/torn.webp" alt="" aria-hidden="true">
+  </section>
+
+  <!-- ТАЙМИНГ -->
+  <section class="timing" id="timing" aria-label="Программа дня">
+    <p class="kicker rv">программа дня</p>
+    <h2 class="script-title rv">Как пройдёт вечер</h2>
+    <div class="tl-wrap" id="timeline">
+      <span class="tl-line" aria-hidden="true"><i id="tlFill"></i></span>
+      <ol class="tl">
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h5l-.6 5.5a1.9 1.9 0 0 1-3.8 0L6 3z"/><path d="M8.5 10.3V18M6 18h5"/><path d="M13 3h5l-.6 5.5a1.9 1.9 0 0 1-3.8 0L13 3z"/><path d="M15.5 10.3V18M13 18h5"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">14:30</time>
+            <h3 class="tl-title">Сбор гостей</h3>
+            <p>Бокал игристого, живая музыка и время поздороваться со всеми</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="M9 4.5l1.6 2-1.6 2-1.6-2z"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">15:00</time>
+            <h3 class="tl-title">Церемония</h3>
+            <p>Выездная регистрация в саду усадьбы</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">16:00</time>
+            <h3 class="tl-title">Фотосессия</h3>
+            <p>Общие фото с гостями и лёгкий фуршет</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M12 10.5V8.5M10.5 8.5h3"/><path d="M3 20h18"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">17:00</time>
+            <h3 class="tl-title">Банкет</h3>
+            <p>Ужин, тосты и тёплые слова</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5H9V5.5l10-2v11.5"/><path d="M19 15a2.5 2.5 0 1 1-2.5-2.5H19"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">20:00</time>
+            <h3 class="tl-title">Первый танец</h3>
+            <p>Наш танец, а потом танцуют все</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-5.5h14V20M7 14.5v-3h10v3"/><path d="M12 11.5V9"/><path d="M12 9c-1.1-.9-1.1-2.2 0-3.4 1.1 1.2 1.1 2.5 0 3.4z"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">21:30</time>
+            <h3 class="tl-title">Свадебный торт</h3>
+            <p>Разрезаем вместе</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span>
+          <div class="tl-body">
+            <time class="tl-time">23:00</time>
+            <h3 class="tl-title">Финал вечера</h3>
+            <p>Бенгальские огни и проводы молодых</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- МЕСТО -->
+  <section class="sec-wine venue" id="venue" aria-label="Место">
+    <img class="torn" src="img/torn.webp" alt="" aria-hidden="true">
+    <p class="kicker rv">где мы встретимся</p>
+    <h2 class="script-title rv">Усадьба «Липовый сад»</h2>
+    <figure class="venue-photo" id="venuePhoto">
+      <div class="venue-clip"><img src="img/venue.webp" alt="Белая усадьба с колоннами, перед ней в саду арка из роз и ряды стульев для церемонии" loading="lazy" width="720" height="900"></div>
+      <span class="venue-frame" aria-hidden="true"></span>
+    </figure>
+    <address class="venue-addr rv">
+      Московская область, Истринский округ,<br>деревня Лукино, Липовая аллея, 1
+    </address>
+    <ul class="venue-notes rv">
+      <li><b>Трансфер</b>автобус от метро «Тушинская» в 13:15</li>
+      <li><b>Парковка</b>бесплатная, у главных ворот</li>
+    </ul>
+    <a class="btn-gold rv" href="https://yandex.ru/maps/?text=%D0%98%D1%81%D1%82%D1%80%D0%B0" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      Открыть в Яндекс Картах
+    </a>
+    <img class="torn torn-down" src="img/torn.webp" alt="" aria-hidden="true">
+  </section>
+
+  <!-- ДРЕСС-КОД -->
+  <section class="dress" id="dress" aria-label="Дресс-код">
+    <p class="kicker rv">дресс-код</p>
+    <h2 class="script-title rv">Палитра вечера</h2>
+    <p class="dress-lead rv">Будем рады, если вы поддержите цвета нашего дня в своём образе</p>
+    <div class="fan" id="fan">
+      <button class="sw" type="button" style="--i:0" data-name="Бургунди"><img src="img/fabric-1.webp" alt="Бархат цвета бургунди"></button>
+      <button class="sw" type="button" style="--i:1" data-name="Тёмное вино"><img src="img/fabric-2.webp" alt="Атлас цвета тёмного вина"></button>
+      <button class="sw" type="button" style="--i:2" data-name="Шампань"><img src="img/fabric-3.webp" alt="Шёлк цвета шампань"></button>
+      <button class="sw" type="button" style="--i:3" data-name="Пудровая роза"><img src="img/fabric-4.webp" alt="Шифон цвета пудровой розы"></button>
+      <button class="sw" type="button" style="--i:4" data-name="Чёрный"><img src="img/fabric-5.webp" alt="Чёрный креп"></button>
+    </div>
+    <p class="fan-name" id="fanName" aria-live="polite">&nbsp;</p>
+    <ul class="dress-chips rv" aria-label="Цвета">
+      <li style="--c:#5E0F1E">бургунди</li>
+      <li style="--c:#3A0812">вино</li>
+      <li style="--c:#E6D3B3">шампань</li>
+      <li style="--c:#D9A9A0">пудра</li>
+      <li style="--c:#1A1214">чёрный</li>
+    </ul>
+    <div class="dress-rules rv">
+      <p><b>Дамам</b>платья миди или в пол, лёгкие ткани</p>
+      <p><b>Господам</b>костюм, галстук по желанию</p>
+      <p class="dress-note">Пожалуйста, не выбирайте белый: в этот день он только у невесты</p>
+    </div>
+  </section>
+
+  <!-- АНКЕТА ГОСТЯ: сайт ничего не хранит, ответ уходит паре сообщением.
+       Для настоящей пары впишите data-tg="ник_без_@" и/или data-wa="79991234567". Пусто = демо. -->
+  <section class="sec-wine rsvp" id="rsvp" aria-label="Анкета гостя" data-tg="" data-wa="">
+    <img class="torn" src="img/torn.webp" alt="" aria-hidden="true">
+    <p class="kicker rv">анкета гостя</p>
+    <h2 class="script-title rv">Вы будете с нами?</h2>
+    <p class="rsvp-lead rv">Пожалуйста, ответьте до 1&nbsp;августа 2027, чтобы мы всё подготовили</p>
+
+    <div class="rsvp-card" id="rsvpCard">
+      <div class="rsvp-inner">
+        <form class="rsvp-face rsvp-front" id="rsvpForm" novalidate>
+          <span class="rsvp-mono" aria-hidden="true">А&amp;В</span>
+
+          <label class="fld">
+            <span class="fld-l" id="nameL">Имя и фамилия</span>
+            <input type="text" name="name" id="rsvpName" autocomplete="name" maxlength="60" required>
+          </label>
+
+          <fieldset class="fld">
+            <legend class="fld-l">Ваш ответ</legend>
+            <div class="choice2">
+              <label><input type="radio" name="go" value="yes" required><span data-one="С радостью приду" data-many="С радостью придём">С радостью приду</span></label>
+              <label><input type="radio" name="go" value="no"><span data-one="К сожалению, не смогу" data-many="К сожалению, не сможем">К сожалению, не смогу</span></label>
+            </div>
+          </fieldset>
+
+          <div class="if-yes" id="ifYes">
+            <div class="fld">
+              <span class="fld-l" id="cntL">Сколько вас будет</span>
+              <div class="stepper" role="group" aria-labelledby="cntL">
+                <button type="button" data-step="-1" aria-label="Меньше">−</button>
+                <output id="rsvpCount">1</output>
+                <button type="button" data-step="1" aria-label="Больше">+</button>
+              </div>
+            </div>
+
+            <label class="fld" id="withFld" hidden>
+              <span class="fld-l">Кто придёт с вами</span>
+              <input type="text" name="with" id="rsvpWith" maxlength="120" placeholder="имена через запятую">
+            </label>
+
+            <fieldset class="fld">
+              <legend class="fld-l">Что будете пить</legend>
+              <div class="chips">
+                <label><input type="checkbox" name="drink" value="игристое"><span>игристое</span></label>
+                <label><input type="checkbox" name="drink" value="красное вино"><span>красное вино</span></label>
+                <label><input type="checkbox" name="drink" value="белое вино"><span>белое вино</span></label>
+                <label><input type="checkbox" name="drink" value="крепкое"><span>крепкое</span></label>
+                <label><input type="checkbox" name="drink" value="без алкоголя"><span>без алкоголя</span></label>
+              </div>
+            </fieldset>
+
+            <label class="fld switch">
+              <input type="checkbox" name="bus">
+              <span class="sw-track" aria-hidden="true"></span>
+              <span>Нужен трансфер от метро</span>
+            </label>
+
+            <label class="fld">
+              <span class="fld-l">Пожелания к меню</span>
+              <textarea name="note" rows="2" maxlength="300"></textarea>
+            </label>
+          </div>
+
+          <p class="rsvp-err" id="rsvpErr" role="alert"></p>
+          <button class="btn-wine" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-4 16-8-6.8M21 4 9 13.2V19l3.2-3.4"/></svg>
+            Отправить ответ
+          </button>
+          <p class="rsvp-small">Ответ придёт Веронике сообщением в Telegram</p>
+        </form>
+
+        <div class="rsvp-face rsvp-back" id="rsvpBack" aria-live="polite">
+          <span class="rsvp-mono" aria-hidden="true">А&amp;В</span>
+          <p class="rsvp-thx" id="rsvpThx">Спасибо!</p>
+          <p class="rsvp-sub" id="rsvpSub">Ждём вас 11 сентября</p>
+          <div class="rsvp-msg">
+            <span class="fld-l">Ваше сообщение</span>
+            <p id="rsvpMsg"></p>
+          </div>
+          <p class="rsvp-small" id="rsvpDemo">Это демо: у настоящей пары сообщение сразу откроется в Telegram</p>
+          <button class="rsvp-edit" type="button" id="rsvpEdit">Изменить ответ</button>
+        </div>
+      </div>
+    </div>
+    <img class="torn torn-down" src="img/torn.webp" alt="" aria-hidden="true">
+  </section>
+
+  <!-- ДЕТАЛИ -->
+  <section class="details" id="details" aria-label="Детали">
+    <p class="kicker rv">несколько деталей</p>
+    <h2 class="script-title rv">Важно знать</h2>
+    <ul class="det">
+      <li class="det-item">
+        <svg class="det-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15h34v24H7z"/><path d="M7 15l17 13 17-13"/><path d="M24 15c-3-6-10-6-10-2 0 3 6 2 10 2 4 0 10 1 10-2 0-4-7-4-10 2z"/></svg>
+        <div><h3>Подарки</h3><p>Мы копим на свадебное путешествие, поэтому будем благодарны за вклад в конверте</p></div>
+      </li>
+      <li class="det-item">
+        <svg class="det-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 5h10v8c0 3 4 5 4 11v17a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V24c0-6 4-8 4-11z"/><path d="M15 27h18M15 36h18"/></svg>
+        <div><h3>Вместо цветов</h3><p>Сразу после свадьбы мы улетаем, и букеты не дождутся нас. Лучше подарите бутылку любимого вина в нашу коллекцию</p></div>
+      </li>
+      <li class="det-item">
+        <svg class="det-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14"/><path d="M33 9l3-3M15 9l-3-3"/></svg>
+        <div><h3>Приходите с детьми</h3><p>Будем рады маленьким гостям: для них будет детская зона с аниматором. Отметьте детей в анкете, когда считаете гостей</p></div>
+      </li>
+      <li class="det-item">
+        <svg class="det-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="3"/><circle cx="24" cy="26" r="7"/><path d="M17 14l3-5h8l3 5"/></svg>
+        <div><h3>Фото и видео</h3><p>Весь день будет работать фотограф, но и ваши кадры с телефонов нам очень дороги. Делитесь ими с хэштегом <b class="tag">#АрсенийИВероника</b></p></div>
+      </li>
+    </ul>
+    <div class="det-org rv">
+      <p class="fld-l">организатор</p>
+      <p class="det-org-name">Марина</p>
+      <p class="det-org-text">Опаздываете, не можете найти вход или готовите сюрприз для нас? Звоните Марине: в этот день она отвечает за всё, чтобы мы могли просто радоваться</p>
+      <a class="btn-wine det-btn" href="tel:+79000000000">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+        +7 900 000-00-00
+      </a>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="finale" id="finale" aria-label="До встречи">
+    <img class="torn" src="img/torn.webp" alt="" aria-hidden="true">
+    <div class="finale-in">
+      <p class="kicker">с нетерпением ждём</p>
+      <h2 class="finale-title" id="finaleTitle">До встречи</h2>
+      <p class="finale-date">11 · 09 · 2027</p>
+      <div class="finale-seal" id="finaleSeal"><img src="img/seal.webp" alt="Сургучная печать с монограммой А и В"></div>
+      <p class="finale-sign">С любовью,<br><span>Арсений и Вероника</span></p>
+    </div>
+    <div class="finale-bgwrap" aria-hidden="true"><img class="finale-bg" src="img/finale.webp" alt="" loading="lazy"></div>
+    <a class="finale-up" href="#hero">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      к началу приглашения
+    </a>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
