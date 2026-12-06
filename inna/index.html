@@ -91,12 +91,22 @@
   .tags span{font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:99px; border:1px solid rgba(20,32,31,.16)}
 
   /* мини-переписка с помощником */
-  .chat{margin:20px 0 4px; display:flex; flex-direction:column; gap:8px; min-height:132px}
+  .chat{margin:20px 0 4px; display:flex; flex-direction:column; gap:8px; min-height:236px}
   .msg{max-width:82%; padding:10px 14px; border-radius:18px; font-size:14px; line-height:1.35; opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s}
   .msg.show{opacity:1; transform:none}
   .msg.me{align-self:flex-end; background:rgba(242,246,245,.08); border-bottom-right-radius:6px}
   .msg.bot{align-self:flex-start; background:rgba(95,220,203,.12); border:1px solid rgba(95,220,203,.28); border-bottom-left-radius:6px}
-  .msg.bot b{color:var(--mint); font-weight:700}
+  .crew{display:flex; align-items:center; gap:12px; margin-top:20px; padding:12px; border-radius:18px; background:rgba(242,246,245,.05); border:1px solid rgba(214,178,102,.25)}
+  .faces{display:flex; flex:none}
+  .faces img{width:44px; height:44px; border-radius:50%; border:2px solid var(--night); margin-left:-14px; background:#10252a}
+  .faces img:first-child{margin-left:0}
+  .crew-t{font-size:12px; line-height:1.35; color:var(--fog)}
+  .crew-t b{display:block; font:500 11px/1.2 var(--cap); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:3px}
+  .msg.bot{display:flex; gap:9px; align-items:flex-end; background:none; border:0; padding:0}
+  .msg.bot img{width:36px; height:36px; border-radius:50%; flex:none}
+  .msg.bot span{padding:9px 13px; border-radius:16px 16px 16px 5px; background:rgba(242,246,245,.07)}
+  .msg.bot b{display:block; color:var(--mint); font:500 10px/1 var(--cap); letter-spacing:.14em; text-transform:uppercase; margin-bottom:5px}
+  .msg.me{background:rgba(95,220,203,.14); border:1px solid rgba(95,220,203,.3)}
 
   .tg .hand{display:block; margin-top:10px; font:italic 400 24px var(--serif); color:var(--gold-ink); transform:rotate(-3deg); transform-origin:left}
 
@@ -172,11 +182,16 @@
     <div class="top"><span class="num">02</span>
       <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     <h2 class="title"><em>ИИ</em>-помощники</h2>
-    <p class="sub">Что умеют, как работают и сколько стоят</p>
+    <p class="sub">Обученные под вас помощники в Telegram: тексты, монтаж, визуал и другая рутина. Что умеют и сколько стоят</p>
+    <div class="crew">
+      <div class="faces"><img src="img/helpers/mashka.webp" alt="Машка"><img src="img/helpers/maks.webp" alt="Макс"><img src="img/helpers/marusya.webp" alt="Маруся"><img src="img/helpers/sanya.webp" alt="Саня"><img src="img/helpers/dimon.webp" alt="Димон"><img src="img/helpers/sonka.webp" alt="Сонька"></div>
+      <div class="crew-t"><b>Бригада контента</b>Машка, Макс, Маруся, Саня, Димон, Сонька</div>
+    </div>
     <div class="chat" id="chat" aria-hidden="true">
-      <div class="msg me">Можно записаться на пятницу вечером?</div>
-      <div class="msg bot">Конечно! Свободно в <b>18:00</b> и <b>19:30</b>. Какое время удобнее?</div>
-      <div class="msg me">В 18:00</div>
+      <div class="msg me">Нужен рилс про запись на декабрь</div>
+      <div class="msg bot"><img src="img/helpers/mashka.webp" alt=""><span><b>Машка</b>Тема и план готовы, передаю Максу</span></div>
+      <div class="msg bot"><img src="img/helpers/maks.webp" alt=""><span><b>Макс</b>Сценарий готов, три дубля на выбор</span></div>
+      <div class="msg bot"><img src="img/helpers/marusya.webp" alt=""><span><b>Маруся</b>Смонтировала, субтитры на месте</span></div>
     </div>
   </a>
 
