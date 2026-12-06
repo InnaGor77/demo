@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ИИ-помощники в Telegram — Инна Горулько</title>
+<meta name="description" content="ИИ-помощники (ассистенты, агенты) в Telegram, обученные под вас: личный ассистент, посты и сценарии, монтаж рилсов, конкуренты и визуал. Вы только проверяете с телефона.">
+<!-- пока страница не запущена: убрать перед публикацией -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071113">
+<meta property="og:image" content="https://innagor77.github.io/demo/inna/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#071113; --night-2:#0c1b1e; --night-3:#10252a; --mint:#5FDCCB; --gold:#D6B266; --gold-2:#E8CC8E;
+    --white:#F2F6F5; --fog:#B7C9C6; --dust:#7d9592;
+    --ivory:#F3EEE2; --ivory-2:#E9E2D2; --teal:#0F6B63; --gold-ink:#9C7A35; --ink:#14201f; --muted:#56625f;
+    --serif:"Playfair Display",Georgia,serif; --cap:Oswald,sans-serif; --body:Manrope,system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --line:rgba(214,178,102,.28); --line-2:rgba(183,201,198,.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{background:var(--night); color:var(--white); font-family:var(--body); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  /* тонкая сетка и круги на фоне (приём Aurel) */
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(95,220,203,.10), transparent 38%),
+      radial-gradient(circle at 10% 70%, rgba(214,178,102,.06), transparent 40%),
+      linear-gradient(rgba(183,201,198,.035) 1px, transparent 1px) 0 0/100% 72px}
+  a{color:inherit; text-decoration:none}
+  img{display:block; max-width:100%}
+  .in{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 20px}
+  .cap{font-family:var(--cap); font-weight:500; text-transform:uppercase; letter-spacing:.22em; font-size:11.5px}
+  .gold{color:var(--gold)}
+  .h2{font-family:var(--serif); font-weight:400; font-size:clamp(32px,7.4vw,56px); line-height:1.08; letter-spacing:-.01em}
+  .h2 i{color:var(--gold); font-style:italic}
+  .lead{color:var(--fog); font-size:16px; max-width:560px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 24px; border-radius:12px; font-weight:700; font-size:15px; transition:transform .35s var(--ease), background .3s, border-color .3s}
+  .btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:var(--night)}
+  .btn.line{border:1px solid var(--line); color:var(--white)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.line:hover{border-color:var(--gold)}
+  .btn svg{width:16px; height:16px}
+
+  /* ---------- верх ---------- */
+  .nav{display:flex; justify-content:space-between; align-items:center; padding-top:18px}
+  .nav a.back{display:inline-flex; gap:8px; align-items:center; color:var(--fog)}
+  .nav a.back svg{width:14px; height:14px}
+  .nav .btn{padding:10px 16px; font-size:13px; border-radius:10px}
+
+  /* ---------- шапка ---------- */
+  .hero{padding:34px 0 0}
+  .hero .grid{display:grid; gap:10px}
+  .hero .cap{color:var(--gold)}
+  .hero h1{margin-top:16px; font-family:var(--cap); font-weight:500; text-transform:uppercase; font-size:clamp(44px,13vw,92px); line-height:.98; letter-spacing:.01em}
+  .hero h1 .s{display:block}
+  .hero h1 em{display:block; margin-top:8px; font:italic 400 .58em/1.1 var(--serif); text-transform:none; color:var(--gold); letter-spacing:0}
+  .hero .lead{margin-top:20px}
+  .hero .btns{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .proof{display:flex; align-items:center; gap:14px; margin-top:26px}
+  .avas{display:flex; flex:none}
+  .avas img{width:38px; height:38px; border-radius:50%; border:2px solid var(--night); margin-left:-10px; background:var(--night-3)}
+  .avas img:first-child{margin-left:0}
+  .proof p{font-size:13px; color:var(--fog); line-height:1.4}
+  .proof b{color:var(--gold); letter-spacing:.12em; font-size:12px}
+
+  .visual{position:relative; height:clamp(420px,118vw,600px); margin-top:20px}
+  .glow{position:absolute; left:50%; bottom:0; width:86%; height:84%; transform:translateX(-50%); border-radius:999px 999px 0 0; background:linear-gradient(180deg,#123236,var(--night) 92%); overflow:hidden}
+  .glow::after{content:""; position:absolute; inset:10px 10px 0; border:1px solid rgba(214,178,102,.5); border-bottom:0; border-radius:999px 999px 0 0}
+  .glow::before{content:""; position:absolute; inset:0; background:radial-gradient(55% 40% at 50% 26%, rgba(95,220,203,.2), transparent 70%)}
+  .visual .photo{position:absolute; z-index:2; left:50%; bottom:0; height:94%; width:auto; max-width:none; transform:translateX(-50%); filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+  .visual::after{content:""; position:absolute; z-index:3; left:0; right:0; bottom:0; height:80px; background:linear-gradient(transparent,var(--night))}
+  /* сообщения помощников вокруг фото */
+  .bub{position:absolute; z-index:4; display:flex; align-items:center; gap:10px; padding:9px 14px 9px 9px; border-radius:16px; background:rgba(12,27,30,.86); border:1px solid var(--line-2); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 18px 40px -16px rgba(0,0,0,.6); max-width:240px}
+  .bub img{width:34px; height:34px; border-radius:50%; flex:none}
+  .bub small{display:block; font:500 10px/1 var(--cap); letter-spacing:.16em; text-transform:uppercase; color:var(--mint); margin-bottom:4px}
+  .bub span{font-size:13px; line-height:1.3}
+  /* на телефоне сообщения ниже лица, третье прячем */
+  .bub{max-width:210px}
+  .bub span{font-size:12.5px}
+  .bub.b1{left:0; bottom:34%}
+  .bub.b2{right:0; bottom:14%}
+  .bub.b3{display:none}
+  .js .bub{opacity:0; transform:translateY(14px) scale(.96); transition:opacity .7s var(--ease), transform .7s var(--ease)}
+  .js .bub.on{opacity:1; transform:none}
+
+  /* ---------- полоса площадок ---------- */
+  .where{border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); padding:20px 0; position:relative; z-index:1; background:rgba(7,17,19,.6)}
+  .where .in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 30px}
+  .where .cap{color:var(--dust); font-size:10.5px}
+  .where .list{display:flex; flex-wrap:wrap; gap:10px 34px}
+  .where .list span{font:400 21px/1 var(--serif); color:var(--fog)}
+  .where .list span:nth-child(even){font-style:italic; color:var(--gold)}
+
+  section{position:relative; z-index:1}
+  .sec{padding:90px 0 0}
+  .center{text-align:center}
+  .center .lead{margin:16px auto 0}
+
+  /* ---------- шесть помощников ---------- */
+  .team{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:40px}
+  .hc{border:1px solid var(--line-2); border-radius:18px; padding:20px 16px 20px; background:linear-gradient(180deg,rgba(16,37,42,.65),rgba(7,17,19,.4)); text-align:center; transition:border-color .4s, transform .5s var(--ease)}
+  .hc:hover{border-color:var(--line); transform:translateY(-4px)}
+  .hc img{width:76px; height:76px; border-radius:50%; margin:0 auto; border:1px solid var(--line)}
+  .hc b{display:block; margin-top:14px; font-family:var(--serif); font-weight:400; font-size:22px}
+  .hc em{display:block; margin-top:4px; font:500 10.5px/1.3 var(--cap); letter-spacing:.16em; text-transform:uppercase; font-style:normal; color:var(--gold)}
+  .hc p{margin-top:10px; font-size:13px; color:var(--fog); line-height:1.45}
+
+  .yours{display:grid; gap:18px; margin-top:14px; padding:26px 22px; border-radius:18px; border:1px dashed var(--gold); text-align:left; align-items:center; background:rgba(214,178,102,.05)}
+  .yours .plus{width:58px; height:58px; border-radius:50%; border:1px solid var(--gold); display:grid; place-items:center; font:300 34px/1 var(--serif); color:var(--gold)}
+  .yours .cap{color:var(--gold)}
+  .yours h3{margin-top:8px; font:400 clamp(24px,5.6vw,32px)/1.15 var(--serif)}
+  .yours h3 i{color:var(--gold)}
+  .yours p{margin-top:10px; color:var(--fog); font-size:14.5px; max-width:720px}
+  /* ---------- обученный, а не сырой ---------- */
+  .train{display:grid; gap:14px; margin-top:40px}
+  .tc{border-radius:20px; padding:28px 24px}
+  .tc.self{border:1px dashed rgba(183,201,198,.22)}
+  .tc.self .cap{color:var(--dust)}
+  .tc.self ul{list-style:none; margin-top:18px; display:grid; gap:12px}
+  .tc.self li{display:grid; grid-template-columns:20px 1fr; gap:8px; color:var(--dust); font-size:14.5px}
+  .tc.self li::before{content:"—"; color:var(--dust)}
+  .tc .tail{margin-top:18px; font:italic 400 17px/1.4 var(--serif); color:var(--fog)}
+  .tc.me{border:1px solid var(--gold); background:linear-gradient(180deg,rgba(214,178,102,.08),rgba(7,17,19,.5) 60%)}
+  .tc.me .cap{color:var(--gold)}
+  .tc.me ol{list-style:none; margin-top:16px; counter-reset:t}
+  .tc.me li{display:grid; grid-template-columns:44px 1fr; padding:12px 0; border-top:1px solid var(--line-2)}
+  .tc.me li:first-child{border-top:0}
+  .tc.me li::before{counter-increment:t; content:"0" counter(t); font:italic 400 20px var(--serif); color:var(--gold)}
+  .tc.me li b{display:block; font-size:15px} .tc.me li span{font-size:14px; color:var(--fog)}
+  .center{text-align:center}
+  .deduct{margin:-6px 0 18px; padding:10px 12px; border-radius:10px; background:rgba(95,220,203,.08); border:1px solid rgba(95,220,203,.25); font-size:13px; color:var(--mint); text-align:center}
+  /* ---------- как работает: бумажная записка (приём Calder) ---------- */
+  .how{display:grid; gap:24px; margin-top:40px; align-items:center}
+  .memo{background:var(--ivory); color:var(--ink); border-radius:6px; padding:30px 26px 26px; position:relative; box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  .memo .cap{color:var(--gold-ink)}
+  .memo h3{margin-top:10px; font:400 clamp(26px,6vw,34px)/1.1 var(--serif)}
+  .memo h3 i{color:var(--teal)}
+  .memo ol{list-style:none; margin-top:22px; counter-reset:s}
+  .memo li{display:grid; grid-template-columns:46px 1fr; gap:4px; padding:14px 0; border-top:1px solid rgba(20,32,31,.12)}
+  .memo li::before{counter-increment:s; content:"§" counter(s); font:italic 500 18px var(--serif); color:var(--gold-ink)}
+  .memo li b{display:block; font-weight:700; font-size:15px}
+  .memo li span{font-size:14px; color:var(--muted)}
+  .seal{position:absolute; right:18px; top:-30px; width:84px; height:84px; border-radius:50%; background:var(--teal); color:var(--ivory); display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+  .seal svg{position:absolute; inset:0; width:100%; height:100%; animation:spin 30s linear infinite}
+  .seal text{font-family:var(--cap); font-size:9px; letter-spacing:.28em; fill:var(--ivory); text-transform:uppercase}
+  .seal b{font:italic 400 26px var(--serif)}
+
+  .chat{border:1px solid var(--line-2); border-radius:22px; background:rgba(12,27,30,.7); padding:18px 16px; display:flex; flex-direction:column; gap:10px}
+  .chat .head{display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line-2)}
+  .chat .head .dot{width:36px; height:36px; border-radius:50%; background:var(--teal); display:grid; place-items:center; font:italic 400 18px var(--serif); color:var(--ivory)}
+  .chat .head b{font-size:14px; display:block} .chat .head small{font-size:12px; color:var(--mint)}
+  .m{display:flex; gap:8px; align-items:flex-end; max-width:88%; opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s}
+  .m.show{opacity:1; transform:none}
+  .m img{width:28px; height:28px; border-radius:50%; flex:none}
+  .m p{padding:9px 13px; border-radius:16px 16px 16px 5px; background:rgba(242,246,245,.07); font-size:14px; line-height:1.35}
+  .m p small{display:block; font:500 10px/1 var(--cap); letter-spacing:.14em; text-transform:uppercase; color:var(--mint); margin-bottom:5px}
+  .m.me{align-self:flex-end}
+  .m.me p{background:rgba(95,220,203,.14); border:1px solid rgba(95,220,203,.3); border-radius:16px 16px 5px 16px}
+
+  /* ---------- тарифы ---------- */
+  .plans{display:grid; gap:14px; margin-top:40px; border:1px solid var(--line-2); border-radius:26px; padding:14px; background:rgba(12,27,30,.45)}
+  .pl-intro{padding:22px 14px}
+  .pl-intro .cap{color:var(--dust)}
+  .pl-intro h2{margin-top:12px; font-size:clamp(32px,7vw,42px)}
+  .checks{list-style:none; margin-top:22px; display:grid; gap:11px}
+  .checks li{display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:14.5px; color:var(--fog)}
+  .checks li::before{content:""; width:18px; height:18px; margin-top:2px; border-radius:50%; border:1px solid var(--gold); background:radial-gradient(circle,var(--gold) 0 3px,transparent 3.5px)}
+  .pl-intro .btn{margin-top:26px}
+  .plan{position:relative; border:1px solid var(--line-2); border-radius:18px; padding:26px 22px; background:rgba(7,17,19,.55); display:flex; flex-direction:column}
+  .plan.top{border-color:var(--gold); background:linear-gradient(180deg,rgba(214,178,102,.1),rgba(7,17,19,.6) 40%)}
+  .plan .tag{position:absolute; top:-12px; left:50%; transform:translateX(-50%); padding:5px 14px; border-radius:6px; background:var(--gold); color:var(--night); font:600 10.5px/1 var(--cap); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap}
+  .plan h3{font:500 13px/1 var(--cap); letter-spacing:.2em; text-transform:uppercase; text-align:center}
+  .plan .price{margin-top:16px; text-align:center; font:400 40px/1 var(--serif)}
+  .plan .price small{font:400 15px var(--body); color:var(--fog)}
+  .plan .for{margin-top:8px; text-align:center; font:italic 400 15px var(--serif); color:var(--gold)}
+  .plan ul{list-style:none; margin:20px 0 22px; display:grid; gap:9px}
+  .plan li{display:grid; grid-template-columns:18px 1fr; gap:8px; font-size:14px; color:var(--fog)}
+  .plan li::before{content:"✓"; color:var(--mint); font-weight:700}
+  .plan .btn{margin-top:auto; width:100%}
+  .pnote{margin-top:16px; font-size:13.5px; color:var(--dust); max-width:760px}
+
+  /* ---------- своя команда (вместо чужих отзывов) ---------- */
+  .mine{display:grid; gap:14px; margin-top:40px}
+  .q{border:1px solid var(--line-2); border-radius:18px; padding:26px 24px; background:rgba(12,27,30,.55)}
+  .q .num{font:400 46px/1 var(--serif); color:var(--gold)}
+  .q .num i{font-size:.5em; color:var(--fog); font-style:italic}
+  .q p{margin-top:10px; color:var(--fog); font-size:14.5px}
+  .q.quote{background:var(--ivory); color:var(--ink); border:0}
+  .q.quote p{font:italic 400 21px/1.4 var(--serif); color:var(--ink); margin:0}
+  .q.quote small{display:block; margin-top:16px; font:500 11px/1 var(--cap); letter-spacing:.18em; text-transform:uppercase; color:var(--gold-ink)}
+
+  /* ---------- финал ---------- */
+  .final{margin:100px 0 0; padding:56px 0 60px; border-top:1px solid var(--line-2); background:radial-gradient(60% 80% at 80% 100%, rgba(95,220,203,.10), transparent 70%)}
+  .final .grid{display:grid; gap:30px; align-items:center}
+  .final .btns{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  .final .small{margin-top:14px; font-size:13px; color:var(--dust)}
+  .links{display:grid; gap:0; border-top:1px solid var(--line-2)}
+  .links a{display:flex; justify-content:space-between; padding:15px 2px; border-bottom:1px solid var(--line-2); font-size:14.5px}
+  .links a span{color:var(--dust)}
+  .links a:hover span{color:var(--mint)}
+  footer{position:relative; z-index:1; padding:26px 0 34px; color:var(--dust); font-size:12px}
+  footer .in{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+  /* появление */
+  .js .rise{opacity:0; transform:translateY(24px); transition:opacity .9s var(--ease), transform .9s var(--ease)}
+  .js .rise.on{opacity:1; transform:none}
+  .js .photo{opacity:0; transition:opacity 1.2s var(--ease) .2s}
+  .js.ready .photo{opacity:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (min-width:700px){
+    .team{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:960px){
+    .in{padding:0 40px}
+    .hero{padding-top:50px}
+    .hero .grid{grid-template-columns:1.05fr .95fr; align-items:center; gap:30px}
+    .visual{height:640px; margin-top:0}
+    .bub{max-width:250px} .bub span{font-size:13px}
+    .bub.b1{left:-6%; top:14%; bottom:auto} .bub.b2{right:-4%; top:38%; bottom:auto} .bub.b3{display:flex; left:-2%; top:62%}
+    .team{grid-template-columns:repeat(3,1fr); gap:16px} .hc{display:grid; grid-template-columns:76px 1fr; column-gap:18px; text-align:left; padding:24px 22px; align-content:start; align-items:start} .hc img{grid-row:1/span 3; margin:0} .hc b{margin-top:0} .hc p{font-size:14px}
+    .how{grid-template-columns:1.1fr .9fr; gap:50px}
+    .train{grid-template-columns:1fr 1.2fr; gap:20px}
+    .yours{grid-template-columns:auto 1fr auto; gap:28px; padding:30px 34px}
+    .plans{grid-template-columns:1.25fr 1fr 1fr 1fr; padding:18px; align-items:stretch}
+    .pl-intro{padding:26px 22px}
+    .mine{grid-template-columns:1fr 1fr 1.5fr}
+    .final .grid{grid-template-columns:1.3fr 1fr; gap:70px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .seal svg{animation:none}
+    .js .rise,.js .bub,.m,.js .photo{opacity:1; transform:none; transition:none}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="in nav">
+  <a class="back cap" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все ссылки</a>
+  <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<!-- 1. Шапка -->
+<header class="hero">
+  <div class="in grid">
+    <div>
+      <div class="cap">ИИ-помощники · ассистенты в Telegram</div>
+      <h1><span class="s">Рутину —</span><span class="s">помощнику.</span><em>А вам — время на клиентов</em></h1>
+      <p class="lead">Контент, монтаж, заявки, отчёты, напоминания: всё, что повторяется изо дня в день, может делать ИИ-помощник в вашем Telegram. Я сама обучаю его под вас и передаю готовым. Вы пишете или присылаете голосовое, как сотруднику, а потом только проверяете с телефона.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Собрать свою команду</a>
+        <a class="btn line" href="#tarify">Смотреть тарифы</a>
+      </div>
+      <div class="proof">
+        <div class="avas">
+          <img src="img/helpers/mashka.webp" alt=""><img src="img/helpers/maks.webp" alt=""><img src="img/helpers/marusya.webp" alt=""><img src="img/helpers/sonka.webp" alt="">
+        </div>
+        <p><b>✦ КАК У МЕНЯ</b><br>Шесть помощников ведут мой блог каждый день</p>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="glow" aria-hidden="true"></div>
+      <img class="photo" src="img/inna-laptop.webp" alt="Инна Горулько с ноутбуком">
+      <div class="bub b1"><img src="img/helpers/maks.webp" alt=""><div><small>Макс</small><span>Сценарий рилса готов, три дубля на выбор</span></div></div>
+      <div class="bub b2"><img src="img/helpers/marusya.webp" alt=""><div><small>Маруся</small><span>Смонтировала, субтитры на месте</span></div></div>
+      <div class="bub b3"><img src="img/helpers/sonka.webp" alt=""><div><small>Сонька</small><span>Обложка готова, можно выкладывать</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Где работают -->
+<div class="where">
+  <div class="in">
+    <div class="cap">Живут в Telegram · готовят контент для</div>
+    <div class="list"><span>Instagram</span><span>Threads</span><span>ВКонтакте</span><span>Telegram-канала</span></div>
+  </div>
+</div>
+
+<!-- 3. Шесть помощников -->
+<section class="sec">
+  <div class="in center">
+    <h2 class="h2 rise">Всё, что забирает ваше время, <i>можно отдать</i></h2>
+    <p class="lead rise">Знакомьтесь, моя «Бригада контента». Я собрала её под свой блог и дала каждому имя: так проще ставить задачи, «Маруся, смонтируй». Каждый отвечает за своё и передаёт работу дальше. Вашим помощникам дадим свои имена.</p>
+    <div class="team">
+      <div class="hc rise"><img src="img/helpers/mashka.webp" alt="Машка"><b>Машка</b><em>Личный ассистент</em><p>Идеи, контент-план, расписание на день, задачи и напоминания. Раздаёт работу остальным и держит всё в порядке</p></div>
+      <div class="hc rise"><img src="img/helpers/maks.webp" alt="Макс"><b>Макс</b><em>Все тексты</em><p>Посты, сценарии рилсов, описания, рассылки, тексты для гайдов. Учу на ваших текстах, чтобы писал вашим языком</p></div>
+      <div class="hc rise"><img src="img/helpers/marusya.webp" alt="Маруся"><b>Маруся</b><em>Монтаж рилсов</em><p>Прислали видео с телефона: режет паузы, ставит хук, субтитры, звуки, переходы и вставки в ваших цветах и шрифтах. Учу на роликах, которые вам нравятся, и получается ваш узнаваемый стиль, а не как у всех</p></div>
+      <div class="hc rise"><img src="img/helpers/sanya.webp" alt="Саня"><b>Саня</b><em>Конкуренты и ниша</em><p>Анализ конкурентов и ниши: что залетело, что из этого взять себе, идеи с других площадок</p></div>
+      <div class="hc rise"><img src="img/helpers/dimon.webp" alt="Димон"><b>Димон</b><em>Разбор профиля</em><p>Разбирает ваши посты, рилсы и карусели: что залетело, что нет и почему, чего делать больше</p></div>
+      <div class="hc rise"><img src="img/helpers/sonka.webp" alt="Сонька"><b>Сонька</b><em>Визуал</em><p>Обложки, карусели, в том числе анимированные, гайды, истории и картинки в вашем стиле: цвета, шрифты, подача</p></div>
+    </div>
+    <div class="yours rise">
+      <div class="plus" aria-hidden="true">+</div>
+      <div>
+        <div class="cap">Это мои помощники, для примера</div>
+        <h3>Ваш помощник — <i>под вашу рутину</i></h3>
+        <p>В каждом блоге и у каждого эксперта есть дела, которые съедают время. Всё, что повторяется, можно отдать помощнику: ответы на частые вопросы, заявки, отчёты, расшифровку созвонов, разбор входящих, напоминания клиентам. Созвонимся, разберём, на что у вас уходит больше всего времени, и я соберу помощника именно под это.</p>
+      </div>
+      <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Обсудить свою задачу</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3б. Главное: обученный помощник, а не сырой бот -->
+<section class="sec">
+  <div class="in">
+    <h2 class="h2 rise center">Вы получаете не сырого бота, <i>а обученного помощника</i></h2>
+    <div class="train">
+      <div class="tc self rise">
+        <div class="cap">Если настраивать самой</div>
+        <ul>
+          <li>Разобраться, какую нейросеть взять, как оплатить, установить и подключить к Telegram</li>
+          <li>Объяснить, кто вы, ваша аудитория, позиционирование и продукт</li>
+          <li>Самой проанализировать конкурентов</li>
+          <li>Научить вашему тону: как вы пишете и подаёте информацию</li>
+          <li>Показать десятки постов, роликов и обложек, которые нравятся</li>
+          <li>Тестировать, обрезать, поправлять и дообучать снова и снова: с первого раза идеально не получается</li>
+        </ul>
+        <p class="tail">По сути вы нанимаете нового сотрудника, которого ещё учить и учить. Пока не обучишь, работает «примерно».</p>
+      </div>
+      <div class="tc me rise">
+        <div class="cap">Когда делаю я</div>
+        <ol>
+          <li><div><b>Разбор</b><span>Ваша страница, конкуренты, аудитория, позиционирование</span></div></li>
+          <li><div><b>Собираю базу о вас</b><span>Продукт, тон, темы, тексты, ролики и визуал, которые нравятся, ваши цвета и шрифты</span></div></li>
+          <li><div><b>Обучаю и тестирую</b><span>Гоняю на примерах, пока результат не станет вашим</span></div></li>
+          <li><div><b>Передаю готового</b><span>И показываю, как с ним работать с телефона</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Как это работает -->
+<section class="sec">
+  <div class="in how">
+    <div class="memo rise">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="sc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#sc">работает в telegram ✦ с телефона ✦</textPath></text></svg>
+        <b>И</b>
+      </div>
+      <div class="cap">Как это устроено</div>
+      <h3>Вы пишете одно сообщение, <i>команда делает остальное</i></h3>
+      <ol>
+        <li><div><b>Голосовое или пара слов</b><span>«Нужен рилс про запись на декабрь» прямо в Telegram</span></div></li>
+        <li><div><b>Машка раздаёт задачи</b><span>Тема и план уходят Максу, видео Марусе, обложка Соньке</span></div></li>
+        <li><div><b>Помощники делают</b><span>Сценарий, монтаж, обложка, текст к посту</span></div></li>
+        <li><div><b>Вы проверяете с телефона</b><span>Нравится — выкладываете, нет — просите поправить</span></div></li>
+      </ol>
+    </div>
+    <div class="chat rise" id="chat" aria-label="Пример переписки с помощниками">
+      <div class="head"><span class="dot">И</span><div><b>Моя команда</b><small>6 помощников · в сети</small></div></div>
+      <div class="m me"><p>Нужен рилс про запись на декабрь</p></div>
+      <div class="m"><img src="img/helpers/mashka.webp" alt=""><p><small>Машка</small>Поняла задачу. Тема и план готовы, передаю Максу</p></div>
+      <div class="m"><img src="img/helpers/maks.webp" alt=""><p><small>Макс</small>Сценарий рилса готов, три дубля на выбор</p></div>
+      <div class="m"><img src="img/helpers/marusya.webp" alt=""><p><small>Маруся</small>Смонтировала, субтитры на месте</p></div>
+      <div class="m"><img src="img/helpers/sonka.webp" alt=""><p><small>Сонька</small>Обложка готова, можно выкладывать</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Тарифы (цены из приложения Инны, 16.11) -->
+<section class="sec" id="tarify">
+  <div class="in">
+    <div class="plans">
+      <div class="pl-intro rise">
+        <div class="cap">Тарифы</div>
+        <h2 class="h2">Простые цены, <i>понятный результат</i></h2>
+        <ul class="checks">
+          <li>Работают в Telegram, прямо с телефона</li>
+          <li>Пишут вашим языком, без роботских фраз</li>
+          <li>Всё оформляется на вас</li>
+          <li>14 дней правки бесплатно, абонплаты за мою работу нет</li>
+        </ul>
+        <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Подобрать тариф</a>
+      </div>
+      <div class="plan rise">
+        <h3>Разбор 2 в 1</h3>
+        <div class="price">2&nbsp;990 <small>₽</small></div>
+        <div class="for">посмотреть, как я работаю</div>
+        <ul><li>Разбор вашей страницы</li><li>Разбор 3 конкурентов</li><li>Контент-план на 2 недели</li><li>Куда двигаться дальше</li></ul>
+        <p class="deduct">Закажете помощника — вычту 2 990 ₽ из его цены</p>
+        <a class="btn line" href="https://t.me/innagorulko" target="_blank" rel="noopener">Начать с разбора</a>
+      </div>
+      <div class="plan rise">
+        <h3>Помощник</h3>
+        <div class="price"><small>от</small> 10&nbsp;000 <small>₽</small></div>
+        <div class="for">любой из бригады или свой, под вашу задачу</div>
+        <ul><li>Разбор уже входит</li><li>Обучаю под вас и передаю готовым</li><li>Два помощника — от 15 000 ₽</li><li>Монтаж рилсов — от 15 000 ₽</li></ul>
+        <a class="btn line" href="https://t.me/innagorulko" target="_blank" rel="noopener">Выбрать помощника</a>
+      </div>
+      <div class="plan top rise">
+        <span class="tag">Как у меня</span>
+        <h3>Бригада контента</h3>
+        <div class="price"><small>от</small> 30&nbsp;000 <small>₽</small></div>
+        <div class="for">все шесть, как у меня</div>
+        <ul><li>Все шесть помощников</li><li>Разбор уже входит</li><li>Контент, монтаж, визуал</li><li>Конкуренты и разбор профиля</li></ul>
+        <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Собрать бригаду</a>
+      </div>
+    </div>
+    <p class="pnote rise">Помощник под вашу задачу, которого нет в моей бригаде (заявки, отчёты, ответы клиентам), — считаю после созвона. Итог зависит от того, что делают помощники, точную цену называю после разговора. Подписку на нейросеть и сервер оплачиваете вы, суммы называю заранее.</p>
+  </div>
+</section>
+
+<!-- 6. Вместо чужих отзывов: как работает у меня -->
+<section class="sec">
+  <div class="in center">
+    <h2 class="h2 rise">Сама так работаю, <i>каждый день</i></h2>
+  </div>
+  <div class="in mine">
+    <div class="q rise"><div class="num">6 <i>помощников</i></div><p>ведут мой блог в Instagram, Threads и Telegram: от идеи до готового рилса</p></div>
+    <div class="q rise"><div class="num">1 <i>сообщение</i></div><p>с телефона, и команда разбирает задачу на всех сама</p></div>
+    <div class="q quote rise"><p>«Я присылаю видео с телефона, Маруся монтирует, Макс пишет текст, Сонька делает обложку. Мне остаётся проверить и нажать „Опубликовать“.»</p><small>Инна · как устроен мой блог</small></div>
+  </div>
+</section>
+
+<!-- 7. Финал -->
+<section class="final">
+  <div class="in grid">
+    <div class="rise">
+      <h2 class="h2">Расскажите, на что уходит время, <i>соберу команду</i></h2>
+      <div class="btns">
+        <a class="btn gold" href="https://t.me/innagorulko" target="_blank" rel="noopener">Написать в Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+      <p class="small">Не знаете, с чего начать? Начните с разбора 2 в 1.</p>
+    </div>
+    <nav class="links rise">
+      <a href="portfolio.html">Портфолио: сайты и приложения <span>→</span></a>
+      <a href="https://t.me/gorulko_ai" target="_blank" rel="noopener">Канал про ИИ <span>@gorulko_ai ↗</span></a>
+      <a href="https://instagram.com/inna.gorulko" target="_blank" rel="noopener">Instagram <span>@inna.gorulko ↗</span></a>
+      <a href="index.html">Все ссылки <span>←</span></a>
+    </nav>
+  </div>
+</section>
+
+<footer><div class="in"><span>© 2026 Инна Горулько</span><span>Информация на странице не является публичной офертой</span></div></footer>
+
+<script>
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('load', () => root.classList.add('ready'));
+  setTimeout(() => root.classList.add('ready'), 1200);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = ((i % 4) * 0.08) + 's'; io.observe(el); });
+
+  // сообщения у фото всплывают по очереди
+  document.querySelectorAll('.bub').forEach((b, i) => setTimeout(() => b.classList.add('on'), reduce ? 0 : 900 + i * 700));
+
+  // переписка в «Как это устроено» проигрывается по кругу
+  const msgs = [...document.querySelectorAll('#chat .m')];
+  if (reduce) msgs.forEach(m => m.classList.add('show'));
+  else {
+    let started = false;
+    const play = () => {
+      msgs.forEach(m => m.classList.remove('show'));
+      msgs.forEach((m, i) => setTimeout(() => m.classList.add('show'), 400 + i * 1100));
+      setTimeout(play, 400 + msgs.length * 1100 + 4000);
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) { started = true; play(); } }, { threshold: .3 }).observe(document.getElementById('chat'));
+  }
+</script>
+</body>
+</html>
