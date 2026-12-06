@@ -113,6 +113,15 @@
   .setbtn{display:block;margin-top:14px;text-align:center;background:#FBEDEB;color:var(--wine);text-decoration:none;
     font:700 15px Manrope;padding:14px;border-radius:99px}
   .setimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:14px;display:block}
+  .how{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
+  .how b{font-family:Lora,serif;font-weight:500;font-size:17px}
+  .how ol{margin:6px 0 0 18px}
+  .how li{margin-top:3px}
+  .add.done{opacity:.85}
+  .more.done,.ex.done .more{color:#4E7A4F;border-color:#BFD3BF}
+  .ex.done{border-color:#BFD3BF}
+  .setbtn.done{background:#EAF2EA;color:#355E37}
+  .cartlink{display:block;margin-top:14px;text-align:center;font:700 15px Manrope;color:var(--rose-d);text-decoration:none;padding:12px;border:1.5px solid #E2B5B1;border-radius:99px;background:var(--card)}
   .inset{font-size:13px;font-weight:600;color:var(--muted)}
   .ex .more{display:inline-block;margin-top:6px;font-size:12.5px}
   .gift{margin-top:14px;background:var(--card);border:1.5px dashed #D9A5A1;border-radius:var(--r);padding:16px 18px}
@@ -182,6 +191,7 @@
 /* ===== НАСТРОЙКИ (поменять перед запуском) ===== */
 const VK_GROUP = 'club236265600';             // сообщество SvetNatural в ВК
 const SHOP_URL = 'https://vk.com/market-236265600'; // магазин сообщества
+const CART_URL = 'https://vk.com/cart/236265600';    // корзина магазина
 const MSG_URL  = 'https://vk.me/' + VK_GROUP;  // сообщения сообщества (?ref= передаёт результат боту)
 
 /* ===== СРЕДСТВА (цены из линейки 04–06.12) ===== */
@@ -403,7 +413,7 @@ function finish(){
 function card(x,i,inSet){ const p=P[x.id];
   return `<div class="step" style="animation-delay:${.08+i*.12}s"><img src="img/${p.img}.jpg" alt="${p.name}" loading="lazy">
     <div><div class="sn">${x.n}</div><div class="pname">${p.name}</div><div class="why">${x.why}</div>
-    <div class="prow">${inSet?'<span class="inset">входит в набор</span>':`<span class="price">${fmt(p.price)}</span><a class="more" href="${link(p)}" target="_blank" rel="noopener">в корзину ВК</a>`}</div></div></div>`;
+    <div class="prow">${inSet?'<span class="inset">входит в набор</span>':`<span class="price">${fmt(p.price)}</span><a class="more add" data-k="${x.id}" href="${link(p)}">в корзину ВК</a>`}</div></div></div>`;
 }
 let LAST=null;
 function renderRes(r){
@@ -419,12 +429,15 @@ function renderRes(r){
     ${r.uset ? `<div class="total"><img class="setimg" src="img/${SETS[r.uset].img}.jpg" alt="${SETS[r.uset].name}"><div class="kick2">Весь уход одним набором</div>
         <div class="row"><span>«${SETS[r.uset].name}»</span><b>${fmt(SETS[r.uset].price)}</b></div>
         <div class="set">4 средства сразу в корзину одним нажатием, к набору подарок 🎁</div>
-        <a class="setbtn" href="${link(SETS[r.uset])}" target="_blank" rel="noopener">Открыть набор в магазине ВК</a></div>`
+        <a class="setbtn add" data-k="${r.uset}" href="${link(SETS[r.uset])}">Открыть набор в магазине ВК</a></div>
+        <div class="how"><b>Как собрать заказ</b><ol><li>Откройте набор и нажмите «Добавить в корзину».</li><li>Вернитесь сюда кнопкой «Назад» — подбор сохранится.</li><li>Добавьте средства по желанию, если хочется.</li><li>Оформите всё одним заказом в корзине.</li></ol></div>`
       : `<div class="total"><div class="row"><span>Весь уход</span><b>${fmt(r.sum)}</b></div>
-        <div class="set">${r.set?r.set.text:'Каждое средство кладётся в корзину ВК по своей ссылке. Или нажмите кнопку внизу, и я соберу заказ сама.'}</div></div>`}
+        <div class="set">${r.set?r.set.text:'Каждое средство кладётся в корзину ВК по своей ссылке. Или нажмите кнопку внизу, и я соберу заказ сама.'}</div></div>
+        <div class="how"><b>Как собрать заказ</b><ol><li>Нажмите «в корзину ВК» у средства и добавьте его в корзину.</li><li>Вернитесь сюда кнопкой «Назад» — подбор сохранится.</li><li>Добавьте следующее средство.</li><li>Оформите всё одним заказом в корзине.</li></ol></div>`}
     <div class="sect">По желанию <span>по одному в корзину</span></div>
-    <div class="extras">${r.ex.map(x=>{const p=P[x.id];return `<a class="ex" href="${link(p)}" target="_blank" rel="noopener">
+    <div class="extras">${r.ex.map(x=>{const p=P[x.id];return `<a class="ex add" data-k="${x.id}" href="${link(p)}">
       <img src="img/${p.img}.jpg" alt="${p.name}" loading="lazy"><div class="pname">${p.name}</div><div class="why">${x.why}</div><span class="price">${fmt(p.price)}</span><span class="more">в корзину ВК</span></a>`}).join('')}</div>
+    <a class="cartlink" href="${CART_URL}">Перейти в корзину и оформить заказ →</a>
     <div class="gift"><h3>Ваш подарок за подбор</h3>
       <p style="font-size:14px;line-height:1.5;margin-bottom:6px">Памятка «5 правил ухода за кожей зимой»:</p>
       <ul><li>как защитить кожу от холода и ветра</li><li>как избежать сухости и шелушения</li><li>почему так важно увлажнение</li><li>какие ошибки мы совершаем зимой</li><li>как правильно сочетать средства</li></ul>
@@ -432,10 +445,37 @@ function renderRes(r){
       <p style="font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px">Заказали через корзину ВК — подарок всё равно ваш: пришлю памятку и положу пробник к заказу.</p></div>
     <p class="small">Средства варю под заказ, готовлю 2–3 дня, хранятся 3–5 месяцев. Подбор — подсказка, а не диагноз. Любое новое средство сначала проверьте на сгибе локтя, а про аллергию и беременность расскажите мне до заказа.</p>
     <button class="again" id="again">Пройти заново</button>`;
-  $('#again').onclick=()=>{ for(const k in ans) delete ans[k]; qi=-1; $('#cta').textContent='Подобрать уход'; $('#bar').classList.add('on'); show('s-start'); };
-  $('#cta').textContent = r.uset ? 'Положить набор в корзину ВК' : 'Заказать уход и забрать подарок';
+  $('#again').onclick=()=>{ for(const k in ans) delete ans[k]; qi=-1; LAST=null; $('#cta').dataset.mode=''; try{ history.replaceState(null,'',location.pathname); }catch(e){} $('#cta').textContent='Подобрать уход'; $('#bar').classList.add('on'); show('s-start'); };
+  saveRes();
+  document.querySelectorAll('#s-res .add').forEach(a=>a.addEventListener('click',()=>markAdded(a.dataset.k)));
+  paintAdded();
   $('#bar').classList.add('on'); show('s-res');
 }
+/* итог сохраняется в адресе страницы: после «Назад» из ВК подбор на месте */
+function enc(){ return ['type','age','concern','wash','goal'].map(k=>[].concat(ans[k]||[]).join('+')).join('.'); }
+function saveRes(){ try{ history.replaceState(null,'','#r='+enc()); localStorage.setItem('sn_res', enc()); }catch(e){} }
+function restore(){
+  const h=(location.hash.match(/#r=([\w.+-]+)/)||[])[1] || null;
+  if(!h) return false;
+  const v=h.split('.'); if(v.length!==5) return false;
+  ['type','age','concern','wash','goal'].forEach((k,i)=>ans[k]= k==='concern' ? v[i].split('+').filter(Boolean) : v[i]);
+  qi=Q.length-1; renderRes(pick(ans)); return true;
+}
+const addedKey=()=>'sn_added_'+enc();
+function getAdded(){ try{ return JSON.parse(localStorage.getItem(addedKey())||'[]'); }catch(e){ return []; } }
+function markAdded(k){ const a=getAdded(); if(!a.includes(k)){ a.push(k); try{ localStorage.setItem(addedKey(), JSON.stringify(a)); }catch(e){} } }
+function paintAdded(){
+  const a=getAdded();
+  document.querySelectorAll('#s-res .add').forEach(el=>{
+    const on=a.includes(el.dataset.k); el.classList.toggle('done',on);
+    if(el.classList.contains('setbtn')) el.textContent = on ? '✓ Набор открывали · открыть снова' : 'Открыть набор в магазине ВК';
+    else { const t = el.classList.contains('more') ? el : el.querySelector('.more'); if(t) t.textContent = on ? '✓ уже открывали' : 'в корзину ВК'; }
+  });
+  const any=a.length>0;
+  $('#cta').textContent = any ? 'Перейти в корзину и оформить' : (LAST&&LAST.uset ? 'Положить набор в корзину ВК' : 'Заказать уход и забрать подарок');
+  $('#cta').dataset.mode = any ? 'cart' : '';
+}
+window.addEventListener('pageshow',()=>{ if(LAST) paintAdded(); });
 
 function orderText(r){
   const t=TYPES[r.type];
@@ -449,11 +489,13 @@ $('#cta').onclick=async()=>{
   if(qi<0){ qi=0; renderQ(); return; }
   if($('#s-q').classList.contains('on')){ if(Q[qi].multi && (ans[Q[qi].key]||[]).length) next(); return; }
   if(!LAST) return;
-  if(LAST.uset){ window.open(link(SETS[LAST.uset]),'_blank'); return; }
+  if($('#cta').dataset.mode==='cart'){ location.href=CART_URL; return; }
+  if(LAST.uset){ markAdded(LAST.uset); location.href=link(SETS[LAST.uset]); return; }
   const ref = `uhod_${LAST.type}_${LAST.steps[2].id}_${LAST.steps[3].id}`;
   try{ await navigator.clipboard.writeText(orderText(LAST)); toast('Ваш уход скопирован. Вставьте его в сообщение Светлане и отправьте'); }catch(e){}
   setTimeout(()=>window.open(`${MSG_URL}?ref=${ref}`,'_blank'), 900);
 };
+restore();
 $('#back').onclick=()=>{ if(qi>0){qi--;renderQ();} else { qi=-1; $('#back').classList.remove('on'); $('#bar').classList.add('on'); show('s-start'); } };
 </script>
 </body>
