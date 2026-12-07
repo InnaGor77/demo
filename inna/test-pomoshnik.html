@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Что отдать ИИ-помощнику — тест на минуту</title>
+<meta name="description" content="Отметьте, на что уходит ваше время, и посмотрите, какая команда ИИ-помощников заберёт эту рутину и сколько часов освободится.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071113">
+<meta property="og:title" content="Что отдать ИИ-помощнику — тест на минуту">
+<meta property="og:description" content="Отметьте свою рутину — соберём команду помощников">
+<meta property="og:image" content="https://innagor77.github.io/demo/inna/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#071113; --night-2:#0c1b1e; --night-3:#10252a; --mint:#5FDCCB; --gold:#D6B266; --gold-2:#E8CC8E;
+    --white:#F2F6F5; --fog:#B7C9C6; --dust:#7d9592; --ivory:#F3EEE2; --teal:#0F6B63; --ink:#14201f;
+    --serif:"Playfair Display",Georgia,serif; --cap:Oswald,sans-serif; --body:Manrope,system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1); --line:rgba(214,178,102,.3); --line-2:rgba(183,201,198,.13);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--night); color:var(--white); font-family:var(--body); line-height:1.45; min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 85% 8%, rgba(95,220,203,.12), transparent 40%), radial-gradient(circle at 0% 90%, rgba(214,178,102,.08), transparent 45%), linear-gradient(rgba(183,201,198,.035) 1px, transparent 1px) 0 0/100% 64px}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  .wrap{position:relative; z-index:1; max-width:560px; margin:0 auto; padding:16px 16px 150px}
+  .cap{font-family:var(--cap); font-weight:500; text-transform:uppercase; letter-spacing:.2em; font-size:11px}
+  .top{display:flex; justify-content:space-between; align-items:center; color:var(--fog)}
+  .top a{display:inline-flex; gap:8px; align-items:center}
+  .top svg{width:14px; height:14px}
+  .dots{display:flex; gap:6px}
+  .dots i{width:22px; height:4px; border-radius:4px; background:var(--line-2); transition:background .4s}
+  .dots i.on{background:var(--gold)}
+  .step{display:none; animation:in .6s var(--ease)}
+  .step.on{display:block}
+  @keyframes in{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+  h1,h2{font-family:var(--serif); font-weight:400; line-height:1.08; letter-spacing:-.01em}
+  h1{font-size:clamp(36px,10vw,52px)}
+  h2{font-size:clamp(28px,7.6vw,40px); margin-top:12px}
+  h1 i,h2 i{color:var(--gold)}
+  .kick{margin-top:26px; color:var(--gold)}
+  .sub{margin-top:12px; color:var(--fog); font-size:15.5px}
+  .hello{position:relative; margin:30px 0 6px; height:150px}
+  .hello img{position:absolute; bottom:0; width:74px; height:74px; border-radius:50%; border:2px solid var(--night); box-shadow:0 14px 30px -12px rgba(0,0,0,.7); animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .hello .say{position:absolute; left:50%; top:0; transform:translateX(-50%); white-space:nowrap; padding:8px 14px; border-radius:14px 14px 14px 4px; background:rgba(12,27,30,.9); border:1px solid var(--line-2); font-size:13px}
+  .hello .say b{color:var(--mint)}
+  .facts{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:18px; color:var(--dust); font-size:13px}
+  .facts span::before{content:"✦ "; color:var(--gold)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:17px 26px; border-radius:14px; font-weight:700; font-size:15.5px; transition:transform .3s var(--ease), opacity .3s}
+  .btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:var(--night)}
+  .btn.line{border:1px solid var(--line); color:var(--white)}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.35; pointer-events:none}
+  .btn.wide{width:100%; margin-top:26px}
+  .who{display:grid; gap:10px; margin-top:24px}
+  .who button{display:grid; grid-template-columns:46px 1fr; gap:14px; align-items:center; text-align:left; padding:14px 16px; border-radius:16px; border:1px solid var(--line-2); background:rgba(12,27,30,.6); transition:border-color .3s, background .3s, transform .3s var(--ease)}
+  .who button:active{transform:scale(.98)}
+  .who .ic{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line); color:var(--gold)}
+  .who .ic svg{width:20px; height:20px}
+  .who b{display:block; font-size:15.5px}
+  .who small{color:var(--dust); font-size:13px}
+  .who button.on{border-color:var(--gold); background:rgba(214,178,102,.09)}
+  .tasks{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .task{position:relative; padding:12px 15px 12px 40px; border-radius:99px; border:1px solid var(--line-2); background:rgba(12,27,30,.65); font-size:14.5px; text-align:left; transition:border-color .3s, background .3s, transform .3s var(--ease)}
+  .task::before{content:""; position:absolute; left:14px; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; border:1.5px solid var(--dust); transition:all .3s}
+  .task.on{border-color:var(--mint); background:rgba(95,220,203,.11)}
+  .task.on::before{border-color:var(--mint); background:var(--mint) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071113' stroke-width='3.4'><path d='M5 12l5 5 9-10'/></svg>") center/11px no-repeat}
+  .task:active{transform:scale(.96)}
+  .group-t{margin-top:24px; color:var(--gold)}
+  .hours{margin-top:30px; padding:26px 22px; border-radius:20px; border:1px solid var(--line-2); background:rgba(12,27,30,.6); text-align:center}
+  .hours .big{font:400 64px/1 var(--serif); color:var(--gold)}
+  .hours .big small{font-size:18px; color:var(--fog)}
+  .hours input{width:100%; margin-top:22px; accent-color:var(--gold); height:28px}
+  .hours .scale{display:flex; justify-content:space-between; color:var(--dust); font-size:12px}
+  .hint{margin-top:16px; font:italic 400 17px/1.4 var(--serif); color:var(--fog)}
+  .tray{position:fixed; z-index:5; left:50%; bottom:0; width:min(560px,100%); transform:translate(-50%,110%); transition:transform .5s var(--ease); padding:24px 16px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(7,17,19,0),rgba(7,17,19,.96) 30%)}
+  .tray:not(.on){visibility:hidden; transition:transform .5s var(--ease), visibility 0s .5s}
+  .tray.on{transform:translate(-50%,0)}
+  .tray .inner{display:flex; align-items:center; gap:12px; padding:10px 10px 10px 14px; border-radius:18px; border:1px solid var(--line); background:rgba(12,27,30,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+  .tray .team{display:flex; flex:none; max-width:46%; overflow:hidden}
+  .tray .team:empty{display:none}
+  .ava{width:38px; height:38px; border-radius:50%; border:2px solid var(--night-2); margin-left:-10px; flex:none; background:var(--night-3); object-fit:cover; animation:pop .5s var(--ease)}
+  .ava:first-child{margin-left:0}
+  .ava.custom{display:grid; place-items:center; background:var(--gold); color:var(--night); font:italic 500 17px var(--serif)}
+  @keyframes pop{0%{transform:scale(.2); opacity:0} 70%{transform:scale(1.15)} 100%{transform:none; opacity:1}}
+  .tray .lbl{flex:1; min-width:0; font-size:12px; color:var(--fog); line-height:1.25}
+  .tray .lbl b{display:block; color:var(--white); font-size:13.5px}
+  .tray .btn{padding:12px 16px; font-size:14px; border-radius:12px; flex:none}
+  .toast{position:fixed; z-index:6; left:50%; bottom:100px; transform:translate(-50%,20px); opacity:0; display:flex; align-items:center; gap:9px; max-width:calc(100% - 32px); padding:8px 14px 8px 8px; border-radius:16px; background:var(--ivory); color:var(--ink); box-shadow:0 18px 40px -14px rgba(0,0,0,.7); font-size:13.5px; transition:opacity .35s, transform .35s var(--ease); pointer-events:none}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  .toast img,.toast .ava{width:30px; height:30px; margin:0; border:0; border-radius:50%; flex:none; animation:none}
+  .toast b{color:var(--teal)}
+  .res-head{text-align:center}
+  .stage{position:relative; height:var(--sh,190px); margin:18px auto 0; max-width:420px}
+  .stage .m{position:absolute; left:50%; top:40%; width:66px; height:66px; margin:-33px 0 0 -33px; border-radius:50%; border:2px solid var(--gold); background:var(--night-3); display:grid; place-items:center; opacity:0; transition:transform 1s var(--ease), opacity .6s}
+  .stage .m img{width:100%; height:100%; border-radius:50%; object-fit:cover}
+  .stage .m.custom{background:var(--gold); color:var(--night); font:italic 500 26px var(--serif)}
+  .stage .m span{position:absolute; top:100%; margin-top:6px; left:50%; transform:translateX(-50%); white-space:nowrap; font:500 10px/1 var(--cap); letter-spacing:.12em; text-transform:uppercase; color:var(--fog)}
+  .stage .m.show{opacity:1}
+  .saved{margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .saved div{padding:18px 16px; border-radius:16px; border:1px solid var(--line-2); background:rgba(12,27,30,.6)}
+  .saved b{display:block; font:400 40px/1 var(--serif); color:var(--gold)}
+  .saved span{display:block; margin-top:8px; font-size:13px; color:var(--fog)}
+  .who-does{margin-top:14px; border-radius:18px; border:1px solid var(--line-2); background:rgba(12,27,30,.6); padding:6px 16px}
+  .row{display:grid; grid-template-columns:40px 1fr; gap:12px; align-items:start; padding:14px 0; border-top:1px solid var(--line-2)}
+  .row:first-child{border-top:0}
+  .row .ava{width:40px; height:40px; margin:0; animation:none}
+  .row b{display:block; font-size:15px}
+  .row b em{font:500 10.5px var(--cap); letter-spacing:.14em; text-transform:uppercase; font-style:normal; color:var(--gold); margin-left:6px}
+  .row span{font-size:13.5px; color:var(--fog)}
+  .offer{margin-top:14px; padding:24px 20px; border-radius:20px; border:1px solid var(--gold); background:linear-gradient(180deg,rgba(214,178,102,.1),rgba(7,17,19,.6) 60%)}
+  .offer .cap{color:var(--gold)}
+  .offer h3{margin-top:10px; font:400 26px/1.15 var(--serif)}
+  .offer .price{margin-top:8px; font:400 34px/1 var(--serif); color:var(--gold)}
+  .offer p{margin-top:10px; font-size:14px; color:var(--fog)}
+  .offer .btn{margin-top:20px; width:100%}
+  .note{margin-top:10px; font-size:12.5px; color:var(--dust); text-align:center}
+  .alt{margin-top:14px; padding:20px; border-radius:18px; border:1px dashed var(--line); text-align:center}
+  .alt p{font-size:14px; color:var(--fog)}
+  .alt b{color:var(--white)}
+  .alt .btn{margin-top:14px}
+  .next{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+  .next a{display:flex; flex-direction:column; gap:4px; padding:16px; border-radius:16px; border:1px solid var(--line-2); background:rgba(12,27,30,.6); transition:border-color .3s, transform .3s var(--ease)}
+  .next a:active{transform:scale(.97)}
+  .next a:hover{border-color:var(--gold)}
+  .next .ic{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line); color:var(--gold); font:italic 500 16px var(--serif); margin-bottom:8px}
+  .next .faces{display:flex; margin-bottom:8px}
+  .next .faces img{width:34px; height:34px; border-radius:50%; border:2px solid var(--night-2); margin-left:-10px; object-fit:cover}
+  .next .faces img:first-child{margin-left:0}
+  .next b{font-size:14.5px}
+  .next small{font-size:12.5px; color:var(--dust); line-height:1.3}
+  .btn.line.wide{margin-top:12px}
+  .again{display:block; margin:22px auto 0; color:var(--dust); font-size:13.5px; text-decoration:underline; text-underline-offset:3px}
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top cap">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все ссылки</a>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <section class="step on" id="s0">
+    <div class="cap kick">Тест на минуту · бесплатно</div>
+    <h1 style="margin-top:12px">Что отдать <i>ИИ-помощнику?</i></h1>
+    <p class="sub">Отметьте, на что уходит ваше время. Прямо на экране соберётся команда помощников, которая заберёт эту рутину, и вы увидите, сколько часов освободится.</p>
+    <div class="hello" aria-hidden="true">
+      <div class="say"><b>Машка:</b> привет! Мы уже ждём задачи</div>
+      <img src="img/helpers/maks.webp" alt="" style="left:2%; animation-delay:.2s">
+      <img src="img/helpers/mashka.webp" alt="" style="left:18%; bottom:14px; animation-delay:0s">
+      <img src="img/helpers/marusya.webp" alt="" style="left:35%; animation-delay:.5s">
+      <img src="img/helpers/sonka.webp" alt="" style="left:52%; bottom:16px; animation-delay:.8s">
+      <img src="img/helpers/sanya.webp" alt="" style="left:68%; animation-delay:.35s">
+      <img src="img/helpers/dimon.webp" alt="" style="right:2%; bottom:10px; animation-delay:.65s">
+    </div>
+    <div class="facts"><span>3 шага</span><span>без регистрации</span><span>без имени и телефона</span></div>
+    <button class="btn gold wide" data-go="1">Начать</button>
+  </section>
+
+  <section class="step" id="s1">
+    <div class="cap kick">Шаг 1 из 3</div>
+    <h2>Чем вы <i>занимаетесь?</i></h2>
+    <p class="sub">От этого зависит, какие задачи покажу дальше.</p>
+    <div class="who" id="who"></div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="cap kick">Шаг 2 из 3</div>
+    <h2>На что уходит <i>больше всего времени?</i></h2>
+    <p class="sub">Отметьте всё, что подходит. Помощники будут подключаться снизу.</p>
+    <div id="taskBox"></div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="cap kick">Шаг 3 из 3</div>
+    <h2>Сколько часов в неделю <i>уходит на эти дела?</i></h2>
+    <p class="sub">Примерно, на глаз.</p>
+    <div class="hours">
+      <div class="big"><span id="hv">10</span> <small>ч в неделю</small></div>
+      <input type="range" id="hr" min="1" max="40" value="10" aria-label="Часов в неделю">
+      <div class="scale"><span>1 ч</span><span>40 ч</span></div>
+      <p class="hint" id="hh"></p>
+    </div>
+    <button class="btn gold wide" id="toRes">Собрать мою команду</button>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="res-head">
+      <div class="cap kick">Ваш результат</div>
+      <h2 id="rTitle">Ваша команда <i>собрана</i></h2>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <div class="saved">
+      <div><b id="rHours">0</b><span>часов в месяц можно освободить</span></div>
+      <div><b id="rCount">0</b><span id="rCountT">помощника в команде</span></div>
+    </div>
+    <div class="who-does" id="rows"></div>
+    <div class="offer" id="offer"></div>
+    <p class="note">Это оценка по вашим ответам. Точный состав и цену назову после короткого разговора.</p>
+    <div class="alt">
+      <p><b>Не уверены, с чего начать?</b> Разбор 2&nbsp;в&nbsp;1 за 2&nbsp;990&nbsp;₽: ваша страница, 3 конкурента и контент-план на 2 недели. Закажете помощника — вычту эту сумму из его цены.</p>
+      <a class="btn line" href="https://t.me/innagorulko" target="_blank" rel="noopener">Хочу разбор</a>
+    </div>
+    <div class="cap kick" style="margin-top:34px">Куда дальше</div>
+    <div class="next">
+      <a href="pomoshniki.html"><span class="faces"><img src="img/helpers/mashka.webp" alt=""><img src="img/helpers/maks.webp" alt=""><img src="img/helpers/marusya.webp" alt=""></span><b>Всё про помощников</b><small>что умеют, как обучаю, цены</small></a>
+      <a href="pomoshniki.html#kak"><span class="ic">✦</span><b>Как это у меня</b><small>6 помощников, одно сообщение</small></a>
+      <a href="https://t.me/gorulko_ai" target="_blank" rel="noopener"><span class="ic">✈</span><b>Канал про ИИ</b><small>если пока присматриваетесь</small></a>
+      <a href="index.html"><span class="ic">И</span><b>Все мои ссылки</b><small>портфолио: сайты и приложения</small></a>
+    </div>
+    <a class="btn line wide" href="https://t.me/innagorulko" target="_blank" rel="noopener">Просто написать Инне</a>
+    <button class="again" id="again">Пройти заново</button>
+  </section>
+</main>
+
+<div class="tray" id="tray">
+  <div class="inner">
+    <div class="team" id="team"></div>
+    <div class="lbl" id="trayLbl"></div>
+    <button class="btn gold" id="next2">Дальше</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TG = 'innagorulko';
+  const H = {
+    mashka: {name:'Машка', role:'ассистент', img:'img/helpers/mashka.webp', group:'content', say:'беру план на себя'},
+    maks:   {name:'Макс', role:'тексты', img:'img/helpers/maks.webp', group:'content', say:'тексты — это ко мне'},
+    marusya:{name:'Маруся', role:'монтаж', img:'img/helpers/marusya.webp', hard:true, say:'смонтирую в вашем стиле'},
+    sanya:  {name:'Саня', role:'разведка', img:'img/helpers/sanya.webp', say:'посмотрю, что у них залетело'},
+    dimon:  {name:'Димон', role:'разбор', img:'img/helpers/dimon.webp', say:'разберу, что сработало'},
+    sonka:  {name:'Сонька', role:'визуал', img:'img/helpers/sonka.webp', say:'сделаю красиво, в ваших цветах'},
+    admin:  {name:'Администратор', letter:'А', custom:true, say:'буду записывать и напоминать'},
+    answers:{name:'Помощник для ответов', letter:'О', custom:true, say:'отвечу на частые вопросы'},
+    analyst:{name:'Аналитик', letter:'Ц', custom:true, say:'посчитаю цифры за вас'},
+    curator:{name:'Куратор', letter:'К', custom:true, say:'проверю задания учеников'},
+    cards:  {name:'Помощник по товарам', letter:'Т', custom:true, say:'опишу каждый товар'},
+  };
+  const T = {
+    ideas:  {t:'Придумывать, о чём писать', h:'mashka'},
+    plan:   {t:'Контент-план', h:'mashka'},
+    day:    {t:'Свои дела и напоминания', h:'mashka'},
+    calls:  {t:'Голосовые и созвоны → в задачи', h:'mashka'},
+    posts:  {t:'Писать посты', h:'maks'},
+    scripts:{t:'Сценарии для рилсов', h:'maks'},
+    mail:   {t:'Рассылки и тексты гайдов', h:'maks'},
+    edit:   {t:'Монтировать рилсы', h:'marusya'},
+    visual: {t:'Обложки, карусели, картинки', h:'sonka'},
+    stories:{t:'Истории и оформление гайдов', h:'sonka'},
+    rivals: {t:'Следить за конкурентами', h:'sanya'},
+    niche:  {t:'Искать идеи в нише', h:'sanya'},
+    profile:{t:'Понять, что не так с профилем', h:'dimon'},
+    faq:    {t:'Отвечать на одни и те же вопросы', h:'answers'},
+    book:   {t:'Записывать клиентов, переносить запись', h:'admin'},
+    remind: {t:'Напоминать о записи и оплате', h:'admin'},
+    report: {t:'Считать заявки, продажи, цифры', h:'analyst'},
+    hw:     {t:'Проверять задания учеников', h:'curator'},
+    goods:  {t:'Описания и карточки товаров', h:'cards'},
+  };
+  const ICON = {
+    blog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+    master:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    school:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+    shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1 13H6z"/><path d="M9 7a3 3 0 016 0"/></svg>',
+    biz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',
+  };
+  const WHO = [
+    {id:'blog',  t:'Эксперт или блогер', s:'консультации, наставничество, блог', biz:['faq','calls','day','report'], blog:['ideas','plan','posts','scripts','edit','visual','stories','mail','rivals','niche','profile']},
+    {id:'master',t:'Мастер или салон', s:'запись, клиенты, услуги', biz:['book','remind','faq','day','report'], blog:['ideas','posts','scripts','edit','visual','rivals','profile']},
+    {id:'school',t:'Онлайн-школа, курсы, марафоны', s:'ученики, уроки, продажи', biz:['hw','faq','remind','calls','report'], blog:['ideas','plan','posts','scripts','mail','edit','visual','rivals','profile']},
+    {id:'shop',  t:'Товары, магазин', s:'каталог, заказы, покупатели', biz:['goods','faq','remind','report'], blog:['ideas','posts','scripts','edit','visual','rivals','niche','profile']},
+    {id:'biz',   t:'Другое дело', s:'услуги, своё направление', biz:['faq','book','remind','calls','day','report'], blog:['ideas','posts','scripts','edit','visual','rivals','profile']},
+  ];
+
+  let who = null; const picked = new Set();
+  const $ = s => document.querySelector(s);
+  const dots = [...document.querySelectorAll('.dots i')];
+  const show = n => {
+    document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === 's' + n));
+    dots.forEach((d, i) => d.classList.toggle('on', i < Math.min(n, 3)));
+    $('#tray').classList.toggle('on', n === 2);
+    scrollTo({top:0, behavior:'smooth'});
+    if (n === 4) result();
+  };
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+
+  $('#who').innerHTML = WHO.map(w => `<button data-w="${w.id}"><span class="ic">${ICON[w.id]}</span><span><b>${w.t}</b><small>${w.s}</small></span></button>`).join('');
+  $('#who').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    who = WHO.find(w => w.id === b.dataset.w); picked.clear();
+    document.querySelectorAll('#who button').forEach(x => x.classList.toggle('on', x === b));
+    const chip = id => `<button class="task" data-t="${id}">${T[id].t}</button>`;
+    $('#taskBox').innerHTML = `<div class="cap group-t">Про ваше дело</div><div class="tasks">${who.biz.map(chip).join('')}</div>` +
+      `<div class="cap group-t">Про блог и соцсети</div><div class="tasks">${who.blog.map(chip).join('')}</div>`;
+    renderTeam(); setTimeout(() => show(2), 280);
+  };
+
+  const team = () => { const ids = []; picked.forEach(t => { const h = T[t].h; if (!ids.includes(h)) ids.push(h); }); return ids; };
+  const avaHtml = id => { const h = H[id]; return h.custom ? `<span class="ava custom">${h.letter}</span>` : `<img class="ava" src="${h.img}" alt="${h.name}">`; };
+  function plural(n, a, b, c){ const m = n % 10, mm = n % 100; return m === 1 && mm !== 11 ? a : m >= 2 && m <= 4 && (mm < 10 || mm >= 20) ? b : c; }
+  function renderTeam(){
+    const ids = team(), n = ids.length;
+    $('#team').innerHTML = ids.map(avaHtml).join('');
+    $('#trayLbl').innerHTML = n ? `<b>${n} ${plural(n,'помощник','помощника','помощников')}</b>${n < 2 ? 'отметьте ещё' : 'команда растёт'}` : '<b>Команда пока пустая</b>отметьте задачи';
+    $('#next2').disabled = !n;
+  }
+  let tt;
+  function toast(id){
+    const h = H[id]; clearTimeout(tt);
+    $('#toast').innerHTML = `${h.custom ? `<span class="ava custom">${h.letter}</span>` : `<img src="${h.img}" alt="">`}<span><b>${h.name}:</b> ${h.say}</span>`;
+    $('#toast').classList.add('on'); tt = setTimeout(() => $('#toast').classList.remove('on'), 1700);
+  }
+  $('#taskBox').onclick = e => {
+    const b = e.target.closest('.task'); if (!b) return;
+    const id = b.dataset.t, before = team().length;
+    if (picked.has(id)) picked.delete(id); else picked.add(id);
+    b.classList.toggle('on', picked.has(id));
+    if (team().length > before) toast(T[id].h);
+    renderTeam();
+  };
+  $('#next2').onclick = () => show(3);
+
+  const hint = h => h <= 4 ? 'Немного, но за месяц набегает полдня' : h <= 10 ? 'Это почти полтора рабочих дня каждую неделю' : h <= 20 ? 'Это половина рабочей недели' : 'Это почти вторая работа';
+  const setH = () => { $('#hv').textContent = $('#hr').value; $('#hh').textContent = hint(+$('#hr').value); };
+  $('#hr').oninput = setH; setH();
+  $('#toRes').onclick = () => show(4);
+
+  function result(){
+    const ids = team(), hours = +$('#hr').value;
+    const brigade = ids.filter(i => !H[i].custom), custom = ids.filter(i => H[i].custom);
+    // Машка и Макс работают в паре: в цене считаются как один помощник по контенту
+    const units = new Set(brigade.map(i => H[i].group || i)).size;
+    const st = $('#stage'); st.innerHTML = '';
+    const n = ids.length, W = st.clientWidth; st.style.setProperty('--sh', n > 4 ? '250px' : '190px');
+    ids.forEach((id, i) => {
+      const h = H[id], el = document.createElement('div');
+      el.className = 'm' + (h.custom ? ' custom' : '');
+      el.innerHTML = (h.custom ? h.letter : `<img src="${h.img}" alt="">`) + `<span>${h.name.split(' ')[0]}</span>`;
+      st.appendChild(el);
+      // раскладка: до 4 — одной аркой, больше — в два ряда, чтобы не налезали
+      const rows = n > 4 ? 2 : 1, per = Math.ceil(n / rows), row = Math.floor(i / per), k = row ? n - per : per, j = i - row * per;
+      const span = Math.min(W - 80, (k - 1) * 88), x = k === 1 ? 0 : -span / 2 + j * span / (k - 1);
+      const t = k === 1 ? 0 : (j / (k - 1)) * 2 - 1, y = (rows === 1 ? 20 : row * 92 - 26) - (1 - t * t) * 22;
+      if (n > 4) el.style.cssText = 'width:56px;height:56px;margin:-28px 0 0 -28px';
+      setTimeout(() => { el.classList.add('show'); el.style.transform = `translate(${x}px, ${y}px)`; }, 150 + i * 160);
+    });
+    const saved = Math.round(hours * 4 * 0.6);
+    count($('#rHours'), saved); $('#rCount').textContent = n;
+    $('#rCountT').textContent = plural(n,'помощник','помощника','помощников') + ' в команде';
+    $('#rows').innerHTML = ids.map(id => {
+      const h = H[id], tasks = [...picked].filter(t => T[t].h === id).map(t => T[t].t.toLowerCase());
+      return `<div class="row">${avaHtml(id)}<div><b>${h.name}<em>${h.custom ? 'соберу под вас' : h.role}</em></b><span>Возьмёт: ${tasks.join(', ')}</span></div></div>`;
+    }).join('');
+    // цены — из приложения Инны (16.11.2026)
+    let title, price, text;
+    if (!units) { title = 'Помощник под вашу задачу'; price = 'цену назову после созвона'; text = 'Таких помощников нет в моей бригаде, но я соберу их под вас: разберу задачу, обучу и передам готовыми.'; }
+    else if (units === 1) { const hard = brigade.some(i => H[i].hard); title = 'Один помощник'; price = hard ? 'от 15 000 ₽' : 'от 10 000 ₽'; text = 'Обучу его под вас: ваш стиль, тон и примеры, которые нравятся. Передам готовым.'; }
+    else if (units === 2) { title = 'Два помощника'; price = 'от 15 000 ₽'; text = 'Работают в паре и передают задачи друг другу. Обучу под вас и передам готовыми.'; }
+    else { title = 'Бригада контента'; price = 'от 30 000 ₽'; text = 'Команда под весь контент, как у меня. Обучу каждого под вас и передам готовыми.'; }
+    if (units && custom.length) text += ` Плюс ${custom.map(i => H[i].name.toLowerCase()).join(', ')} под ваше дело — посчитаю после созвона.`;
+    const msg = `Здравствуйте, Инна! Прошла тест «Что отдать ИИ-помощнику». Я: ${who.t.toLowerCase()}. Хочу отдать: ${[...picked].map(t => T[t].t.toLowerCase()).join(', ')}. Уходит примерно ${hours} ч в неделю. Мне подходит: ${title.toLowerCase()}.`;
+    $('#offer').innerHTML = `<div class="cap">Вам подойдёт</div><h3>${title}</h3><div class="price">${price}</div><p>${text}</p>` +
+      `<a class="btn gold" id="send" href="https://t.me/${TG}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Хочу такую команду</a>`;
+    $('#send').onclick = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg); } catch (e) {} };
+    $('#rTitle').innerHTML = n > 1 ? 'Ваша команда <i>собрана</i>' : 'Ваш помощник <i>готов к работе</i>';
+  }
+  function count(el, to){ const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  $('#again').onclick = () => { picked.clear(); who = null; document.querySelectorAll('#who button').forEach(x => x.classList.remove('on')); show(1); };
+</script>
+</body>
+</html>
