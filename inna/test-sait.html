@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Какой сайт вам нужен — тест на минуту</title>
+<meta name="description" content="Ответьте на 4 вопроса: подскажу, что вам нужно — мультиссылка, лендинг, сайт-визитка, онлайн-запись или приложение в Telegram, и сколько это стоит.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EEE2">
+<meta property="og:title" content="Какой сайт вам нужен — тест на минуту">
+<meta property="og:description" content="4 вопроса — и понятно, какой сайт нужен, сколько стоит и за сколько дней">
+<meta property="og:image" content="https://innagor77.github.io/demo/inna/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#071113; --mint:#5FDCCB; --gold:#D6B266; --ivory:#F3EEE2; --ivory-2:#E9E2D2; --paper:#FBF8F1;
+    --teal:#0F6B63; --gold-ink:#9C7A35; --ink:#14201f; --muted:#5b6866; --line:rgba(156,122,53,.28); --line-2:rgba(20,32,31,.12);
+    --serif:"Playfair Display",Georgia,serif; --cap:Oswald,sans-serif; --body:Manrope,system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--ivory); color:var(--ink); font-family:var(--body); line-height:1.45; min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 90% 6%, rgba(15,107,99,.08), transparent 40%), radial-gradient(circle at 0% 95%, rgba(214,178,102,.14), transparent 45%)}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  .wrap{position:relative; z-index:1; max-width:560px; margin:0 auto; padding:16px 16px 170px}
+  .cap{font-family:var(--cap); font-weight:500; text-transform:uppercase; letter-spacing:.2em; font-size:11px}
+  .top{display:flex; justify-content:space-between; align-items:center; color:var(--muted)}
+  .top a{display:inline-flex; gap:8px; align-items:center}
+  .top svg{width:14px; height:14px}
+  .dots{display:flex; gap:6px}
+  .dots i{width:22px; height:4px; border-radius:4px; background:var(--line-2); transition:background .4s}
+  .dots i.on{background:var(--teal)}
+  .step{display:none; animation:in .6s var(--ease)}
+  .step.on{display:block}
+  @keyframes in{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+  h1,h2{font-family:var(--serif); font-weight:400; line-height:1.08; letter-spacing:-.01em}
+  h1{font-size:clamp(38px,10.5vw,56px); margin-top:12px}
+  h2{font-size:clamp(28px,7.6vw,40px); margin-top:12px}
+  h1 i,h2 i{color:var(--teal)}
+  .kick{margin-top:26px; color:var(--gold-ink)}
+  .sub{margin-top:12px; color:var(--muted); font-size:15.5px}
+
+  /* старт: телефон, в котором «печатается» сайт */
+  .demo{position:relative; height:330px; margin:26px 0 4px; display:flex; justify-content:center}
+  .demo .ph{position:relative; width:164px; height:322px; padding:12px 9px; border-radius:28px; background:var(--night); box-shadow:0 30px 50px -24px rgba(7,17,19,.55); display:flex; flex-direction:column; gap:6px; overflow:hidden; color:#B7C9C6}
+  .ph-cap{font:500 8px/1 var(--cap); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); text-align:center; padding:2px 0 4px}
+  .demo .w{border-radius:8px; background:#14292c; padding:7px 8px; display:flex; flex-direction:column; gap:5px; animation:grow 6s var(--ease) infinite}
+  .demo .w:nth-of-type(2){animation-delay:.5s} .demo .w:nth-of-type(3){animation-delay:1s} .demo .w:nth-of-type(4){animation-delay:1.5s} .demo .w:nth-of-type(5){animation-delay:2s} .demo .w:nth-of-type(6){animation-delay:2.5s}
+  .demo .hero{background:linear-gradient(135deg,#14292c,#0F6B63); padding:12px 8px; align-items:flex-start}
+  .demo .nm{font:400 15px/1 var(--serif); color:var(--ivory)}
+  .demo .dl{font:italic 400 10px/1 var(--serif); color:var(--mint)}
+  .demo .bt{margin-top:3px; padding:4px 8px; border-radius:6px; background:var(--gold); color:var(--night); font:700 8px/1 var(--body)}
+  .demo .lb{font:500 7px/1 var(--cap); letter-spacing:.16em; text-transform:uppercase; color:var(--gold)}
+  .demo .th{display:flex; gap:4px} .demo .th u{flex:1; height:22px; border-radius:4px; background:#2a4a47}
+  .demo .th u:nth-child(2){background:#3a5a4f} .demo .th u:nth-child(3){background:#5a6a52}
+  .demo .pr{display:flex; justify-content:space-between; font-size:8.5px; line-height:1} .demo .pr em{font-style:normal} .demo .pr b{color:var(--ivory); font-weight:600}
+  .demo .tm{display:flex; gap:4px} .demo .tm u{text-decoration:none; flex:1; text-align:center; padding:3px 0; border-radius:4px; border:1px solid #2f4a48; font-size:8px}
+  .demo .tm u.on{background:var(--mint); color:var(--night); border-color:var(--mint)}
+  .demo .st{color:var(--gold); font-size:10px; letter-spacing:2px}
+  @keyframes grow{0%,6%{opacity:0; transform:translateY(8px)} 14%,88%{opacity:1; transform:none} 100%{opacity:0}}
+  .demo .tag{position:absolute; padding:7px 12px; border-radius:12px; background:var(--paper); border:1px solid var(--line); font-size:12.5px; box-shadow:0 12px 24px -14px rgba(7,17,19,.35); animation:fl 4.8s ease-in-out infinite}
+  .demo .tag b{color:var(--teal)}
+  @keyframes fl{50%{transform:translateY(-6px)}}
+  .facts{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:18px; color:var(--muted); font-size:13px}
+  .facts span::before{content:"✦ "; color:var(--gold-ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:17px 26px; border-radius:14px; font-weight:700; font-size:15.5px; transition:transform .3s var(--ease), opacity .3s}
+  .btn.dark{background:var(--night); color:var(--ivory)}
+  .btn.gold{background:linear-gradient(180deg,#E8CC8E,var(--gold)); color:var(--night)}
+  .btn.line{border:1px solid var(--ink); color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.3; pointer-events:none}
+  .btn.wide{width:100%; margin-top:24px}
+
+  .opts{display:grid; gap:10px; margin-top:22px}
+  .opt{display:grid; grid-template-columns:44px 1fr 22px; gap:14px; align-items:center; text-align:left; padding:13px 14px; border-radius:16px; border:1px solid var(--line-2); background:var(--paper); transition:border-color .3s, background .3s, transform .3s var(--ease)}
+  .opt:active{transform:scale(.98)}
+  .opt .ic{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--ivory-2); color:var(--teal)}
+  .opt .ic svg{width:20px; height:20px}
+  .opt b{display:block; font-size:15px; font-weight:600}
+  .opt small{display:block; color:var(--muted); font-size:13px; line-height:1.3}
+  .opt .ck{width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(20,32,31,.3); transition:all .3s}
+  .multi .ck{border-radius:7px}
+  .opt.on{border-color:var(--teal); background:#fff}
+  .opt.on .ic{background:var(--teal); color:var(--ivory)}
+  .opt.on .ck{border-color:var(--teal); background:var(--teal) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EEE2' stroke-width='3.4'><path d='M5 12l5 5 9-10'/></svg>") center/12px no-repeat}
+  .q-t{margin-top:28px; color:var(--gold-ink)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .chip{padding:11px 16px; border-radius:99px; border:1px solid var(--line-2); background:var(--paper); font-size:14.5px; transition:all .3s}
+  .chip.on{background:var(--night); color:var(--ivory); border-color:var(--night)}
+
+  /* лоток: телефон с сайтом, который растёт */
+  .tray{position:fixed; z-index:5; left:50%; bottom:0; width:min(560px,100%); transform:translate(-50%,110%); transition:transform .5s var(--ease); padding:26px 16px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(243,238,226,0),rgba(243,238,226,.97) 30%)}
+  .tray:not(.on){visibility:hidden; transition:transform .5s var(--ease), visibility 0s .5s}
+  .tray.on{transform:translate(-50%,0)}
+  .tray .inner{display:flex; align-items:center; gap:14px; padding:10px 10px 10px 12px; border-radius:20px; background:var(--night); color:var(--ivory); box-shadow:0 20px 40px -20px rgba(7,17,19,.6)}
+  .mini{flex:none; width:46px; height:82px; padding:5px 4px; border-radius:10px; border:1.5px solid #2a3e3c; display:flex; flex-direction:column; gap:2px; overflow:hidden}
+  .mini i{display:block; flex:none; height:6px; border-radius:2px; background:#2a3e3c; animation:pop .5s var(--ease)}
+  .mini i.hero{height:16px; background:var(--teal)}
+  .mini i.acc{background:var(--gold)}
+  @keyframes pop{0%{transform:scaleX(.2); opacity:0} 70%{transform:scaleX(1.08)} 100%{transform:none; opacity:1}}
+  .tray .lbl{flex:1; min-width:0; font-size:12px; color:#B7C9C6; line-height:1.3}
+  .tray .lbl b{display:block; color:var(--ivory); font-size:13.5px}
+  .tray .btn{padding:12px 16px; font-size:14px; border-radius:12px; flex:none}
+  .toast{position:fixed; z-index:6; left:50%; bottom:122px; transform:translate(-50%,20px); opacity:0; max-width:calc(100% - 32px); padding:9px 14px; border-radius:14px; background:var(--paper); border:1px solid var(--line); color:var(--ink); box-shadow:0 18px 40px -16px rgba(7,17,19,.4); font-size:13.5px; transition:opacity .35s, transform .35s var(--ease); pointer-events:none}
+  .toast b{color:var(--teal)}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+
+  /* результат */
+  .res{margin-top:20px; display:grid; grid-template-columns:118px 1fr; gap:18px; align-items:start}
+  .big-ph{width:118px; padding:9px 7px 12px; border-radius:22px; background:var(--night); box-shadow:0 30px 50px -26px rgba(7,17,19,.6); display:flex; flex-direction:column; gap:4px}
+  .big-ph i{display:block; padding:6px 6px; border-radius:5px; background:#1b3134; color:#B7C9C6; font:500 7.5px/1.1 var(--cap); letter-spacing:.08em; text-transform:uppercase; font-style:normal; opacity:0; transform:translateY(6px); transition:opacity .5s, transform .5s var(--ease)}
+  .big-ph i.hero{padding:16px 6px; background:linear-gradient(135deg,#1b3134,#0F6B63); color:var(--ivory)}
+  .big-ph i.acc{background:var(--gold); color:var(--night)}
+  .big-ph i.show{opacity:1; transform:none}
+  .verdict .cap{color:var(--gold-ink)}
+  .verdict h2{margin-top:8px; font-size:clamp(28px,7.4vw,38px)}
+  .verdict .price{margin-top:10px; font:400 30px/1 var(--serif); color:var(--teal)}
+  .verdict .term{margin-top:6px; font-size:13.5px; color:var(--muted)}
+  .why{margin-top:22px; padding:20px; border-radius:18px; background:var(--paper); border:1px solid var(--line-2)}
+  .why p{font:italic 400 18px/1.4 var(--serif)}
+  .why ul{margin-top:14px; list-style:none; display:grid; gap:8px}
+  .why li{position:relative; padding-left:22px; font-size:14px; color:var(--muted)}
+  .why li::before{content:"✦"; position:absolute; left:0; color:var(--gold-ink)}
+  .box{margin-top:12px; padding:18px 20px; border-radius:18px; border:1px solid var(--line-2); background:var(--paper)}
+  .box .cap{color:var(--gold-ink)}
+  .add{display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line-2); font-size:14px}
+  .box .cap + .add{border-top:0}
+  .add span{color:var(--muted); font-size:12.5px; display:block}
+  .add b{white-space:nowrap; color:var(--teal); font-weight:700}
+  .free{margin-top:10px; font-size:13px; color:var(--muted)}
+  .ex{display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; margin-top:12px}
+  .ex img{width:96px; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:4px solid #fff; box-shadow:0 12px 24px -14px rgba(7,17,19,.5)}
+  .ex b{display:block; font-size:15px}
+  .ex small{color:var(--muted); font-size:13px}
+  .ex u{color:var(--teal); font-size:13.5px; font-weight:600}
+  .alt-v{margin-top:12px; padding:16px 20px; border-radius:18px; border:1px dashed var(--line); font-size:14px; color:var(--muted)}
+  .alt-v b{color:var(--ink)}
+  .offer{margin-top:16px; padding:22px 20px; border-radius:20px; background:var(--night); color:var(--ivory)}
+  .offer p{font-size:14.5px; color:#B7C9C6}
+  .offer p b{color:var(--ivory)}
+  .offer .btn{width:100%; margin-top:16px}
+  .note{margin-top:10px; font-size:12.5px; color:var(--muted); text-align:center}
+  .next{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+  .next a{display:flex; flex-direction:column; gap:4px; padding:16px; border-radius:16px; border:1px solid var(--line-2); background:var(--paper); transition:border-color .3s, transform .3s var(--ease)}
+  .next a:active{transform:scale(.97)}
+  .next a:hover{border-color:var(--teal)}
+  .next .ic{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--ivory-2); color:var(--teal); font:italic 500 16px var(--serif); margin-bottom:8px}
+  .next b{font-size:14.5px}
+  .next small{font-size:12.5px; color:var(--muted); line-height:1.3}
+  .again{display:block; margin:22px auto 0; color:var(--muted); font-size:13.5px; text-decoration:underline; text-underline-offset:3px}
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} .big-ph i{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top cap">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все ссылки</a>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <section class="step on" id="s0">
+    <div class="cap kick">Тест на минуту · бесплатно</div>
+    <h1>Какой сайт <i>вам нужен?</i></h1>
+    <p class="sub">Мультиссылка, лендинг, сайт с записью или приложение в Telegram? Ответьте на 4 вопроса: подскажу, что подойдёт именно вам, сколько стоит и за сколько дней будет готово.</p>
+    <div class="demo" aria-hidden="true">
+      <div class="ph">
+        <div class="ph-cap">Здесь соберётся ваш сайт</div>
+        <div class="w hero"><span class="nm">Ваше имя</span><span class="dl">и ваше дело</span><span class="bt">Записаться</span></div>
+        <div class="w"><span class="lb">Работы</span><span class="th"><u></u><u></u><u></u></span></div>
+        <div class="w"><span class="lb">Цены</span><span class="pr"><em>Услуга</em><b>2 000 ₽</b></span><span class="pr"><em>Услуга</em><b>3 500 ₽</b></span></div>
+        <div class="w"><span class="lb">Запись</span><span class="tm"><u>10:00</u><u class="on">12:30</u><u>15:00</u></span></div>
+        <div class="w"><span class="lb">Отзывы</span><span class="st">★★★★★</span></div>
+      </div>
+      <div class="tag" style="right:0; top:58px">Первый экран <b>✓</b></div>
+      <div class="tag" style="left:0; top:168px; animation-delay:.8s">Цены <b>✓</b></div>
+      <div class="tag" style="right:0; bottom:64px; animation-delay:1.6s">Запись <b>✓</b></div>
+    </div>
+    <div class="facts"><span>4 вопроса</span><span>цена сразу</span><span>без имени и телефона</span></div>
+    <button class="btn dark wide" data-go="1">Начать</button>
+  </section>
+
+  <section class="step" id="s1">
+    <div class="cap kick">Вопрос 1 из 4</div>
+    <h2>Чем вы <i>занимаетесь?</i></h2>
+    <div class="opts" id="q1"></div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="cap kick">Вопрос 2 из 4</div>
+    <h2>Откуда чаще всего <i>приходят клиенты?</i></h2>
+    <div class="opts" id="q2"></div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="cap kick">Вопрос 3 из 4</div>
+    <h2>Что должен делать <i>ваш сайт?</i></h2>
+    <p class="sub">Можно несколько. Снизу ваш сайт будет собираться по блокам.</p>
+    <div class="opts multi" id="q3"></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="cap kick">Вопрос 4 из 4</div>
+    <h2>И последнее, <i>чтобы не ошибиться</i></h2>
+    <div class="cap q-t">Сайт у вас уже есть?</div>
+    <div class="chips" id="q4"></div>
+    <div class="cap q-t">Когда нужен?</div>
+    <div class="chips" id="q5"></div>
+    <button class="btn dark wide" id="toRes" disabled>Показать, что мне подойдёт</button>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="cap kick">Ваш результат</div>
+    <div class="res">
+      <div class="big-ph" id="bigPh" aria-hidden="true"></div>
+      <div class="verdict">
+        <div class="cap">Вам подойдёт</div>
+        <h2 id="rName"></h2>
+        <div class="price" id="rPrice"></div>
+        <div class="term" id="rTerm"></div>
+      </div>
+    </div>
+    <div class="why"><p id="rWhy"></p><ul id="rBlocks"></ul></div>
+    <div class="box" id="rAdds"></div>
+    <div class="alt-v" id="rAlt"></div>
+    <div class="offer">
+      <p><b>Дизайн будет свой, под ваш стиль, а не по шаблону.</b> Цену называю до старта и не поднимаю по ходу.</p>
+      <a class="btn gold" id="send" target="_blank" rel="noopener">Обсудить мой сайт</a>
+    </div>
+    <p class="note">Это подсказка по вашим ответам. Точно скажу в переписке, созвон — только если вам так удобнее.</p>
+    <div class="cap kick" style="margin-top:34px">Куда дальше</div>
+    <div class="next">
+      <a href="portfolio.html#sites"><span class="ic">✦</span><b>Мои сайты</b><small>живые, можно открыть</small></a>
+      <a href="portfolio.html#apps"><span class="ic">✈</span><b>Приложения в Telegram</b><small>запись, марафоны, игры</small></a>
+      <a href="portfolio.html#prices"><span class="ic">₽</span><b>Все цены</b><small>сайты, приложения, дополнения</small></a>
+      <a href="index.html"><span class="ic">И</span><b>Все мои ссылки</b><small>и тест про ИИ-помощников</small></a>
+    </div>
+    <a class="btn line wide" href="https://t.me/innagorulko" target="_blank" rel="noopener">Просто написать Инне</a>
+    <button class="again" id="again">Пройти заново</button>
+  </section>
+</main>
+
+<div class="tray" id="tray">
+  <div class="inner">
+    <div class="mini" id="mini"></div>
+    <div class="lbl" id="trayLbl"></div>
+    <button class="btn gold" id="next3" disabled>Дальше</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TG = 'innagorulko';
+  const I = {
+    blog:'<path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2"/>',
+    master:'<path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 10h18M8 3v4M16 3v4"/>',
+    school:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>',
+    shop:'<path d="M5 7h14l-1 13H6zM9 7a3 3 0 016 0"/>',
+    biz:'<path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    social:'<path d="M4 4h16v12H8l-4 4z"/>',
+    word:'<path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 4a4 4 0 110 8 4 4 0 010-8zM21 20v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',
+    yandex:'<path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/>',
+    ads:'<path d="M3 11l15-6v14L3 13zM7 13v5"/>',
+    none:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v5M12 16h.01"/>',
+    show:'<path d="M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5"/>',
+    leads:'<path d="M4 4h16v16H4zM8 9h8M8 13h5"/>',
+    booking:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/>',
+    course:'<path d="M4 19V5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM8 7h6"/>',
+    links:'<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',
+    tg:'<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',
+    pages:'<path d="M8 3h11v15H8zM5 6v15h11"/>',
+  };
+  const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+  const Q1 = [
+    {id:'blog', t:'Эксперт или блогер', s:'консультации, наставничество'},
+    {id:'master', t:'Мастер или салон', s:'красота, здоровье, услуги по записи'},
+    {id:'school', t:'Курсы, марафоны, обучение', s:'ученики, уроки, продажи'},
+    {id:'shop', t:'Товары или своё кафе', s:'каталог, меню, заказы'},
+    {id:'biz', t:'Другое дело', s:'услуги, своё направление'},
+  ];
+  const Q2 = [
+    {id:'social', t:'Из Инстаграма, ВК, Telegram', s:'видят в соцсетях и пишут'},
+    {id:'word', t:'По сарафану', s:'советуют друзья и клиенты'},
+    {id:'yandex', t:'Ищут в Яндексе и на картах', s:'«маникюр рядом», «психолог онлайн»'},
+    {id:'ads', t:'С рекламы', s:'таргет, Директ, посевы'},
+    {id:'none', t:'Пока клиентов мало', s:'только начинаю'},
+  ];
+  // block — что появится в телефоне снизу
+  const Q3 = [
+    {id:'show', t:'Показать работы и цены', s:'чтобы сразу было видно, что и почём', block:['Работы','Цены'], say:'Добавила галерею работ и цены'},
+    {id:'leads', t:'Собирать заявки', s:'человек оставляет заявку, вы перезваниваете', block:['Заявка'], acc:1, say:'Добавила форму заявки'},
+    {id:'booking', t:'Записывать на время', s:'клиент сам выбирает день и час', block:['Запись'], acc:1, say:'Добавила окошки для записи'},
+    {id:'course', t:'Продавать курс или марафон', s:'программа, тарифы, оплата', block:['Программа','Тарифы'], acc:1, say:'Добавила программу и тарифы'},
+    {id:'links', t:'Собрать все ссылки в одном месте', s:'для шапки профиля', block:['Ссылки'], say:'Добавила кнопки-ссылки'},
+    {id:'pages', t:'Рассказать подробно', s:'услуги, обо мне, отзывы, вопросы', block:['Обо мне','Отзывы','Вопросы'], say:'Добавила страницы «обо мне» и отзывы'},
+    {id:'tg', t:'Чтобы всё было прямо в Telegram', s:'клиенты и так там, без перехода на сайт', block:['В Telegram'], say:'Соберу как приложение в Telegram'},
+  ];
+  const Q4 = [{id:'no', t:'Нет'}, {id:'weak', t:'Есть, но заявок нет'}, {id:'old', t:'Есть, но устарел'}];
+  const Q5 = [{id:'now', t:'Срочно'}, {id:'month', t:'В этом месяце'}, {id:'look', t:'Пока присматриваюсь'}];
+
+  // варианты из прайса Инны (портфолио, блок «Цены и сроки»)
+  const V = {
+    multi:  {n:'Мультиссылка', p:'3 000 ₽', d:'1 день', ex:{img:'og.jpg', t:'Моя мультиссылка', s:'сайты, помощники, бесплатные тесты', href:'index.html'}},
+    landing:{n:'Лендинг', p:'8 000 ₽', d:'2–3 дня', ex:{img:'img/works/charlotte.webp', t:'Шарлотта', s:'студия воздушных шаров, лендинг', href:'https://innagor77.github.io/demo/charlotte/'}},
+    vizit:  {n:'Сайт-визитка', p:'15 000 ₽', d:'3–5 дней', ex:{img:'img/works/kot.webp', t:'Кот Учёный', s:'детский центр, сайт с подбором занятий', href:'https://innagor77.github.io/demo/kot-uchenyj/'}},
+    course: {n:'Лендинг для курса', p:'15 000 ₽', d:'4–5 дней', ex:{img:'img/apps/marafon.webp', t:'Лёгкая неделя', s:'марафон нутрициолога', href:'https://innagor77.github.io/demo/marafon/'}},
+    book:   {n:'Сайт с онлайн-записью', p:'20 000 ₽', d:'5–7 дней', ex:{img:'img/apps/salon.webp', t:'Миндаль', s:'онлайн-запись в салон', href:'https://innagor77.github.io/demo/salon/'}},
+    appInfo:{n:'Приложение в Telegram', p:'от 5 000 ₽', d:'услуги, цены, отзывы — всё о вас', ex:{img:'img/apps/inna.webp', t:'Моё приложение', s:'услуги и цены в Telegram', href:'https://innagor77.github.io/miniaps/'}},
+    appBook:{n:'Приложение с онлайн-записью', p:'от 10 000 ₽', d:'окошки, выбор мастера и времени', ex:{img:'img/apps/salon.webp', t:'Миндаль', s:'онлайн-запись в Telegram', href:'https://innagor77.github.io/demo/salon/'}},
+    appCourse:{n:'Марафон в Telegram', p:'от 15 000 ₽', d:'уроки, задания, оплата', ex:{img:'img/apps/marafon.webp', t:'Лёгкая неделя', s:'марафон нутрициолога', href:'https://innagor77.github.io/demo/marafon/'}},
+  };
+
+  const A = {who:null, src:null, goals:new Set(), has:null, when:null};
+  const $ = s => document.querySelector(s);
+  const dots = [...document.querySelectorAll('.dots i')];
+  function show(n){
+    document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === 's' + n));
+    dots.forEach((d, i) => d.classList.toggle('on', i < Math.min(n, 4)));
+    $('#tray').classList.toggle('on', n === 3);
+    scrollTo({top:0, behavior:'smooth'});
+    if (n === 5) result();
+  }
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+  const opt = o => `<button class="opt" data-id="${o.id}"><span class="ic">${ic(o.id)}</span><span><b>${o.t}</b><small>${o.s}</small></span><span class="ck"></span></button>`;
+  const chip = o => `<button class="chip" data-id="${o.id}">${o.t}</button>`;
+  $('#q1').innerHTML = Q1.map(opt).join(''); $('#q2').innerHTML = Q2.map(opt).join('');
+  $('#q3').innerHTML = Q3.map(opt).join(''); $('#q4').innerHTML = Q4.map(chip).join(''); $('#q5').innerHTML = Q5.map(chip).join('');
+
+  const single = (box, key, next) => $(box).onclick = e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    A[key] = b.dataset.id;
+    $(box).querySelectorAll('[data-id]').forEach(x => x.classList.toggle('on', x === b));
+    if (next) setTimeout(() => show(next), 280);
+    $('#toRes').disabled = !(A.has && A.when);
+  };
+  single('#q1', 'who', 2); single('#q2', 'src', 3); single('#q4', 'has'); single('#q5', 'when');
+
+  // блоки сайта по ответам
+  function blocks(){
+    const out = [{t:'Первый экран', c:'hero'}];
+    Q3.forEach(g => { if (A.goals.has(g.id)) g.block.forEach(t => out.push({t, c:g.acc ? 'acc' : ''})); });
+    if (A.src === 'yandex') out.push({t:'Адрес и карта', c:''});
+    out.push({t:'Связаться', c:''});
+    return out;
+  }
+  let tt;
+  function renderMini(){
+    $('#mini').innerHTML = blocks().map(b => `<i class="${b.c}"></i>`).join('');
+    const n = A.goals.size;
+    $('#trayLbl').innerHTML = n ? `<b>Ваш сайт: ${blocks().length} ${plural(blocks().length,'блок','блока','блоков')}</b>собирается по вашим ответам` : '<b>Ваш сайт пока пустой</b>отметьте, что он должен делать';
+    $('#next3').disabled = !n;
+  }
+  $('#q3').onclick = e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    const id = b.dataset.id, add = !A.goals.has(id);
+    add ? A.goals.add(id) : A.goals.delete(id);
+    b.classList.toggle('on', add);
+    renderMini();
+    if (add){ clearTimeout(tt); $('#toast').innerHTML = `<b>✓</b> ${Q3.find(g => g.id === id).say}`; $('#toast').classList.add('on'); tt = setTimeout(() => $('#toast').classList.remove('on'), 1600); }
+  };
+  $('#next3').onclick = () => show(4);
+  $('#toRes').onclick = () => show(5);
+  renderMini();
+
+  function plural(n, a, b, c){ const m = n % 10, mm = n % 100; return m === 1 && mm !== 11 ? a : m >= 2 && m <= 4 && (mm < 10 || mm >= 20) ? b : c; }
+  const has = id => A.goals.has(id);
+
+  // подбор: главный вариант + запасной
+  function pick(){
+    const tg = has('tg'), social = A.src === 'social';
+    if (has('course')) return tg ? ['appCourse','course'] : ['course','appCourse'];
+    if (has('booking')) return (tg || social) ? ['appBook','book'] : ['book','appBook'];
+    if (has('pages')) return ['vizit','landing'];
+    if (tg) return ['appInfo','multi'];
+    const onlyLinks = [...A.goals].every(g => g === 'links' || g === 'show');
+    if (onlyLinks && (social || A.src === 'word' || A.src === 'none')) return has('show') ? ['multi','landing'] : ['multi','appInfo'];
+    return ['landing','vizit'];
+  }
+  const WHY = {
+    multi:'Клиенты видят вас в соцсетях, им нужна одна понятная страница в шапке профиля: кто вы, что почём и куда написать. Большой сайт тут пока лишний.',
+    landing:'Вам нужна одна сильная страница, которая ведёт человека к заявке: сразу понятно, что вы делаете, сколько стоит и как записаться.',
+    vizit:'Вам есть что рассказать: услуги, о себе, отзывы, ответы на вопросы. Это несколько страниц в одном стиле, и Яндекс их лучше находит.',
+    course:'Чтобы купили курс, человеку нужно увидеть программу, результат и тарифы, а потом сразу оплатить. Всё это на одной странице.',
+    book:'Клиенту проще выбрать время самому, чем переписываться. Заявка с днём и часом сразу приходит вам в Telegram.',
+    appInfo:'Ваши клиенты и так в Telegram. Приложение открывается прямо там, без перехода на сайт: услуги, цены, отзывы и кнопка «написать».',
+    appBook:'Клиенты приходят из соцсетей и пишут вам в Telegram. Запись прямо в нём: выбрали время в пару нажатий, без звонков и переписки.',
+    appCourse:'Ученики проходят марафон прямо в Telegram: уроки, задания и оплата в одном месте, ничего скачивать не нужно.',
+  };
+  function result(){
+    const [main, alt] = pick(), v = V[main], w = V[alt];
+    $('#rName').textContent = v.n; $('#rPrice').textContent = v.p; $('#rTerm').textContent = /\d/.test(v.d) && !v.p.startsWith('от') ? 'Готово за ' + v.d : v.d;
+    let why = WHY[main];
+    if (A.has === 'weak') why += ' Раз сейчас заявок нет, начну с разбора, что им мешает.';
+    $('#rWhy').textContent = why;
+    const bl = blocks();
+    $('#rBlocks').innerHTML = '<li>Блоки: ' + bl.map(b => b.t.toLowerCase()).join(', ') + '</li><li>Дизайн под ваш стиль и цвета</li>' + (A.when === 'now' ? '<li>Срочно — скажите дату, проверю, успеваю ли</li>' : '');
+    // телефон с блоками
+    $('#bigPh').innerHTML = bl.map(b => `<i class="${b.c}">${b.t}</i>`).join('');
+    [...$('#bigPh').children].forEach((el, i) => setTimeout(() => el.classList.add('show'), 200 + i * 140));
+    // дополнения по ответам (цены из прайса)
+    const adds = [];
+    if (A.src === 'yandex' || A.who === 'master' || A.who === 'shop') adds.push(['Карточка в Яндекс Картах','найдут по запросу с городом','2 000 ₽']);
+    if (A.src === 'ads' || has('leads')) adds.push(['Яндекс Метрика','откуда клиенты и кто нажал «Записаться»','2 000 ₽']);
+    if (A.has === 'weak') adds.push(['Разбор вашего старого сайта','что мешает заявкам и что исправить','3 000 ₽']);
+    if (A.src === 'yandex' || A.src === 'none') adds.push(['Разбор конкурентов','что есть у них и чего нет у вас','4 000 ₽']);
+    $('#rAdds').innerHTML = (adds.length ? '<div class="cap">Вам ещё пригодится</div>' + adds.map(a => `<div class="add"><div>${a[0]}<span>${a[1]}</span></div><b>${a[2]}</b></div>`).join('') : '<div class="cap">Уже входит бесплатно</div>') +
+      '<p class="free">Бесплатно в каждом сайте: появится в Яндексе, нейросети узнают о вас, красивое превью ссылки в Telegram и ВК. Домен и хостинг оплачиваете вы, суммы скажу заранее.</p>';
+    $('#rAlt').innerHTML = `<b>Ещё можно:</b> ${w.n.toLowerCase()} — ${w.p}. Напишите — подскажу в личных сообщениях, что выгоднее.`;
+    const t = (arr, id) => arr.find(x => x.id === id).t.toLowerCase();
+    const msg = `Здравствуйте, Инна! Прошла тест «Какой сайт вам нужен». Я: ${t(Q1, A.who)}. Клиенты: ${t(Q2, A.src)}. Сайт должен: ${[...A.goals].map(g => t(Q3, g)).join(', ')}. Сайт сейчас: ${t(Q4, A.has)}. Когда: ${t(Q5, A.when)}. Тест подсказал: ${v.n.toLowerCase()} (${v.p}).`;
+    $('#send').href = `https://t.me/${TG}?text=${encodeURIComponent(msg)}`;
+    $('#send').onclick = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg); } catch (e) {} };
+  }
+  $('#again').onclick = () => {
+    Object.assign(A, {who:null, src:null, has:null, when:null}); A.goals.clear();
+    document.querySelectorAll('.opt.on,.chip.on').forEach(x => x.classList.remove('on'));
+    $('#toRes').disabled = true; renderMini(); show(1);
+  };
+</script>
+</body>
+</html>

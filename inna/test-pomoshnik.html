@@ -204,7 +204,7 @@
     </div>
     <div class="who-does" id="rows"></div>
     <div class="offer" id="offer"></div>
-    <p class="note">Это оценка по вашим ответам. Точный состав и цену назову после короткого разговора.</p>
+    <p class="note">Это оценка по вашим ответам. Точный состав и цену назову в переписке.</p>
     <div class="alt">
       <p><b>Не уверены, с чего начать?</b> Разбор 2&nbsp;в&nbsp;1 за 2&nbsp;990&nbsp;₽: ваша страница, 3 конкурента и контент-план на 2 недели. Закажете помощника — вычту эту сумму из его цены.</p>
       <a class="btn line" href="https://t.me/innagorulko" target="_blank" rel="noopener">Хочу разбор</a>
@@ -362,11 +362,11 @@
     }).join('');
     // цены — из приложения Инны (16.11.2026)
     let title, price, text;
-    if (!units) { title = 'Помощник под вашу задачу'; price = 'цену назову после созвона'; text = 'Таких помощников нет в моей бригаде, но я соберу их под вас: разберу задачу, обучу и передам готовыми.'; }
+    if (!units) { title = 'Помощник под вашу задачу'; price = 'цену назову в переписке'; text = 'Таких помощников нет в моей бригаде, но я соберу их под вас: разберу задачу, обучу и передам готовыми.'; }
     else if (units === 1) { const hard = brigade.some(i => H[i].hard); title = 'Один помощник'; price = hard ? 'от 15 000 ₽' : 'от 10 000 ₽'; text = 'Обучу его под вас: ваш стиль, тон и примеры, которые нравятся. Передам готовым.'; }
     else if (units === 2) { title = 'Два помощника'; price = 'от 15 000 ₽'; text = 'Работают в паре и передают задачи друг другу. Обучу под вас и передам готовыми.'; }
     else { title = 'Бригада контента'; price = 'от 30 000 ₽'; text = 'Команда под весь контент, как у меня. Обучу каждого под вас и передам готовыми.'; }
-    if (units && custom.length) text += ` Плюс ${custom.map(i => H[i].name.toLowerCase()).join(', ')} под ваше дело — посчитаю после созвона.`;
+    if (units && custom.length) text += ` Плюс ${custom.map(i => H[i].name.toLowerCase()).join(', ')} под ваше дело — посчитаю в переписке.`;
     const msg = `Здравствуйте, Инна! Прошла тест «Что отдать ИИ-помощнику». Я: ${who.t.toLowerCase()}. Хочу отдать: ${[...picked].map(t => T[t].t.toLowerCase()).join(', ')}. Уходит примерно ${hours} ч в неделю. Мне подходит: ${title.toLowerCase()}.`;
     $('#offer').innerHTML = `<div class="cap">Вам подойдёт</div><h3>${title}</h3><div class="price">${price}</div><p>${text}</p>` +
       `<a class="btn gold" id="send" href="https://t.me/${TG}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Хочу такую команду</a>`;
