@@ -302,10 +302,10 @@ function pick(a){
 
   // 3. сыворотка — под главную потребность
   let serum;
-  if (ageGoal || (older && a.goal!=='hydra' && !has('dull') && !acne))
+  // в основном уходе только гиалуроновая или омолаживающая — так итог всегда совпадает с готовым набором;
+  // витамин С и мочевина идут в «по желанию»
+  if (ageGoal || (older && a.goal!=='hydra' && !acne))
     serum = {id:'omol', why:'Пептиды делают кожу более упругой и гладкой, гидролат розы освежает.'};
-  else if (has('dull'))
-    serum = {id:'vitc', why:'Витамин С возвращает коже сияние и выравнивает тон.'};
   else
     serum = {id:'gial', why: acne
       ? 'Лёгкое увлажнение: кожа с несовершенствами тоже теряет воду, а пересушенная воспаляется чаще.'
@@ -321,8 +321,6 @@ function pick(a){
     cream = {id:'fill', why:'Растительные филлеры: кожа выглядит более упругой и свежей.'};
   else if (acne)
     cream = {id:'uvl', why:'Увлажняет без плотного слоя масел: коже с высыпаниями так легче.'};
-  else if (has('flaking'))
-    cream = {id:'moch', why:'Мочевина увлажняет и смягчает, кожа становится гладкой, без шелушения.'};
   else if (type==='dry')
     cream = {id:'pitat', why:'Плотный крем на маслах жожоба и шиповника: питает и защищает от холода.'};
   else
@@ -331,10 +329,10 @@ function pick(a){
   // по желанию: 2 средства, при нескольких проблемах до 4
   const ex = [], limit = C.length>1 ? 4 : 2;
   const add = (id,why)=>{ if(ex.length<limit && !ex.find(e=>e.id===id) && ![serum.id,cream.id].includes(id)) ex.push({id,why}); };
-  if (has('dull')) add('mvitc','Раз-два в неделю для сияния.');
+  if (has('dull')) { add('vitc','Витамин С возвращает сияние и выравнивает тон.'); add('mvitc','Раз-два в неделю для сияния.'); }
+  if (has('flaking') && type!=='oily') add('moch','Мочевина смягчает и убирает шелушение.');
   if (has('wrinkles') && serum.id!=='omol') add('omol','Пептиды для упругости, 2–3 капли под крем.');
   if ((acne || has('flaking') || type==='oily') && !has('redness')) add('piling', has('flaking')?'Мягко убирает шелушинки раз в неделю.':'Мягко отшелушивает, кожа гладкая.');
-  if (has('flaking') && cream.id!=='moch' && type!=='oily') add('moch','Если шелушение сильное, мочевина смягчит.');
   if (older || ageGoal) add('glaza','Ролик холодит, взгляд отдохнувший.');
   if (type==='dry' || has('dryness') || a.goal==='hydra') add('amino','Глубокое увлажнение раз в неделю.');
   if (has('redness') || has('dryness')) add('mist','Освежает и увлажняет кожу в течение дня.');
