@@ -546,3 +546,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes ring{0%{transform:rotate(0)}20%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.bauble{animation:none}}
 .fan-name{min-height:34px}
+
+/* плашка автора: ведёт в Telegram Инны */
+.maker{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 22px 40px;max-width:340px;
+  padding:18px 24px 20px;border:1px solid rgba(216,227,236,.32);border-radius:16px;background:rgba(11,22,40,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-decoration:none;text-align:center;transition:border-color .3s,background .3s}
+.maker-k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--frost-2)}
+.maker-t{font-family:var(--script);font-size:32px;line-height:1.1;color:#EEF3F8}
+.maker-s{font-size:15px;line-height:1.35;color:#C9D6E2}
+.maker:hover,.maker:focus-visible{border-color:var(--frost);background:rgba(28,51,84,.7)}
