@@ -62,8 +62,8 @@ function startMusic() {
   soundBtn.hidden = false; audio.volume = 0;
   /* если музыка так и не пошла, значок перечёркнут: одно касание по нему включает */
   setTimeout(() => { if (audio.paused || audio.currentTime === 0) { soundBtn.classList.add('off'); soundBtn.setAttribute('aria-label', 'Включить музыку'); } }, 3500);
-  audio.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.55, v + .02); audio.volume = v; if (v >= .55) clearInterval(t); }, 100); })
-    .catch(() => soundBtn.classList.add('off'));
+  audio.play().then(() => { window.__playRes = 'ок'; let v = 0; const t = setInterval(() => { v = Math.min(.55, v + .02); audio.volume = v; if (v >= .55) clearInterval(t); }, 100); })
+    .catch(e => { window.__playRes = 'отказ: ' + e.name + ' ' + e.message; soundBtn.classList.add('off'); });
 }
 soundBtn.addEventListener('click', () => {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -74,6 +74,24 @@ document.addEventListener('visibilitychange', () => {
   if (!started || soundBtn.hidden || soundBtn.classList.contains('off')) return;
   if (document.hidden) audio.pause(); else audio.play().catch(() => {});
 });
+
+/* ---------- проверка звука на телефоне: ссылка с ?debug=1 ---------- */
+if (params.has('debug')) {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;z-index:99;left:6px;right:6px;bottom:6px;margin:0;padding:8px;background:#000d;color:#7f7;font:12px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
+  document.body.appendChild(box);
+  const log = [];
+  ['loadstart','loadedmetadata','canplay','playing','pause','waiting','stalled','error','ended'].forEach(ev => audio.addEventListener(ev, () => { log.push(ev); if (log.length > 8) log.shift(); }));
+  const errs = ['', 'прервано', 'сеть', 'декодирование', 'формат не поддерживается'];
+  setInterval(() => {
+    box.textContent = `${navigator.userAgent.slice(0, 120)}
+audioSession: ${navigator.audioSession ? navigator.audioSession.type : 'нет'} | started: ${started}
+paused: ${audio.paused} | time: ${audio.currentTime.toFixed(1)} | ready: ${audio.readyState} | net: ${audio.networkState}
+volume: ${audio.volume.toFixed(2)} | muted: ${audio.muted} | error: ${audio.error ? audio.error.code + ' ' + errs[audio.error.code] : 'нет'}
+события: ${log.join(', ')}
+play(): ${window.__playRes || '—'}`;
+  }, 400);
+}
 
 /* ---------- открыть / закрыть журнал ---------- */
 const mag = $('#mag'), page = $('#page'), flash = $('#flash');
