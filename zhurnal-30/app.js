@@ -52,11 +52,11 @@ const sparkAt = (el, n = 30, spread = 6) => { if (calm) return; const r = el.get
 /* ---------- музыка (music.mp3, включается открытием журнала) ---------- */
 const audio = new Audio('music.mp3');
 audio.loop = true; audio.preload = 'auto';
-let audioOk = false;
-audio.addEventListener('canplay', () => { audioOk = true; }, { once: true });
+let started = false; /* iPhone не грузит музыку до касания, поэтому запускаем прямо по касанию, не дожидаясь загрузки */
 const soundBtn = $('#sound');
 function startMusic() {
-  if (!audioOk) return;
+  if (started) return;
+  started = true;
   soundBtn.hidden = false; audio.volume = 0;
   audio.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.55, v + .02); audio.volume = v; if (v >= .55) clearInterval(t); }, 100); })
     .catch(() => soundBtn.classList.add('off'));
@@ -66,7 +66,7 @@ soundBtn.addEventListener('click', () => {
   else { audio.pause(); soundBtn.classList.add('off'); soundBtn.setAttribute('aria-label', 'Включить музыку'); }
 });
 document.addEventListener('visibilitychange', () => {
-  if (!audioOk || soundBtn.hidden || soundBtn.classList.contains('off')) return;
+  if (!started || soundBtn.hidden || soundBtn.classList.contains('off')) return;
   if (document.hidden) audio.pause(); else audio.play().catch(() => {});
 });
 
