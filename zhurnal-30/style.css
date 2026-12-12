@@ -2,6 +2,7 @@
  --light:#f1e6d4 url(img/paper-light.webp?v=1) 0 0/320px repeat;--dark:#2b1d17 url(img/paper-dark.webp?v=1) 0 0/320px repeat;--col:min(100vw,560px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--dark)}
+html{overflow-x:clip}
 body{font:18px/1.55 "Cormorant Garamond",Georgia,serif;color:var(--choc);overflow-x:clip}
 body.locked{overflow:hidden;height:100svh}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -274,7 +275,11 @@ input::placeholder{color:#9b8571}
 
 .mag.go .cv{transform:rotateY(-165deg)}
 .mag.go .tap,.mag.go .sheen,.mag.go .curl{opacity:0}
-.mag.gone{opacity:0;pointer-events:none;transition:opacity .7s}
+.mag.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s}
+/* Safari сплющивает 3D у контейнера: изнанку показываем только во время переворота */
+.back{opacity:0}
+.mag.go .back{opacity:1;transition:opacity 0s .55s}
+.mag.go .front{opacity:0;transition:opacity 0s .55s}
 .flash{position:fixed;inset:0;z-index:24;background:#fff;opacity:0;pointer-events:none}
 .flash.on{animation:flash .9s ease-out}
 @keyframes flash{0%{opacity:0}8%{opacity:.85}100%{opacity:0}}
