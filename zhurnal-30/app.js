@@ -57,12 +57,17 @@ const soundBtn = $('#sound');
 function startMusic() {
   if (started) return;
   started = true;
+  /* айфон в беззвучном режиме глушит звук сайтов: просим играть как музыку (Safari 16.4+) */
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   soundBtn.hidden = false; audio.volume = 0;
+  /* если музыка так и не пошла, значок перечёркнут: одно касание по нему включает */
+  setTimeout(() => { if (audio.paused || audio.currentTime === 0) { soundBtn.classList.add('off'); soundBtn.setAttribute('aria-label', 'Включить музыку'); } }, 3500);
   audio.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.55, v + .02); audio.volume = v; if (v >= .55) clearInterval(t); }, 100); })
     .catch(() => soundBtn.classList.add('off'));
 }
 soundBtn.addEventListener('click', () => {
-  if (audio.paused) { audio.play().catch(() => {}); soundBtn.classList.remove('off'); soundBtn.setAttribute('aria-label', 'Выключить музыку'); }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (audio.paused || soundBtn.classList.contains('off')) { audio.volume = .55; audio.play().catch(() => {}); soundBtn.classList.remove('off'); soundBtn.setAttribute('aria-label', 'Выключить музыку'); }
   else { audio.pause(); soundBtn.classList.add('off'); soundBtn.setAttribute('aria-label', 'Включить музыку'); }
 });
 document.addEventListener('visibilitychange', () => {
