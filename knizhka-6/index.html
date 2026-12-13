@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Соне 6! Приглашение-сказка на день рождения</title>
+<meta name="claude:search" content="Детское онлайн-приглашение на день рождения в виде объёмной книжки-раскладушки с тремя разворотами: обложка откидывается, из сгиба встают бумажные слои, страницы листаются. Именинница у замка с секретами (шарик, котёнок, ёжик), разворот с тортом и фокусником, разворот с кафе, датой и ответом маме.">
+<meta name="description" content="Соня приглашает на свой 6-й день рождения 15 мая 2027 года.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ead9bc">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Соне 6! Тебе книжка-сказка">
+<meta property="og:description" content="Открой книжку: внутри приглашение на день рождения Сони, 15 мая 2027.">
+<meta property="og:image" content="https://innagor77.github.io/demo/knizhka-6/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Книжка-раскладушка «Сонина сказка»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700;1,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cover.webp">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+<main class="scene" id="scene">
+  <p class="hint" id="hint"><span id="hintTo">Тебе</span> книжка-сказка. <b>Коснись, чтобы открыть</b></p>
+
+  <div class="book" id="book">
+    <!-- разворот 1: Соня -->
+    <div class="sp sp1" data-sp="0">
+      <div class="pg top" style="background-image:url(img/backdrop.webp)"></div>
+      <div class="pg floor" style="background-image:url(img/floor.webp)"></div>
+      <div class="pop castle" data-d="6"><img src="img/castle.webp" alt="" draggable="false">
+        <button class="secret win" type="button" data-s="cat" aria-label="Секрет: окно замка"><img class="cat" src="img/cat.webp" alt="Котёнок в окне" draggable="false"></button>
+      </div>
+      <div class="pop girl" data-d="14"><img src="img/girl2.webp" alt="Соня, именинница" draggable="false"></div>
+      <button class="pop balloon secret" type="button" data-d="16" data-s="balloon" aria-label="Секрет: шарик"><img src="img/balloon.webp" alt="" draggable="false"></button>
+      <div class="pop front" data-d="24"><img src="img/front2.webp" alt="" draggable="false"></div>
+      <button class="pop hog secret" type="button" data-d="22" data-s="hog" aria-label="Секрет: ёжик"><img src="img/hedgehog.webp" alt="" draggable="false"></button>
+    </div>
+    <!-- разворот 2: что будет -->
+    <div class="sp sp2" data-sp="1">
+      <div class="pg top" style="background-image:url(img/backdrop2.webp)"></div>
+      <div class="pg floor" style="background-image:url(img/floor2.webp)"></div>
+      <button class="pop magician secret" type="button" data-d="12" data-s="magic" aria-label="Фокусник"><img src="img/magician.webp" alt="Фокусник с кроликом" draggable="false"></button>
+      <button class="pop cake secret" type="button" data-d="16" data-s="cake" aria-label="Зажечь свечи на торте">
+        <img src="img/cake.webp" alt="Праздничный торт" draggable="false"><img class="lit" src="img/cake-lit.webp" alt="" draggable="false">
+      </button>
+      <div class="pop gifts" data-d="24"><img src="img/gifts.webp" alt="" draggable="false"></div>
+    </div>
+    <!-- разворот 3: где -->
+    <div class="sp sp3" data-sp="2">
+      <div class="pg top" style="background-image:url(img/backdrop3.webp)"></div>
+      <div class="pg floor" style="background-image:url(img/floor3.webp)"></div>
+      <button class="pop cafe secret" type="button" data-d="8" data-s="cafe" aria-label="Кафе"><img src="img/cafe.webp" alt="Семейное кафе" draggable="false"></button>
+      <div class="pop front3" data-d="24"><img src="img/front3.webp" alt="" draggable="false"></div>
+    </div>
+
+    <div class="fold" aria-hidden="true"></div>
+
+    <!-- лента: одна на все развороты, меняется надпись -->
+    <div class="banner" id="banner" data-d="9">
+      <img src="img/banner.webp" alt="" draggable="false">
+      <svg class="bn-svg" viewBox="0 0 900 279" aria-hidden="true">
+        <path id="bnPath" d="M120,160 C300,160 380,197 480,197 S680,190 790,158" fill="none"/>
+        <text><textPath href="#bnPath" startOffset="50%" text-anchor="middle" id="bnText">Соне 6!</textPath></text>
+      </svg>
+      <span class="sr" id="bnLabel" aria-live="polite">Соне 6!</span>
+    </div>
+
+    <!-- переворачиваемая страница при листании -->
+    <div class="turn" id="turn" aria-hidden="true"><div class="face tf"></div><div class="face tb"></div></div>
+
+    <!-- обложка: откидывается вверх, изнанка становится задней страницей -->
+    <div class="leaf" id="leaf" role="button" tabindex="0" aria-label="Открыть книжку">
+      <div class="face cover">
+        <span class="cv-label"><span class="cv-t" id="cvTitle">Сонина сказка</span></span>
+      </div>
+      <div class="face back"></div>
+    </div>
+
+    <button class="flip" id="flip" type="button">Листай →</button>
+  </div>
+
+  <section class="card" id="card" aria-label="Приглашение">
+    <div class="pane on" data-p="0">
+      <p class="c-hi" id="hi">Приходи на мой праздник!</p>
+      <p class="c-age">Мне исполняется <b>6 лет</b></p>
+      <p class="c-when"><span>суббота, 15 мая</span><i></i><span>в 14:00</span></p>
+      <p class="c-sec">В книжке спрятаны 3 секрета. Найдёшь? <span class="stars" id="stars"><i></i><i></i><i></i></span></p>
+    </div>
+    <div class="pane" data-p="1">
+      <p class="c-hi">Что будет на празднике</p>
+      <ol class="prog">
+        <li><b>14:00</b><span>Встречаемся, игры и угощения</span></li>
+        <li><b>15:00</b><span>Шоу фокусника и белый кролик</span></li>
+        <li><b>16:00</b><span>Торт и шесть свечей</span></li>
+        <li><b>17:00</b><span>Дискотека и подарки</span></li>
+      </ol>
+      <p class="c-sec">Коснись торта, чтобы зажечь свечи</p>
+    </div>
+    <div class="pane" data-p="2">
+      <p class="c-hi">Где и когда</p>
+      <p class="c-when"><span>суббота, 15 мая</span><i></i><span>в 14:00</span></p>
+      <p class="c-where">семейное кафе «Черничная поляна»<br>Москва, ул. Лесная, 8</p>
+      <div class="c-btns">
+        <button class="btn yes" type="button" data-a="yes">Приду!</button>
+        <button class="btn" type="button" data-a="no">Не смогу</button>
+        <a class="btn map" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%2C%208" target="_blank" rel="noopener">Как добраться</a>
+      </div>
+      <p class="c-from">Ответ придёт маме Сони, Ольге</p>
+    </div>
+    <p class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></p>
+  </section>
+
+  <a class="maker" id="maker" href="https://t.me/innagorulko" target="_blank" rel="noopener">
+    <span class="maker-k">это демо-приглашение</span>
+    <span class="maker-t">Хочу такую книжку для своего ребёнка</span>
+  </a>
+</main>
+
+<div class="flies" id="flies" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<button class="sound" id="sound" type="button" aria-label="Выключить музыку" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+
+<!-- кому отвечать: Telegram-ник без @ или номер WhatsApp цифрами -->
+<div id="rsvp" data-tg="" data-wa="" hidden></div>
+<script src="app.js?v=6"></script>
+</body>
+</html>
