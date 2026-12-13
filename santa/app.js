@@ -193,6 +193,7 @@ function renderHome() {
   if (cta) setCta(cta[0], cta[1]); else setCta();
 }
 $("admLink").onclick = () => { haptic(); openAdmin(); };
+$("admLink2").onclick = () => { haptic(); openAdmin(); };
 function countUp(to) {
   const el = $("cnt"), from = Math.max(0, cntShown); cntShown = to;
   let n = from; clearInterval(el._i);
@@ -358,6 +359,7 @@ const lastThem = th => (th || []).filter(m => m.from === "them").reduce((a, m) =
 function renderGame() {
   if (!ME) return;
   $("gSub").textContent = `Подарки отправляем до ${dDate(ME.sendBy)}`;
+  $("admLink2").hidden = !ME.isAdmin;
   const w = ME.ward;
   $("giveCard").hidden = !w;
   if (w) {
@@ -397,6 +399,8 @@ function renderGive(g) {
     default: txt = `Выбери подарок по вишлисту и отправь до ${dDate(ME.sendBy)}`;
       setBtn("giveBtn", "Я дарю", 1, 0, openGift);
   }
+  $("undoArrived").hidden = g.status !== "arrived";
+  $("undoArrived").onclick = () => undoArrived(g);
   setTrack("trackGive", step);
   $("giveState").textContent = txt; $("giveState").hidden = !txt;
   $("giveAsk").hidden = !ask; if (ask) { $("giveAskT").textContent = ask[0]; $("giveAskS").textContent = ask[1]; }
@@ -455,6 +459,10 @@ $("gSend").onclick = () => busy($("gSend"), async () => {
   notify(); closeSheets(); await refresh();
   toast("Подопечной ушло: «Лисёнок запряг сани, подарок в пути 🦊»");
 });
+async function undoArrived(g) {
+  if (!await confirmBox("Вернуть статус «Подарок в пути»? Подопечной придёт сообщение, что подарок ещё едет.")) return;
+  busy($("undoArrived"), async () => { await api("gift", { op: "sent", market: g.market || ME.ward.market || "ozon", order: g.order || "" }); notify(); await refresh(); toast("Вернули: подарок в пути 🦊"); });
+}
 function markArrived(btn) {
   busy(btn, async () => { await api("gift", { op: "arrived" }); notify(); await refresh(); toast("Подопечной ушло: «Подарок ждёт тебя в пункте 📦»"); });
 }
