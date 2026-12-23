@@ -6,164 +6,174 @@
 <title>Рилсы на неделю, когда нет сил</title>
 <meta name="description" content="Семь тем под вашу нишу и силы. К каждой промпт: нейросеть расспросит вас и напишет сценарий вашими словами.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#071113">
+<meta name="theme-color" content="#F3EEE2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--night:#071113;--night-2:#0c1b1e;--mint:#5FDCCB;--gold:#D6B266;--gold-2:#E8CC8E;--white:#F2F6F5;--fog:#B7C9C6;--dust:#8ba39f;--ivory:#F3EEE2;--teal:#0F6B63;--ink:#14201f;--line:rgba(183,201,198,.18);--serif:"Playfair Display",Georgia,serif;--body:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-i-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-i-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+
+:root{--paper:#F3EEE2;--cream:#FCF9F2;--sand:#E8DFCC;--mint:#C6EBE2;--mint-2:#E1F3ED;--mint-3:#5FDCCB;--teal:#0F6B63;--ink:#14201f;--soft:#4d5a57;--gold:#D6B266;--line:rgba(20,32,31,.14);--night:#071113;--dark:radial-gradient(120% 80% at 0% 100%,#0B3E3E,transparent 62%),radial-gradient(90% 70% at 100% 0%,#0D254A,transparent 55%),#071113;--white:#F2F6F5;--fog:#B7C9C6;--head:Oswald,"Arial Narrow",sans-serif;--note:"Playfair Display",Georgia,serif;--body:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--night);color:var(--white);font:400 16px/1.45 var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.wrap{overflow-x:clip;max-width:560px;margin:0 auto;padding:26px 18px calc(40px + env(safe-area-inset-bottom))}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.01em}
-h1{font-size:clamp(42px,12.5vw,60px)}
-h1 i,h2 i{color:var(--gold)}
-h2{font-size:30px}
-.sub{margin-top:14px;color:var(--fog);max-width:40ch}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
-.bar button{min-height:44px;color:var(--fog);font-size:15px}
-.opts{margin-top:14px;border-top:1px solid var(--line)}
-.q2{margin-top:36px}
-.opts button{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;width:100%;min-height:62px;padding:11px 2px;border-bottom:1px solid var(--line);text-align:left}
-.opts button::before{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--dust);transition:.25s var(--ease)}
-.opts [aria-pressed=true]::before{border:7px solid var(--gold)}
-.opts b{display:block;font-weight:600}
-.opts small{font-size:14px;color:var(--dust)}
-.deck{position:relative;margin-bottom:26px}
-.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:22px;background:#d9d1bd;transform:rotate(2.2deg) translateY(6px)}
-.deck::after{background:#e6dfce;transform:rotate(-1.4deg) translateY(4px)}
-.card{position:relative;z-index:1;padding:22px 20px 18px;border-radius:20px;background:var(--ivory);color:var(--ink)}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{overflow-x:clip;max-width:600px;margin:0 auto;padding:16px 16px calc(36px + env(safe-area-inset-bottom))}
+h1,h2{font-family:var(--head);font-weight:600;text-transform:uppercase;line-height:1.08;text-wrap:balance}
+h1 i,h2 i{font-style:normal;color:var(--teal)}
+.dark{background:var(--dark)!important;color:var(--white)}
+.dark h1 i,.dark h2 i{color:var(--mint-3)}
+.dark .under,.dark .sub,.dark small{color:var(--fog)!important}
+.dark .gold{background:var(--mint-3);color:var(--night)}
+.dark button:focus-visible{outline-color:var(--mint-3)}
+h1{font-size:clamp(42px,13vw,66px);line-height:1.02}
+h2{font-size:28px}
+img.ic{display:block;width:76px;height:76px}
+.sub{margin-top:12px;color:var(--soft);max-width:42ch}
+.hero{position:relative;padding:28px 22px 18px;border-radius:28px;background:var(--dark);color:var(--white)}
+.hero h1 i{color:var(--mint-3)}
+.hero .sub{max-width:none;font:italic 400 20px/1.3 var(--note);color:var(--gold)}
+.hero .cup{display:block;width:min(250px,76%);height:auto;margin:2px -6px -10px auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 34px}
+.steps div{padding:14px 12px 15px;border-radius:20px;background:var(--cream);font-size:14px;line-height:1.3}
+.steps img{width:60px;height:60px;margin:-2px 0 8px -4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px;margin-top:16px}
+.tile{border-radius:22px;background:var(--cream)}
+.tile:nth-child(4n+2),.tile:nth-child(4n+3){background:var(--sand)}
+.tile>button{display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%;min-height:156px;padding:12px 16px 16px;border-radius:22px;text-align:left;font:600 18px/1.15 var(--head);text-transform:uppercase;transition:transform .3s var(--ease)}
+.tile>button:active{transform:scale(.97)}
+.tile>button small{display:block;text-transform:none;margin-top:4px;font:400 13.5px/1.2 var(--body);color:var(--soft)}
+.tile.open{grid-column:1/-1;background:var(--dark);color:var(--white)}
+.tile.open>button{flex-direction:row;align-items:center;justify-content:flex-start;min-height:80px;padding-bottom:10px}
+.tile.wide{grid-column:1/-1}
+.tile.wide>button{flex-direction:row;align-items:center;justify-content:flex-start;min-height:84px}
+.tile p{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 18px;animation:up .4s var(--ease)}
+.tile p button{min-height:46px;padding:9px 16px;border-radius:14px;background:var(--mint);color:var(--ink);font-size:15.5px;font-weight:600;transition:transform .2s var(--ease),background .2s}
+.tile p button:hover{background:#fff}
+.tile p button:active{transform:scale(.95);background:var(--gold)}
+@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin-bottom:8px}
+.bar button,.bar span{min-height:46px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--teal)}
+.prog{display:flex;gap:5px;margin:16px 0 18px}
+.prog i{flex:1;height:7px;border-radius:7px;background:var(--sand)}
+.prog i.on{background:var(--teal)}
+.today{padding:22px 20px 20px;border-radius:26px;background:var(--dark);color:var(--white)}
+.today>button{display:block;width:100%;text-align:left}
+.today small{font:italic 400 17px/1.2 var(--note);color:var(--gold)}
+.today b{display:block;margin-top:9px;font:600 26px/1.14 var(--head);text-transform:uppercase;text-wrap:balance}
+.ask{margin:18px 0 10px;font-weight:600}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cups button{color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 12px;border-radius:18px;background:var(--cream);font-size:14px;font-weight:600;line-height:1.15;transition:transform .25s var(--ease),background .25s,color .25s}
+.cups button:active{transform:scale(.95)}
+.block .cups button{background:var(--paper)}
+.cups img{width:74px;height:74px;transition:transform .35s var(--ease)}
+.cups [aria-pressed=true] img{transform:scale(1.1) rotate(-3deg)}
+.cups [aria-pressed=true],.block .cups [aria-pressed=true]{background:var(--mint);box-shadow:inset 0 0 0 2px var(--teal)}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 50px;align-items:center;border-radius:20px;background:var(--cream)}
+.row .open{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:center;min-height:82px;padding:12px 0 12px 14px;text-align:left}
+.row .open img{width:50px;height:50px;margin-left:-4px}
+.date{display:grid;place-items:center;width:44px;height:48px;border-radius:13px;background:var(--sand);font:600 19px/1 var(--head)}
+.row small{font-size:13.5px;color:var(--soft)}
+.row b{display:block;margin-top:2px;font:700 16.5px/1.28 var(--body)}
+.tick{width:50px;height:56px;display:grid;place-items:center}
+.tick::before{content:"";box-sizing:border-box;width:26px;height:26px;border-radius:50%;border:2px solid #a9b3ae;transition:.25s var(--ease)}
+.tick[aria-pressed=true]::before{border-color:var(--teal);background:var(--teal) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'><path d='M5 12l5 5 9-10'/></svg>") center/15px no-repeat}
+.row.done{background:var(--mint-2)}
+.row.done b{color:var(--soft)}
+.block{margin-top:10px;padding:20px;border-radius:24px;background:var(--cream)}
+.block h2{font-size:23px}
+.card{padding:22px 20px 20px;border-radius:26px;background:var(--cream)}
 .card.new{animation:deal .45s var(--ease)}
-@keyframes deal{from{transform:translate(20px,-8px) rotate(3deg);opacity:0}to{transform:none;opacity:1}}
-.meta{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#5b6865}
-.meta b{font:italic 500 21px/1 var(--serif);color:var(--teal)}
-.hook{margin:12px 0 16px;font:400 clamp(24px,6.8vw,29px)/1.16 var(--serif);text-wrap:balance}
-.card ol{list-style:none;display:grid;gap:8px;margin-bottom:16px}
-.card li{display:grid;grid-template-columns:22px 1fr;font-size:15.5px;line-height:1.4}
-.card li b{font:italic 500 17px/1.3 var(--serif);color:var(--teal)}
-.how{padding-top:12px;border-top:1px solid rgba(20,32,31,.16);font-size:14.5px;color:#3c4a48}
-.how+.how{border:0;padding-top:6px}
-.how b{color:var(--teal)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--white);transition:transform .25s var(--ease)}
+@keyframes deal{from{transform:translate(18px,-6px) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
+.hook{margin-bottom:18px;font-size:clamp(25px,7vw,31px)}
+.card ol{list-style:none;display:grid;gap:10px}
+.card li{display:grid;grid-template-columns:30px 1fr;align-items:start;font-size:16px;line-height:1.4}
+.card li b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--mint);font:600 13px/1 var(--body);color:var(--teal)}
+.other{display:flex;align-items:center;min-height:46px;margin-top:12px;font-weight:600;font-size:15px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.how{margin-top:12px;padding:13px 15px;border-radius:16px;background:var(--mint-2);font-size:15px;line-height:1.4}
+.ugly{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ugly button{min-height:46px;padding:9px 15px;border-radius:14px;background:var(--paper);font-size:15px;font-weight:600;transition:transform .2s var(--ease),background .2s,color .2s}
+.ugly button:active{transform:scale(.96)}
+.ugly [aria-pressed=true]{background:var(--night);color:var(--white)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;padding:12px 18px;border-radius:18px;background:var(--cream);font-weight:700;text-decoration:none;color:var(--ink);transition:transform .25s var(--ease)}
 .btn:active{transform:scale(.98)}
-.gold{background:var(--gold);color:var(--night)}
-.line{border:1px solid var(--line);font-weight:600}
-.next{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
-.next p{margin:12px 0 18px;color:var(--fog)}
-label{display:block;margin-top:20px;color:var(--fog);font-size:15px}
-input{width:100%;min-height:54px;margin-top:8px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--night-2);font-size:16px}
-input::placeholder{color:var(--dust)}
-.own-b{margin-top:22px}
-.small{margin-top:14px;font-size:14px;color:var(--dust)}
-.toast{position:fixed;z-index:9;left:50%;bottom:28px;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 36px);padding:13px 18px;border-radius:14px;background:var(--mint);color:var(--night);font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s var(--ease)}
+.gold{background:var(--ink);color:var(--cream)}
+.block .btn{margin-top:16px}
+.block .btn:not(.gold){background:var(--paper)}
+.under{margin-top:12px;font-size:14.5px;color:var(--soft)}
+.small{margin-top:14px;padding:0 4px;font-size:14px;color:var(--soft)}
+.next{margin-top:26px;padding:22px 20px;border-radius:26px;background:var(--sand)}
+.next p{margin:10px 0 6px;color:#3b4744}
+.item{margin-top:10px;padding:16px 18px 6px;border-radius:20px;background:var(--cream)}
+.item b{font:700 18px/1.2 var(--body)}
+.item p{margin-top:4px;color:var(--soft);font-size:14px}
+.item div{display:flex;gap:22px}
+.item button{min-height:46px;font-weight:600;color:var(--teal)}
+.item button+button{color:var(--soft)}
+label{display:block;margin-top:18px;font-weight:600;font-size:15px}
+input{width:100%;min-height:54px;margin-top:8px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--cream);font-size:16px}
+input::placeholder{color:#6d7a76}
+.toast{position:fixed;z-index:9;left:50%;bottom:26px;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 32px);padding:14px 18px;border-radius:16px;background:var(--ink);color:var(--cream);font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.bar .my{color:var(--gold-2);font-weight:600}
-.deck{margin:18px 0 20px}
-.other{display:block;margin:0 auto;min-height:44px;padding:0 14px;color:var(--fog);text-decoration:underline;text-underline-offset:4px}
-.side{margin-top:22px;font:400 25px/1.15 var(--serif)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-.chips button{min-height:44px;padding:8px 15px;border-radius:12px;border:1px solid var(--line);font-size:15px;color:var(--fog);transition:.25s}
-.chips [aria-pressed=true]{border-color:var(--gold);background:rgba(214,178,102,.16);color:var(--white);font-weight:600}
-.under{margin-top:12px;font-size:14.5px;color:var(--fog)}
-.item{padding:18px 0 8px;border-bottom:1px solid var(--line)}
-.item b{display:block;font:400 21px/1.22 var(--serif)}
-.item p{margin-top:6px;color:var(--dust);font-size:14px}
-.item div{display:flex;gap:22px}
-.item button{min-height:46px;color:var(--gold-2);text-decoration:underline;text-underline-offset:4px}
-.item button+button{color:var(--fog)}
-.row{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
-.tick{width:44px;height:44px;margin:-8px 0 0 -9px;display:grid;place-items:center}
-.tick::before{content:"";box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--dust);transition:.25s var(--ease)}
-.tick[aria-pressed=true]::before{border-color:var(--mint);background:var(--mint) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071113' stroke-width='3.4'><path d='M5 12l5 5 9-10'/></svg>") center/14px no-repeat}
-.open{text-align:left}
-.open span{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dust)}
-.open span i{font-style:normal;color:var(--gold-2)}
-.open b{display:block;margin-top:5px;font:400 21px/1.22 var(--serif)}
-.done .open b{color:var(--dust)}
-.lead{margin:10px 0 10px;color:var(--fog)}
-.now{margin:20px 0 0;font-size:15px;color:var(--fog)}
-.now+.chips{margin:10px 0 0}
-.fan{margin:28px 0 44px}
-.fan div{position:relative;width:86%;padding:14px 18px 30px;border-radius:18px;background:var(--ivory);color:var(--ink);box-shadow:0 -10px 24px -14px rgba(0,0,0,.6)}
-.fan div:nth-child(1){transform:rotate(-1.6deg);background:#d9d1bd}
-.fan div:nth-child(2){margin:-14px 0 0 auto;transform:rotate(1.4deg);background:#e6dfce}
-.fan div:nth-child(3){margin:-14px 0 0 5%;transform:rotate(-.8deg);padding-bottom:20px}
-.fan span{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#4d5a57}
-.fan i{font-style:normal;color:var(--teal);font-weight:600}
-.fan b{display:block;margin-top:7px;font:400 21px/1.18 var(--serif)}
-.nishi h3{margin:24px 0 11px;font:600 15px/1.3 var(--body);color:var(--gold-2)}
-.nishi div{display:flex;flex-wrap:wrap;gap:8px}
-.nishi button{min-height:46px;padding:9px 15px;border-radius:13px;border:1px solid var(--line);background:var(--night-2);font-size:15.5px;transition:border-color .25s,background .25s,transform .25s var(--ease)}
-.nishi button:hover{border-color:var(--gold)}
-.nishi button:active{transform:scale(.97);background:rgba(214,178,102,.16)}
-.nishi .own{border-style:dashed;border-color:var(--mint);background:none;color:var(--mint)}
-.legend{display:grid;gap:7px;margin:16px 0 20px;font-size:14.5px;line-height:1.35}
-.legend div{display:grid;grid-template-columns:98px 1fr;gap:10px}
-.legend dt{color:var(--gold-2);font-weight:600}
-.legend dd{color:var(--fog)}
-.dr{display:grid;grid-template-columns:32px 1.12fr 1fr .8fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.dr span{font:italic 500 19px/1 var(--serif);color:var(--white)}
-.dr button{min-height:44px;padding:4px 2px;border-radius:11px;border:1px solid var(--line);font-size:14px;color:var(--fog);transition:.2s}
-.dr [aria-pressed=true]{border-color:var(--gold);background:rgba(214,178,102,.16);color:var(--white);font-weight:600}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section id="home">
     <div class="bar" id="homebar" hidden><button data-week>← Моя неделя</button></div>
-    <h1>Рилсы на неделю, <i>когда нет сил</i></h1>
-    <p class="sub">Отметьте, сколько сил в какой день. Получите семь тем и промпты: нейросеть расспросит вас и напишет сценарии вашими словами.</p>
-    <div class="fan" aria-hidden="true">
-      <div><span>Вторник<i>на донышке</i></span><b>Он молчит, она говорит громче. И так по кругу</b></div>
-      <div><span>Среда<i>бодро</i></span><b>Последние три секунды окрашивания</b></div>
-      <div><span>Пятница<i>поговорю</i></span><b>Зарплата была позавчера. Где она?</b></div>
+    <div class="hero">
+      <h1>Рилсы на неделю, <i>когда нет сил</i></h1>
+      <p class="sub">Семь тем под ваше дело <br>и промпт к каждой</p>
+      <img class="cup" src="img/hero-dark.webp?v=1" alt="Уставшая чашка в пледе снимает себя на телефон" width="550" height="468">
     </div>
-    <h2 class="kto">Чем вы <i>занимаетесь?</i></h2>
-    <div class="nishi" id="nishi"></div>
-  </section>
-
-  <section id="sila" hidden>
-    <div class="bar"><button data-home>← <span id="nname"></span></button></div>
-    <h2>Сколько сил <i>в какой день?</i></h2>
-    <dl class="legend" id="legend"></dl>
-    <div id="dni"></div>
-    <button class="btn gold own-b" id="build">Собрать неделю</button>
-    <p class="under">Планы поменяются — любой день можно переделать, остальные останутся как есть.</p>
+    <div class="steps" id="steps"></div>
+    <h2>Чем вы <i>занимаетесь?</i></h2>
+    <div class="tiles" id="nishi"></div>
   </section>
 
   <section id="week" hidden>
-    <div class="bar"><button data-home>Собрать новую</button><button class="my" data-past>Прошлые недели</button></div>
+    <div class="bar"><button data-home>+ Новая неделя</button><button data-past id="topast">Прошлые</button></div>
     <h2>Моя <i>неделя</i></h2>
-    <p class="lead" id="lead"></p>
-    <div id="rows"></div>
-    <button class="btn gold own-b" id="promptweek">Промпт на всю неделю</button>
-    <p class="under">Вставьте его в ChatGPT или другую нейросеть. Она пройдёт с вами по дням: вопросы, потом сценарий. Или откройте один день и возьмите промпт только для него.</p>
+    <p class="sub" id="lead" style="margin-top:6px"></p>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="today" id="today"></div>
+    <div class="rows" id="rows"></div>
+    <div class="block dark">
+      <h2>Все семь <i>одним промптом</i></h2>
+      <p class="under">Вставьте его в нейросеть и возвращайтесь в тот же чат каждый день. Она спросит, сколько у вас сил, и сделает один рилс за раз.</p>
+      <button class="btn gold" id="promptweek">Скопировать промпт на неделю</button>
+    </div>
     <p class="small" id="where"></p>
-    <a class="btn line own-b" id="tglink" target="_blank" rel="noopener" hidden>Открыть кабинет в Телеграме</a>
+    <a class="btn" id="tglink" target="_blank" rel="noopener" hidden>Открыть кабинет в Телеграме</a>
     <div class="next">
       <h2>А если <i>каждый раз?</i></h2>
       <p>Промпт вас не запоминает. Я собираю пульт: он знает ваш стиль и пишет сценарии, посты и сторис. Напишите мне в Телеграм слово ПУЛЬТ, и я сообщу, когда он будет готов.</p>
-      <a class="btn line" href="https://t.me/innagorulko" target="_blank" rel="noopener">Написать Инне в Телеграм</a>
+      <a class="btn" href="https://t.me/innagorulko" target="_blank" rel="noopener">Написать Инне в Телеграм</a>
     </div>
   </section>
 
   <section id="day" hidden>
-    <div class="bar"><button data-week>← Моя неделя</button><span class="my" id="dname"></span></div>
-    <p class="now">Сколько сил сегодня?</p>
-    <div class="chips" id="sily"></div>
-    <div class="deck"><article class="card" id="card" aria-live="polite"></article></div>
-    <button class="other" id="more">Не моё, дайте другую</button>
-    <h2 class="side">С какой стороны <i>расскажете?</i></h2>
-    <div class="chips" id="ugly"></div>
-    <button class="btn gold" id="prompt">Скопировать промпт</button>
-    <p class="under">Вставьте его в нейросеть. Она задаст три вопроса и напишет сценарий по вашим ответам.</p>
-    <button class="btn line own-b" id="done"></button>
+    <div class="bar"><button data-week>← Моя неделя</button><span id="dname"></span></div>
+    <article class="card" id="card" aria-live="polite"></article>
+    <div class="block" id="silblock">
+      <h2 id="silq"></h2>
+      <div class="cups" id="sily" style="margin-top:14px"></div>
+      <p class="how" id="how"></p>
+    </div>
+    <div class="block">
+      <h2>С какой стороны <i>расскажете?</i></h2>
+      <div class="ugly" id="ugly"></div>
+      <button class="btn gold" id="prompt">Скопировать промпт</button>
+      <p class="under">Вставьте его в ChatGPT, Claude или другую нейросеть. Она задаст три вопроса и напишет сценарий по вашим ответам.</p>
+    </div>
+    <button class="btn" id="done"></button>
   </section>
 
   <section id="past" hidden>
@@ -179,7 +189,7 @@ input::placeholder{color:var(--dust)}
     <label>Чем вы занимаетесь?<input id="o1" maxlength="80" placeholder="Например: кинолог"></label>
     <label>Кому помогаете?<input id="o2" maxlength="120" placeholder="Например: хозяевам щенков"></label>
     <label>О чём чаще всего спрашивают клиенты?<input id="o3" maxlength="200" placeholder="Например: как отучить грызть обувь"></label>
-    <button class="btn gold own-b" id="ownb">Скопировать промпт</button>
+    <button class="btn gold" id="ownb">Скопировать промпт</button>
     <p class="small">Ответы остаются в вашем телефоне, я их не вижу.</p>
   </section>
 </main>
@@ -188,14 +198,20 @@ input::placeholder{color:var(--dust)}
 <script src="temy-2.js?v=5"></script>
 <script src="temy-3.js?v=5"></script>
 <script>
+if(!window.GRUPPY||!window.TEMY||Object.keys(window.TEMY).length<37)document.querySelector('.steps').outerHTML='<div class="block" style="margin-bottom:24px"><h2>Загрузилось не всё</h2><p class="under">Похоже, прервался интернет.</p><button class="btn gold" onclick="location.reload()">Обновить страницу</button></div>';
+</script>
+<script>
 const $=s=>document.querySelector(s),N=window.TEMY;
 for(const k in N)N[k].t=N[k].list.trim().split('\n').map((s,i)=>{const p=s.split('|');return{id:k+i,n:k,goal:p[0],hook:p[1],pts:p.slice(2,5),how:p[5]}});
 const byId=id=>{for(const k in N){const t=N[k].t.find(t=>t.id===id);if(t)return t}};
-// Силы: какие темы подходят и как снимать
+// Силы отмечают в день съёмки: тема остаётся, меняется способ снять
 const SILY={
- low:['На донышке','Без лица. Спокойный кадр и текст на нём',t=>t.how!=='p',t=>t.how==='p'?'p':'t'],
- mid:['Поговорить могу','В камеру, без монтажа',t=>t.how!=='p',t=>'ip'.includes(t.how)?t.how:'g'],
- high:['Сегодня бодро','Покажу процесс, расскажу историю или соберу карусель',t=>'pik'.includes(t.how),t=>t.how]};
+ low:['На донышке','Без лица',t=>t.how==='p'?'p':'t'],
+ mid:['Поговорю','В камеру',t=>t.how==='i'?'i':'g'],
+ high:['Бодро','С душой',t=>({t:'k',g:'i'})[t.how]||t.how]};
+const fmt=(t,e)=>SILY[e][2](t);
+// Рисунки сделаны через Codex, исходники в «рисунки-исходники»
+const ic=k=>`<img class="ic" src="img/${k}.webp?v=2" alt="" width="240" height="240">`;
 const HOW={
  t:['Текст на видео','любой спокойный кадр, на нём 3–4 коротких текста сменяют друг друга','Это видео без речи, 10–15 секунд. На спокойном кадре сменяются 4 экрана текста. Экран 1: ситуация, из которой сразу ясна тема. Экран 2: почему так происходит. Экран 3: что сделать. Экран 4: простое действие для зрителя. На каждом экране одно законченное предложение до 12 слов. Дай: 1) текст четырёх экранов; 2) какой простой кадр снять; 3) описание на 2–3 предложения.'],
  g:['Говорите в камеру','лицо крупно, первая фраза сразу, без приветствия','Это видео, где я говорю в камеру, 20–30 секунд. Дай: 1) связный текст речи на 50–70 слов: ситуация из жизни зрителя, почему так происходит, что с этим сделать; 2) текст на экран в первые секунды; 3) описание на 2–3 предложения.'],
@@ -209,7 +225,6 @@ const UGLY={
  d:['Одна деталь','через одну конкретную деталь: предмет, жест, фразу или место из моей работы'],
  q:['Вопрос клиента','через вопрос, который мне правда задавали клиенты, их словами']};
 const DNI=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
-const KRATKO={low:'На донышке',mid:'Поговорю',high:'Бодро'};
 // Ссылка на мини-приложение в Телеграме. Пусто — кнопка скрыта
 const TG_LINK='';
 const GOAL={o:'чтобы узнали себя новые люди и захотели переслать',d:'чтобы мне начали доверять как специалисту',z:'чтобы человек решился записаться'};
@@ -219,13 +234,13 @@ let tg=null;const KEY='nedeli';
 const local={get:async()=>{try{return localStorage.getItem(KEY)}catch(x){return null}},set:async v=>{try{localStorage.setItem(KEY,v);return true}catch(x){return false}}};
 const cloud={get:()=>new Promise((r,j)=>{tg.CloudStorage.getItem(KEY,(x,v)=>x?j(x):r(v));setTimeout(()=>j('timeout'),6000)}),set:v=>new Promise(r=>{tg.CloudStorage.setItem(KEY,v,(x,ok)=>r(!x&&ok));setTimeout(()=>r(false),6000)})};
 let store=local;
-let weeks=[],n=null,di=0,W=null,plan=['mid','low','high','low','mid','low','low'];
+let weeks=[],di=0,W=null,grp=null;
 async function save(){if(!await store.set(JSON.stringify(weeks)))toast('Не получилось сохранить. План пропадёт, если закрыть страницу')}
-function good(w){return w&&N[w.n]&&Array.isArray(w.days)&&w.days.length===7&&w.days.every(d=>byId(d.id)&&SILY[d.e]&&UGLY[d.u])}
-function show(id){['home','sila','week','day','past','own'].forEach(s=>$('#'+s).hidden=s!==id);if(id==='home')$('#homebar').hidden=!W;scrollTo(0,0)}
+function good(w){return w&&N[w.n]&&Array.isArray(w.days)&&w.days.length===7&&w.days.every(d=>byId(d.id)&&(d.e===null||SILY[d.e])&&UGLY[d.u])}
+function show(id){['home','week','day','past','own'].forEach(s=>$('#'+s).hidden=s!==id);if(id==='home')$('#homebar').hidden=!W;scrollTo(0,0)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 async function copy(txt,msg){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(x){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}toast(ok?msg:'Не получилось скопировать. Откройте страницу в браузере')}
-const RULES=`Первая фраза решает, останется ли человек. Приёмы на выбор:
+const RULES=`Первая фраза решает, останется ли человек. Возьми один приём, который сильнее всего подходит к моим ответам:
 - узнаваемая ситуация: зритель видит себя в конкретной сцене;
 - неожиданная причина: дело не в том, на что все думают;
 - спор с привычным советом;
@@ -249,7 +264,9 @@ const RULES=`Первая фраза решает, останется ли че�
 - Без «всем привет», «в современном мире», «это не просто…, а…» и длинных тире.
 - В конце одно простое действие для зрителя, которое отвечает на первую фразу. Так ролик звучит законченным.
 
-Перед тем как показать мне текст, проверь его глазами человека, который видит меня впервые и не читал описание. Понятно ли ему, о чём ролик, про кого он и что сделать? Если хоть на один вопрос ответа нет, перепиши. Саму проверку не показывай.`;
+Перед тем как показать мне текст, проверь его глазами человека, который видит меня впервые и не читал описание. Понятно ли ему, о чём ролик, про кого он и что сделать? Если хоть на один вопрос ответа нет, перепиши. Саму проверку не показывай.
+
+В конце добавь одну строку: «Если первая фраза не ваша, напишите: другая фраза». Если напишу так, дай одну новую на другом приёме и поправь под неё начало рилса.`;
 const ASK=`Сначала НЕ пиши сценарий. Задай мне три коротких вопроса, по одному, и после каждого жди ответа. Спроси о том, чего нет у других: что я вижу в своей работе, что говорят мои клиенты, с чем я не согласна или не согласен. Если отвечу общими словами, попроси пример.`;
 const brief=(t,en,ug)=>`Тема: ${t.hook}
 Зачем рилс: ${GOAL[t.goal]}.
@@ -263,68 +280,82 @@ ${brief(t,en,ug)}
 
 ${ASK}
 
-Когда отвечу, предложи три варианта первой фразы, каждый до 10 слов и на своём приёме (приёмы ниже). Они должны вырасти из моих ответов, но в каждой прямо названа тема, чтобы её понял человек, который не видел нашу переписку. Я выберу один.
+Когда отвечу, придумай одну первую фразу до 10 слов, самую цепляющую. Она вырастает из моих ответов, и в ней прямо названа тема, чтобы её понял человек, который не видел нашу переписку. Другие варианты не показывай и выбирать не проси.
 
-После этого напиши рилс. ${HOW[SILY[en][3](t)][2]}
+Сразу напиши рилс с этой фразой. ${HOW[fmt(t,en)][2]}
 
 ${RULES}`}
-function promptWeek(w){const used=[...new Set(w.days.map(d=>SILY[d.e][3](byId(d.id))))];return`Помоги мне сделать семь рилсов на неделю, которые не спутать с чужими.
+function promptWeek(w){const used=[...new Set(w.days.flatMap(d=>Object.keys(SILY).map(e=>fmt(byId(d.id),e))))];return`Помоги мне сделать семь рилсов на неделю, которые не спутать с чужими. Я буду возвращаться в этот чат каждый день.
 
 Моя работа: ${N[w.n].name.toLowerCase()}.
 
-Идём строго по одному дню. Не пиши всю неделю сразу. Для каждого дня:
+Делаем один рилс за раз. Не пиши всю неделю сразу. Для каждого дня:
+0. Сначала спроси, сколько у меня сегодня сил: «на донышке», «поговорю» или «бодро». Заранее я этого не знаю. От ответа зависит формат, он указан в каждом дне.
 1. Задай мне три коротких вопроса, по одному, и после каждого жди ответа. Спроси о том, чего нет у других: что я вижу в работе, что говорят мои клиенты, с чем я не согласна или не согласен. Если отвечу общими словами, попроси пример.
-2. Предложи три первые фразы до 10 слов, каждая на своём приёме (приёмы ниже), выросшие из моих ответов. В каждой прямо названа тема, чтобы её понял человек, который не видел нашу переписку. Я выберу одну.
-3. Напиши рилс в формате этого дня.
-4. Спроси, переходим ли к следующему дню. Если скажу «пропусти», переходи без вопросов.
+2. Придумай одну первую фразу до 10 слов, самую цепляющую. Она вырастает из моих ответов, и в ней прямо названа тема, чтобы её понял человек, который не видел нашу переписку. Другие варианты не показывай и выбирать не проси.
+3. Сразу напиши рилс с этой фразой в формате, который подходит моим силам.
+4. Остановись. К следующему рилсу перейдём, когда я напишу «дальше». Если напишу «пропусти» или назову другой день, переходи к нему.
 
-${w.days.map((d,i)=>{const t=byId(d.id);return`=== ${DNI[i].toUpperCase()} ===\n${brief(t,d.e,d.u)}\nФормат: ${HOW[SILY[d.e][3](t)][0].toLowerCase()}`}).join('\n\n')}
+${w.days.map((d,i)=>{const t=byId(d.id);return`=== ${label(w,i).toUpperCase()} ===\n${brief(t,d.e,d.u)}\nФормат по силам: ${Object.keys(SILY).map(e=>SILY[e][0].toLowerCase()+' — '+HOW[fmt(t,e)][0].toLowerCase()).join('; ')}.`}).join('\n\n')}
 
 Что писать для каждого формата:
 ${used.map(h=>`- ${HOW[h][0]}. ${HOW[h][2]}`).join('\n')}
 
 ${RULES}
 
-Начни с понедельника, с первого вопроса.`}
-// Подбор: сначала нужная сила и цель, без повторов внутри недели и по возможности без тем прошлых недель
-function pick(nn,en,goal,busy,was){const all=N[nn].t.filter(t=>!busy.includes(t.id)),fit=all.filter(SILY[en][2]),fresh=a=>a.filter(t=>!was.includes(t.id));
- for(const a of [fresh(fit).filter(t=>t.goal===goal),fresh(fit),fit.filter(t=>t.goal===goal),fit,all])if(a.length)return rnd(a)}
+Начни с первого дня: спроси, сколько у меня сегодня сил.`}
+// Дни считаем от даты сборки; если собрали в воскресенье, неделя начинается с понедельника
+const DAY=864e5,mid=x=>{const d=new Date(x);d.setHours(12,0,0,0);return d};
+const date=(w,i)=>{const d=mid(w.at);d.setDate(d.getDate()+i+(d.getDay()===0?1:0));return d};
+const label=(w,i)=>DNI[(date(w,i).getDay()+6)%7];
+const nowIdx=w=>w.days.findIndex((d,i)=>date(w,i).toDateString()===new Date().toDateString());
+const human=(w,i)=>date(w,i).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+// Подбор темы: нужная цель, без повторов внутри недели и по возможности без тем прошлых недель
+function pick(nn,goal,busy,was){const all=N[nn].t.filter(t=>!busy.includes(t.id)),fresh=all.filter(t=>!was.includes(t.id));
+ for(const a of [fresh.filter(t=>t.goal===goal),fresh,all.filter(t=>t.goal===goal),all])if(a.length)return rnd(a)}
 const wasIds=nn=>weeks.filter(w=>w.n===nn).flatMap(w=>w.days.map(d=>d.id));
-function build(){const was=wasIds(n),busy=[],ks=Object.keys(UGLY),days=plan.map((e,i)=>{const t=pick(n,e,'odzodzo'[i],busy,was);busy.push(t.id);return{id:t.id,e,u:ks[(i*2+(was.length?1:0))%5],done:0}});
+function build(n){const was=wasIds(n),busy=[],ks=Object.keys(UGLY),days=[...'odzodzo'].map((g,i)=>{const t=pick(n,g,busy,was);busy.push(t.id);return{id:t.id,e:null,u:ks[(i*2+(was.length?1:0))%5],done:0}});
  W={n,at:Date.now(),days};weeks.unshift(W);weeks=weeks.slice(0,6);save();week()}
-function week(){const c=W.days.filter(d=>d.done).length;$('#lead').textContent=N[W.n].name+'. '+(c?c===7?'Все семь сняты, вот это да':`Снято ${c} из 7`:'Отмечайте, что уже снято');
- $('#rows').innerHTML=W.days.map((d,i)=>`<div class="row${d.done?' done':''}"><button class="tick" data-done="${i}" aria-pressed="${!!d.done}" aria-label="${DNI[i]}: снято"></button><button class="open" data-day="${i}"><span>${DNI[i]}<i>${SILY[d.e][0].toLowerCase()}</i></span><b>${byId(d.id).hook}</b></button></div>`).join('');
- $('.my').hidden=weeks.length<2;$('#where').textContent=store===cloud?'Неделя сохранена в вашем Телеграме и откроется на любом вашем устройстве.':'Неделя сохранена в этом браузере. На другом устройстве её не будет.';
+const cups=(v,i='')=>Object.entries(SILY).map(([k,y])=>`<button data-e="${k}" data-i="${i}" aria-pressed="${k===v}">${ic(k)}${y[0]}</button>`).join('');
+function week(){const c=W.days.filter(d=>d.done).length,now=nowIdx(W);
+ $('#lead').textContent=N[W.n].name+'. '+(c===7?'Все семь сняты, вот это да':c?`Снято ${c} из 7`:'Силы отмечайте в день съёмки, заранее не нужно');
+ $('#prog').innerHTML=W.days.map(d=>`<i class="${d.done?'on':''}"></i>`).join('');
+ const T=$('#today');T.hidden=now<0;if(now>=0){const d=W.days[now],t=byId(d.id);T.innerHTML=`<button data-day="${now}"><small>Сегодня, ${label(W,now).toLowerCase()}</small><b>${t.hook}</b></button>`+(d.done?'<p class="ask" style="margin-bottom:0">Снято. Можно отдыхать</p>':`<p class="ask">Сколько сил сегодня?</p><div class="cups">${cups(d.e,now)}</div>`)}
+ $('#rows').innerHTML=W.days.map((d,i)=>i===now?'':`<div class="row${d.done?' done':''}"><button class="open" data-day="${i}">${d.e?ic(d.e):`<span class="date">${date(W,i).getDate()}</span>`}<span><small>${label(W,i)}${d.e?', '+SILY[d.e][0].toLowerCase():''}</small><b>${byId(d.id).hook}</b></span></button><button class="tick" data-done="${i}" aria-pressed="${!!d.done}" aria-label="${label(W,i)}: снято"></button></div>`).join('');
+ $('#topast').hidden=weeks.length<2;$('#where').textContent=store===cloud?'Неделя сохранена в вашем Телеграме и откроется на любом вашем устройстве.':'Неделя сохранена в этом браузере. На другом устройстве её не будет.';
  $('#tglink').hidden=!TG_LINK||store===cloud;if(TG_LINK)$('#tglink').href=TG_LINK;show('week')}
 let shownPicks=[];
 function day(i){di=i;shownPicks=[];draw(true);show('day')}
-function draw(anim){const d=W.days[di],t=byId(d.id),h=HOW[SILY[d.e][3](t)],c=$('#card');$('#dname').textContent=DNI[di];
- c.innerHTML=`<h2 class="hook" style="margin-top:0">${t.hook}</h2><ol>${t.pts.map((x,j)=>`<li><b>${j+1}</b><span>${x}</span></li>`).join('')}</ol><p class="how"><b>${h[0]}:</b> ${h[1]}</p>`;
+function draw(anim){const d=W.days[di],t=byId(d.id),c=$('#card'),now=nowIdx(W)===di;$('#dname').textContent=label(W,di)+', '+human(W,di);
+ c.innerHTML=`<h2 class="hook">${t.hook}</h2><ol>${t.pts.map((x,j)=>`<li><b>${j+1}</b><span>${x}</span></li>`).join('')}</ol><button class="other" id="more">Не моё, дайте другую</button>`;
  if(anim){c.classList.remove('new');void c.offsetWidth;c.classList.add('new')}
- const chips=(o,k,v)=>Object.entries(o).map(([x,y])=>`<button data-${k}="${x}" aria-pressed="${x===v}">${y[0]}</button>`).join('');
- $('#sily').innerHTML=chips(SILY,'e',d.e);$('#ugly').innerHTML=chips(UGLY,'u',d.u);$('#done').textContent=d.done?'Снято ✓':'Отметить: снято'}
-function swap(){const d=W.days[di],busy=W.days.map(x=>x.id);shownPicks.push(d.id);let t=pick(W.n,d.e,byId(d.id).goal,[...busy,...shownPicks],[]);
- if(!t||!SILY[d.e][2](t)){shownPicks=[];t=pick(W.n,d.e,byId(d.id).goal,busy,[])}d.id=t.id;d.done=0;save();draw(true)}
-function past(){$('#items').innerHTML=weeks.map((w,i)=>w===W?'':`<div class="item"><b>${N[w.n].name}</b><p>собрана ${new Date(w.at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} · снято ${w.days.filter(d=>d.done).length} из 7</p><div><button data-openw="${i}">Открыть</button><button data-del="${i}">Удалить</button></div></div>`).join('')||'<p class="sub">Пока пусто.</p>';show('past')}
-$('#nishi').innerHTML=window.GRUPPY.map(([g,ks])=>`<h3>${g}</h3><div>`+ks.map(k=>`<button data-n="${k}">${N[k].name}</button>`).join('')+'</div>').join('')+'<h3>Нет в списке</h3><div><button class="own" data-own>Впишу свою нишу</button></div>';
-$('#legend').innerHTML=Object.entries(SILY).map(([k,v])=>`<div><dt>${KRATKO[k]}</dt><dd>${v[1]}</dd></div>`).join('');
-const dni=()=>$('#dni').innerHTML=plan.map((e,i)=>`<div class="dr" role="group" aria-label="${DNI[i]}"><span>${DNI[i].slice(0,1)+({0:'н',1:'т',2:'р',3:'т',4:'т',5:'б',6:'с'})[i]}</span>${Object.entries(KRATKO).map(([k,v])=>`<button data-pl="${i}${k}" aria-pressed="${k===e}">${v}</button>`).join('')}</div>`).join('');
+ $('#silq').innerHTML=now?'Сколько сил <i>сегодня?</i>':'Сколько сил <i>в этот день?</i>';
+ $('#sily').innerHTML=cups(d.e);const h=d.e&&HOW[fmt(t,d.e)];$('#how').innerHTML=h?`<b>${h[0]}:</b> ${h[1]}`:now?'Отметьте, и я подскажу, как снять эту тему.':'Пока не знаете? Вернитесь сюда в день съёмки.';
+ $('#ugly').innerHTML=Object.entries(UGLY).map(([k,y])=>`<button data-u="${k}" aria-pressed="${k===d.u}">${y[0]}</button>`).join('');$('#done').textContent=d.done?'Снято ✓':'Отметить: снято'}
+function swap(){const d=W.days[di],g=byId(d.id).goal,busy=W.days.map(x=>x.id);shownPicks.push(d.id);let t=pick(W.n,g,[...busy,...shownPicks],[]);
+ if(!t){shownPicks=[];t=pick(W.n,g,busy,[]);toast('Темы пошли по второму кругу')}d.id=t.id;d.done=0;save();draw(true)}
+function past(){$('#items').innerHTML=weeks.map((w,i)=>w===W?'':`<div class="item"><b>${N[w.n].name}</b><p>с ${human(w,0)}, снято ${w.days.filter(d=>d.done).length} из 7</p><div><button data-openw="${i}">Открыть</button><button data-del="${i}">Удалить</button></div></div>`).join('')||'<p class="sub">Пока пусто.</p>';show('past')}
+const GI=['dusha','telo','krasota','deti','biznes','tvor'];
+const cnt=k=>k+(k%10===1&&k!==11?' ниша':k%10>1&&k%10<5&&(k<10||k>20)?' ниши':' ниш');
+function tiles(){$('#nishi').innerHTML=window.GRUPPY.map(([g,ks],i)=>`<div class="tile${grp===i?' open':''}"><button data-g="${i}" aria-expanded="${grp===i}">${ic(GI[i])}<span>${g}${grp===i?'':`<small>${cnt(ks.length)}</small>`}</span></button>${grp===i?'<p>'+ks.map(k=>`<button data-n="${k}">${N[k].name}</button>`).join('')+'</p>':''}</div>`).join('')+`<div class="tile${grp===null?' wide':''}"><button data-own>${ic('own')}<span>Впишу свою нишу<small>если не нашли себя в списке</small></span></button></div>`}
+$('#steps').innerHTML=[['own','Выберите своё дело'],['week','Получите семь тем'],['mid','В день съёмки отметьте силы']].map(([k,t])=>`<div>${ic(k)}${t}</div>`).join('');
+tiles();
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,D=W&&W.days[di],foc=q=>$(q).focus({preventScroll:true});
- if(d.n){n=d.n;$('#nname').textContent=N[n].name;if(W)plan=W.days.map(x=>x.e);dni();show('sila')}
- else if(d.pl){plan[+d.pl[0]]=d.pl.slice(1);dni();foc(`[data-pl="${d.pl}"]`)}
- else if(b.id==='build')build();
+ if(d.g){grp=grp===+d.g?null:+d.g;tiles();foc(`[data-g="${d.g}"]`)}
+ else if(d.n)build(d.n);
  else if(d.day)day(+d.day);
  else if(d.done){const x=W.days[d.done],y=scrollY;x.done=x.done?0:1;save();week();scrollTo(0,y);foc(`[data-done="${d.done}"]`)}
- else if(d.e){if(d.e!==D.e){D.e=d.e;if(SILY[d.e][2](byId(D.id))){save();draw()}else swap()}foc(`[data-e="${d.e}"]`)}
+ else if(d.e){if(d.i){W.days[+d.i].e=d.e;save();day(+d.i)}else{D.e=D.e===d.e?null:d.e;save();draw();foc(`#sily [data-e="${d.e}"]`)}}
  else if(d.u){D.u=d.u;save();draw();foc(`[data-u="${d.u}"]`)}
  else if('own'in d)show('own');
- else if('home'in d)show('home');
+ else if('home'in d){grp=null;tiles();show('home')}
  else if('week'in d)week();
  else if('past'in d)past();
  else if(d.openw){W=weeks[d.openw];week()}
  else if(d.del){weeks.splice(+d.del,1);save();past()}
  else if(b.id==='more')swap();
  else if(b.id==='done'){D.done=D.done?0:1;save();draw()}
+ else if(b.id==='prompt'&&!D.e){toast('Сначала отметьте, сколько сил');$('#silblock').scrollIntoView({behavior:'smooth',block:'center'})}
  else if(b.id==='prompt')copy(prompt(byId(D.id),D.e,D.u),'Промпт скопирован. Вставьте его в нейросеть');
  else if(b.id==='promptweek')copy(promptWeek(W),'Промпт на неделю скопирован');
  else if(b.id==='ownb'){const[a,w,q]=['#o1','#o2','#o3'].map(s=>$(s).value.trim());if(!a||!w){toast('Заполните первые две строки');return}
@@ -337,7 +368,7 @@ ${q?'О чём спрашивают клиенты: '+q+'\n':''}
 
 Шаг 2. ${ASK}
 
-Шаг 3. Напиши рилс, где я говорю в камеру, на 50–70 слов: ситуация из жизни зрителя, почему так происходит, что с этим сделать. Дай ещё текст на экран в первые секунды и описание на 2–3 предложения.
+Шаг 3. Напиши рилс с одной первой фразой, самой цепляющей, без вариантов на выбор. Я говорю в камеру, 50–70 слов: ситуация из жизни зрителя, почему так происходит, что с этим сделать. Дай ещё текст на экран в первые секунды и описание на 2–3 предложения.
 
 ${RULES}`,'Промпт скопирован. Вставьте его в нейросеть')}
 });
