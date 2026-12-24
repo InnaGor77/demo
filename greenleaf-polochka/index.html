@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Соберите свою полочку · Green Leaf</title>
+<meta name="description" content="Пара вопросов, и ваша полочка Green Leaf готова: для дома, ухода и всей семьи, с фото и ценами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Соберите свою полочку · Green Leaf">
+<meta property="og:description" content="Пара вопросов, и ваша полочка готова: для дома, ухода и всей семьи, с фото и ценами.">
+<meta property="og:image" content="https://innagor77.github.io/demo/greenleaf-polochka/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#003424">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/nisha.jpg">
+<style>
+@font-face{font-family:Playfair;src:url(f/playfair-800i.woff2);font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/manrope-cyr-500.woff2);unicode-range:U+0400-04FF,U+2116;font-weight:500;font-display:swap}@font-face{font-family:Manrope;src:url(f/manrope-latin-500.woff2);unicode-range:U+0000-02FF,U+2000-20FF;font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/manrope-cyr-700.woff2);unicode-range:U+0400-04FF,U+2116;font-weight:700;font-display:swap}@font-face{font-family:Manrope;src:url(f/manrope-latin-700.woff2);unicode-range:U+0000-02FF,U+2000-20FF;font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/manrope-cyr-800.woff2);unicode-range:U+0400-04FF,U+2116;font-weight:800;font-display:swap}@font-face{font-family:Manrope;src:url(f/manrope-latin-800.woff2);unicode-range:U+0000-02FF,U+2000-20FF;font-weight:800;font-display:swap}
+:root{--night:#01210F;--deep:#003424;--em:#016147;--line:rgba(228,200,104,.34);--gold:#E4C868;--gold2:#C9952E;--light:#FFE89A;--cream:#FFF9F0;--milk:#F7F1E2;--ink:#00180A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night)}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--cream);min-height:100dvh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;font-weight:500;font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(178deg,rgba(1,33,15,.35),rgba(1,33,15,.86) 70%),url(img/shelk.jpg) 78% 0/cover,var(--deep)}
+button,a{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px;border-radius:12px}
+.app{max-width:560px;margin:0 auto;padding:14px 16px 128px}
+.top{height:44px;display:flex;align-items:center;justify-content:space-between}
+.top b{font-weight:700;font-size:15px}
+.back{min-width:44px;height:44px;margin-left:-10px;padding:0 10px;font-weight:700;font-size:15px;visibility:hidden}.back.on{visibility:visible}
+.screen{display:none}.screen.on{display:block;animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1,h2,.kr{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:800;color:var(--cream);line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,12.4vw,62px);margin:14px 0 12px}
+h2{font-size:clamp(29px,8.2vw,38px);margin:20px 0 6px}
+.lead{font-size:17px;max-width:32em}
+.hint{color:var(--light);font-size:15px;margin-bottom:14px}
+/* шкаф */
+.cab{border-radius:10px;overflow:hidden;box-shadow:0 22px 44px -18px #000,0 0 0 1px rgba(228,200,104,.25);background:var(--deep)}
+.shelf{position:relative;aspect-ratio:1200/625;background:url(img/nisha.jpg) 0 0/100% 100%;container-type:inline-size}
+.row{position:absolute;left:7.5%;right:7.5%;top:9%;bottom:19.5%;display:flex;align-items:flex-end;justify-content:space-evenly;gap:1.5%}
+.it{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;height:100%;flex:0 1 auto}
+.it img{display:block;height:auto;max-width:100%}
+.it::after{content:"";position:absolute;left:4%;right:4%;bottom:-1.2cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(70,45,10,.42),transparent);z-index:0}
+.it.new{animation:put .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes put{from{opacity:0;transform:translateY(-26px)}70%{opacity:1;transform:translateY(1px)}}
+.tag{position:absolute;left:5%;right:5%;bottom:3.6%;height:9%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(11px,3.3cqw,16px);color:#2b1a00;white-space:nowrap;overflow:hidden}
+.empty{position:absolute;inset:9% 8% 20%;display:flex;align-items:center;justify-content:center;text-align:center;color:#6a5a38;font-weight:700;font-size:15px}
+.mini{margin:6px auto 0}
+/* ответы */
+.opts{display:grid;gap:10px;margin-top:14px}.opts.g2{grid-template-columns:1fr 1fr}
+.opt{position:relative;min-height:60px;padding:12px 44px 12px 16px;text-align:left;border-radius:14px;border:1px solid var(--line);background:rgba(0,40,26,.72);font-weight:700;font-size:16px;line-height:1.25;transition:background .2s,color .2s,transform .15s}
+.opt small{display:block;font-weight:500;font-size:14px;opacity:.85;margin-top:3px}
+.opt:active{transform:scale(.98)}
+.opt i{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:1.5px solid var(--gold)}
+.multi .opt i{border-radius:6px}
+.opt.sel{background:var(--milk);color:var(--ink);border-color:var(--gold)}
+.opt.sel i{background:var(--em);border-color:var(--em)}
+.opt.sel i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.prog{height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--light));transition:width .4s}
+/* нижняя кнопка */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:22px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(1,24,12,.94) 34%);display:none}.bar.on{display:block}
+.btn{display:block;width:100%;max-width:528px;margin:0 auto;min-height:58px;padding:14px 20px;border-radius:30px;border:2px solid var(--gold);background:var(--milk);color:var(--ink);font-weight:800;font-size:18px;text-align:center;text-decoration:none;box-shadow:0 8px 22px -8px #000}
+.btn:disabled{background:#51685a;color:#dfe8dd;border-color:transparent;box-shadow:none;cursor:default}
+/* результат */
+.list{margin-top:22px;background:var(--milk);color:var(--ink);border-radius:18px;padding:4px 14px}
+.card{display:grid;grid-template-columns:74px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid #dfd3b6}.card:last-child{border:0}
+.card .ph{grid-row:1/3;height:92px;display:flex;align-items:center;justify-content:center}.card .ph img{max-width:74px;max-height:92px}
+.nm{font-weight:700;font-size:16px;line-height:1.3}.why{font-size:14.5px;color:#3d5044;margin-top:4px}
+.pr{font-weight:800;font-size:18px;margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}.act>*{min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:14.5px;color:#015a40;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sum{margin-top:16px;border-radius:18px;padding:20px 18px;background:rgba(0,40,26,.86);border:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sum b{font-size:20px;white-space:nowrap}
+.sum .d{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--light)}.sum .d b{font-size:30px}
+.sum p{font-size:15px;margin-top:10px}
+.ghost{width:100%;min-height:50px;margin-top:14px;border-radius:26px;border:1.5px solid var(--gold);font-weight:700}
+.note{font-size:14.5px;margin:18px 2px;opacity:.92}.again{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* шторка */
+dialog{margin:auto auto 0;width:100%;max-width:560px;border:0;border-radius:24px 24px 0 0;background:var(--milk);color:var(--ink);padding:24px 20px calc(22px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+dialog::backdrop{background:rgba(0,20,10,.7)}dialog .kr{color:#003E0F;font-size:29px}
+h2:focus{outline:0}
+dialog ol{margin:12px 0 14px 20px;font-size:16px}dialog li{margin:4px 0}
+dialog textarea{width:100%;height:150px;border:1px solid #c9b98d;border-radius:12px;background:#fffdf7;color:var(--ink);font:500 16px/1.4 Manrope,sans-serif;padding:12px;margin-bottom:14px;resize:none}
+dialog .btn{background:var(--deep);color:var(--cream)}dialog .x{display:block;margin:8px auto 0;min-height:44px;padding:0 20px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><button class="back" id="back">Назад</button><b>Green Leaf · Светлана Афонина</b></div>
+  <section class="screen on" id="s0">
+    <h1>Соберите свою полочку</h1>
+    <p class="lead">Отметьте, что нужно вам и дому. Я соберу средства на полочку и сразу покажу цены.</p>
+    <div class="cab" id="demo" style="margin-top:20px"></div>
+  </section>
+  <section class="screen" id="s1">
+    <div class="prog"><i id="pg"></i></div>
+    <div class="cab mini" id="mini" style="margin-top:14px" aria-hidden="true"></div>
+    <h2 id="qt"></h2><p class="hint" id="qh"></p><div class="opts" id="op"></div>
+  </section>
+  <section class="screen" id="s2">
+    <h2 id="rt" tabindex="-1"></h2><p class="hint" id="rh"></p>
+    <div class="cab" id="cab"></div>
+    <div class="list" id="ls"></div>
+    <div class="sum" id="sm"></div>
+    <p class="note">Все средства под заказ: уточню наличие, срок и как удобнее получить. Новое средство сначала попробуйте на маленьком участке кожи. Если есть аллергия, напишите мне об этом.</p>
+    <button class="again" id="again">Собрать заново</button>
+  </section>
+</main>
+<div class="bar on" id="bar"><button class="btn" id="cta">Собрать полочку</button></div>
+<dialog id="dlg"><div class="kr" id="dt"></div><ol><li id="cp"></li><li>Откройте сообщения.</li><li>Вставьте текст и отправьте.</li></ol>
+<textarea id="tx" readonly aria-label="Текст сообщения"></textarea>
+<a class="btn" id="go" target="_blank" rel="noopener">Открыть сообщения</a><button class="x" id="dx">Вернуться к полочке</button></dialog>
+<script>
+/* ===== Настройки. Товар: [название, цена, номер в ВК, пропорция фото] ===== */
+const GROUP='244347565', VK0=13098000;
+const P={"075":["Средство для посуды Greenleaf имбирное, 1,25 кг",812,432,0.51],"096":["Средство для посуды iLiFE фруктовое, 1 л",816,433,0.36],"042":["Средство для посуды iLiFE с энзимами и минеральной солью, 600 г",1026,434,0.33],"046":["Средство для фруктов, овощей и посуды iLiFE, 1 л",968,435,0.38],"018":["Салфетки из микрофибры CARICH, 10 шт",676,436,0.89],"085":["Салфетки хозяйственные CARICH, 50 шт",600,437,0.34],"006":["Кухонный набор KARDLI, 3 предмета",994,438,0.65],"060":["Гель для стирки iLiFE многофункциональный, 2 кг",1426,439,0.65],"059":["Гель для стирки iLiFE с микрокапсулами, 1,8 кг",1296,440,0.58],"094":["Гель для стирки iLiFE «Камелия», 1,8 кг",1322,441,0.57],"061":["Гель для стирки iLiFE с бамбуком, 1 л",700,442,0.36],"023":["Гель для стирки цветного белья iLiFE, 1 л",778,443,0.32],"045":["Гель для стирки iLiFE отбеливающий, с энзимами, 1 л",724,445,0.35],"039":["Капсулы для стирки iLiFE «Красный гранат»",864,446,1.47],"097":["Пластинки для стирки iLiFE «Лаванда», 40 шт",892,448,0.75],"077":["Соль для стирки iLiFE",1200,449,0.8],"076":["Мыло хозяйственное iLiFE с содой и энзимами, 200 г × 2",732,450,0.84],"033":["Ароматические гранулы для белья CARICH «Фрезия», 640 г",1888,451,0.32],"083":["Ароматические гранулы для белья CARICH «Вишня», 640 г",1888,453,0.33],"011":["Спрей для одежды «Древесный рассвет», 80 мл",426,454,0.29],"051":["Освежитель воздуха CARICH «Цветы вишни», 330 г",700,455,0.47],"000":["Зубная паста CARICH Cool, 200 г",606,541,0.4],"095":["Зубная паста iLiFE с морскими водорослями, 120 г",504,456,0.48],"052":["Зубная паста CARICH отбеливающая, 120 г",752,457,0.35],"055":["Зубная паста CARICH «Жасмин», 120 г",630,459,0.56],"021":["Детская зубная паста YIBEILE «Апельсин», 80 г",338,543,0.36],"007":["Ополаскиватель для рта CARICH, 300 мл",700,460,0.41],"002":["Зубная щётка CARICH 3D",208,462,0.28],"014":["Зубные щётки OKFAD с углём, 2 шт",274,463,0.3],"035":["Зубные щётки CARICH с углём, 10 шт",780,464,0.8],"034":["Гель для душа CARICH «Персик», 1 кг",1380,544,0.52],"030":["Гель для душа CARICH «Мёд», 200 г",410,465,0.39],"084":["Гель для душа CARICH «Роза», 200 г",402,466,0.39],"091":["Гель для душа Greenleaf «Ледяная мята», 580 мл",1248,467,0.45],"089":["Гель для душа Greenleaf «Сладкая вишня», 580 мл",1248,468,0.45],"090":["Гель для душа Greenleaf с золотистыми микрошариками, 500 мл",1936,546,0.43],"044":["Гель для душа iLiFE увлажняющий, 500 мл",720,469,0.35],"048":["Детский гель для душа YIBEILE с календулой, 500 г",958,470,0.44],"092":["Мыло Greenleaf «Цветы вишни», 100 г",826,547,0.73],"016":["Мыло CARICH с маслом ши, 100 г",318,471,0.51],"015":["Мыло CARICH с бамбуковым углём, 100 г",318,472,0.54],"080":["Мыло BLUE POINT с морской солью, 100 г",658,474,1.36],"013":["Жидкое мыло для рук CARICH, 500 мл",620,475,0.54],"073":["Пенка для мытья рук CARICH, 300 г",836,476,0.62],"087":["Шампунь CARICH цветочный, 1 кг",1132,477,0.33],"082":["Шампунь CARICH восстанавливающий, 1 кг",1132,478,0.33],"056":["Шампунь CARICH освежающий, для объёма, 1 л",1132,479,0.34],"072":["Шампунь CARICH имбирный, для объёма, 450 мл",968,480,0.33],"058":["Шампунь CARICH для жирных волос, 450 мл",1160,481,0.31],"057":["Шампунь Greenleaf для жирных волос, 500 мл",1090,482,0.36],"088":["Шампунь Greenleaf ароматный разглаживающий, 500 мл",942,483,0.36],"019":["Шампунь iLiFE увлажняющий, 500 мл",752,484,0.35],"010":["Шампунь iLiFE против перхоти, 500 мл",1162,485,0.37],"063":["Шампунь с маточным молочком, 450 мл",1396,486,0.54],"074":["Крем CARICH с козьим молоком, 250 г",844,487,1.44],"022":["Крем CARICH увлажняющий, 500 г",1358,551,0.83],"093":["Крем iLiFE с алоэ, 85 г",612,490,0.37],"008":["Крем для рук CARICH с маслом ши, 50 г",240,491,0.4],"017":["Крем для рук CARICH с алоэ, 50 г",240,492,0.38],"086":["Крем для рук CARICH с маслом ши, 300 г",966,493,0.5],"053":["Кремы для рук Greenleaf с витаминами, 3 × 30 г",822,494,2.56],"037":["Средство для кожи iLiFE с витамином B и глицерином, 110 мл",324,496,0.48],"038":["Гель iLiFE с алоэ, 50 г",430,497,0.54],"049":["Гель iLiFE «Розовое алоэ», 180 мл",848,498,1.59],"079":["Лосьон для тела BLUE POINT с ниацинамидом, 230 мл",1154,500,0.38],"069":["Детский крем YIBEILE с овсом, 50 г",1186,501,0.51],"104":["Гель для умывания SEALUXE, 120 г",876,502,0.49],"110":["Скраб для лица SEALUXE, 100 г",992,503,0.4],"026":["Маска SEALUXE с цветочным мёдом",920,554,1.23],"027":["Сыворотка SEALUXE с цветочным мёдом, 40 мл",1370,504,0.29],"028":["Крем для лица SEALUXE с цветочным мёдом, 50 г",1436,505,1.06],"029":["Лосьон SEALUXE с цветочным мёдом, 100 мл",1522,506,0.26],"047":["Крем SEALUXE с лошадиным маслом, 100 г",1090,507,1.81],"050":["Лосьон SEALUXE с эдельвейсом, 50 мл",5140,557,0.25],"067":["Набор SEALUXE увлажняющий",3510,508,1.05],"068":["Крем для глаз SEALUXE «Две дрожжи», 20 г",1816,509,0.52],"103":["Лосьон SEALUXE «Две дрожжи», 100 г",2420,512,0.61],"105":["Эссенция SEALUXE «Две дрожжи», 30 мл",2420,513,0.76],"106":["Крем SEALUXE с семенами коикса, 120 г",1258,514,1.24],"107":["Маска SEALUXE с камелией, 100 г",1588,515,0.77],"108":["Ночная маска SEALUXE с ниацинамидом",1214,516,0.78],"109":["Компактный тональный крем SEALUXE, 8 г",1814,518,1.61],"102":["Крем для макияжа PINK POINT, 50 г",1426,519,0.98],"054":["Твёрдые духи SEALUXE, 3 г",910,520,2.29],"003":["Прокладки iLiFE с пробиотиками дневные 245 мм, 7 шт",196,521,1.3],"005":["Прокладки iLiFE с пробиотиками ночные 290 мм, 6 шт",196,522,1.22],"004":["Прокладки iLiFE с пробиотиками ежедневные 155 мм, 20 шт",218,523,1.17],"040":["Прокладки iLiFE дневные 245 мм, 10 шт",436,524,1.36],"043":["Прокладки iLiFE ночные 290 мм, 8 шт",436,525,1.5],"009":["Прокладки iLiFE ночные длинные, 6 шт",370,527,1.8],"024":["Прокладки iLiFE с шафраном ночные 360 мм, 4 шт",450,528,2.11],"098":["Ночные трусики-прокладки iLiFE, 2 шт",198,530,0.89],"020":["Бумажные салфетки Greenleaf из бамбука",870,531,0.83],"012":["Охлаждающие салфетки CARICH Cool",570,532,0.87],"001":["Чай Nilrich из кукурузных рылец, 150 г",1114,533,1.22],"025":["Чай Nilrich улун",1116,535,2.05],"100":["Чай Nilrich жасминовый",1112,536,2.06]};
+/* высота товара на полке, 1 = до верха */
+const HT={};
+const h=(v,s)=>s.split(' ').forEach(k=>HT[k]=v);
+h(.95,'075 034 060 059 094 087 082 056 048');h(.62,'000 095 052 055 021 104 110 030 084 093 069 107 077 067 108');h(.86,'046 096 044 089 091 090 023 045 061 007 013 073');
+h(.5,'008 017 038 047 026 037 011 068 102 109 049 015 016 092 080 076 053');h(.32,'054');h(.42,'106 028 074');h(.52,'022');h(.56,'002 014 035 003 004 005 040 043 009 024 098 020 012');h(.6,'039 097 018 006 025 100 001 085');
+/* почему это на полочке */
+const W={
+'075':'Для тарелок, кастрюль и сковород. Хватает надолго.','096':'Лёгкий фруктовый аромат на каждый день.','042':'Когда посуда жирная или еда присохла.','046':'Помыть и посуду, и яблоки.',
+'018':'Для посуды, стола и плиты. Стираются.','085':'Рулон под рукой на кухне.','006':'Ножницы и помощники для кухни.',
+'060':'Для повседневной стирки всей семьи.','059':'Чтобы бельё дольше приятно пахло.','094':'Большая бутылка на много стирок.','061':'Небольшая бутылка, чтобы познакомиться.','023':'Для цветного, бережно к краскам.','045':'Для светлого и пятен.','039':'Одна капсула на стирку, ничего не отмерять.','097':'Почти не занимают места, удобно в поездку.',
+'077':'Добавляют к стирке, когда есть пятна.','076':'Застирать воротничок, манжеты, носки.','033':'Бельё пахнет фрезией.','083':'Бельё пахнет цветущей вишней.','051':'Приятный запах в комнате или шкафу.','011':'Освежить одежду между стирками.',
+'000':'Мятная свежесть, большой тюбик.','095':'С морскими водорослями, на каждый день.','052':'Если любите чай и кофе.','055':'Мягкий вкус жасмина.','021':'Детям со вкусом апельсина.','002':'Щётка на каждый день.','014':'Две щётки с углём.','035':'Десять щёток: всем хватит, и гостям.','007':'Свежее дыхание после чистки.',
+'089':'Сладкая вишня, флакон с дозатором.','034':'Персик, целый килограмм на всю семью.','091':'Ледяная мята, бодрит с утра.','030':'Мягкий аромат мёда.','084':'Нежный аромат розы.','044':'Увлажняющий, на каждый день.','090':'С золотистыми шариками. Красиво и в подарок.','048':'Детям, с календулой.','013':'Жидкое мыло у раковины.','073':'Сразу пенка, детям удобно.','092':'С ароматом цветущей вишни.','016':'С маслом ши, для рук и тела.','015':'Чёрное мыло с бамбуковым углём.','080':'С морской солью.',
+'082':'Для сухих и уставших волос.','019':'Увлажняет, волосы послушнее.','056':'Лёгкий шампунь для объёма, большой.','072':'С имбирём, для тонких волос.','057':'Когда волосы быстро теряют свежесть.','058':'Для жирной кожи головы.','010':'Для кожи головы, склонной к перхоти.','087':'Цветочный, на каждый день.','088':'Для гладких волос, парфюмерный аромат.','063':'С маточным молочком. Не при аллергии на мёд.',
+'104':'Умыться утром и вечером.','110':'Мягкий скраб 1–2 раза в неделю.','028':'Увлажняющий крем с цветочным мёдом.','106':'Смягчающий крем, большая баночка.','047':'Плотный крем для сухой кожи.','026':'Тканевая маска для вечера.','107':'Лёгкая маска с камелией.','108':'Ночная маска: один стик на раз.','027':'Сыворотка под крем.','105':'Лёгкая эссенция под крем.','029':'Лосьон после умывания.','103':'Смягчающий лосьон.','050':'Лосьон с эдельвейсом.','068':'Крем для кожи вокруг глаз.','067':'Готовый набор для увлажнения.',
+'022':'Для сухой кожи, 500 г на всю семью.','074':'С козьим молоком, большая баночка.','093':'Лёгкий крем с алоэ.','079':'Лёгкий лосьон для тела.','037':'Для сухой кожи, с глицерином.','049':'Освежающий гель с алоэ.','038':'Гель с алоэ, быстро впитывается.','086':'Крем для рук с дозатором.','008':'Маленький тюбик в сумку.','017':'Лёгкий крем для рук с алоэ.','053':'Три мини-крема, хороший подарок.','069':'Детский крем с овсом.',
+'109':'Компактный тон в сумочку.','102':'Лёгкий тон для ровной кожи.','054':'Твёрдые духи, не прольются в сумке.',
+'040':'На день, 10 штук.','003':'На день, 7 штук.','043':'На ночь, 8 штук.','005':'На ночь, 6 штук.','009':'На ночь, подлиннее.','024':'На ночь, самые длинные.','098':'Трусики на ночь.','004':'Тонкие, на каждый день.','020':'Мягкие салфетки для дома.','012':'Влажные, выручат в жару и в дороге.',
+'100':'Цветочный аромат жасмина.','025':'Улун для спокойного вечера.','001':'Напиток из кукурузных рылец. Если принимаете лекарства, спросите врача.'};
+const ROOMS=[['kuh','Кухня и посуда'],['sti','Стирка'],['zub','Зубы'],['dus','Душ и мыло'],['vol','Волосы'],['lic','Лицо и тело'],['gig','Гигиена'],['cha','Чай']];
+const RN=Object.fromEntries(ROOMS);
+const REF={
+ sti:{t:'Что стираете чаще?',o:[['all','Всё вместе'],['col','Цветное'],['whi','Белое и светлое'],['pyt','Часто бывают пятна']]},
+ dus:{t:'Какой аромат в душе ваш?',o:[['fru','Фруктовый'],['min','Свежий, мята'],['sla','Мёд или роза'],['uvl','Мягкий, спокойный']]},
+ vol:{t:'Чего хочется волосам?',o:[['obm','Объёма'],['suh','Мягкости, они сухие'],['zhi','Свежести, быстро жирнятся'],['per','Беспокоит перхоть'],['nor','Всё хорошо, на каждый день']]},
+ lic:{t:'Какой уход добавить?',o:[['lic','Уход за лицом'],['tel','Сухая кожа тела'],['ruk','Кремы для рук'],['ton','Тон и аромат']]}
+};
+/* Каждая строка — одно место на полочке: первый товар подобран, остальные можно взять на замену */
+function slots(room,a){
+  const f=a.who==='sem', two=a.who==='dva', r=a[room], big=f||two;
+  const S=s=>s.split(' ');
+  switch(room){
+    case'kuh':return[S(big?'075 096 042 046':'096 075 046 042'),S('018 085'),S('006')];
+    case'sti':{const main={all:big?'060 059 094 039 097 061':'061 097 039 060 059 094',col:'023 060 061 059 094 097',whi:'045 060 059 094 061',pyt:big?'060 045 059 094':'045 061 060 059'}[r]||(big?'060 059 094':'061 097 060');
+      return r==='pyt'?[S(main),S('077 076'),S('033 083')]:[S(main),S('033 083 011 051'),S('076 077')]}
+    case'zub':return[S('000 095 052 055'),...(f?[S('021')]:[]),S(f?'035 014 002':two?'014 035 002':'002 014 035'),S('007')];
+    case'dus':{const g={fru:f?'034 089':'089 034',min:'091 044',sla:'030 084 090',uvl:'044 090 030'}[r]||'044 089 091 030';
+      return[S(g),...(f?[S('048')]:[]),S(f?'073 013':'013 073'),S('016 092 015 080')]}
+    case'vol':return[S({obm:big?'056 072':'072 056',suh:big?'082 019 088':'019 082 088',zhi:'057 058',per:'010',nor:big?'087 088 063':'088 087 063'}[r]||'087 088')];
+    case'lic':{const kid=f?[S('069')]:[];
+      if(r==='tel')return[S(big?'022 074 093':'074 093 022'),...kid,S('079 037'),S('049 038')];
+      if(r==='ruk')return[S(big?'086 053 008 017':'008 017 086 053'),...kid,S('074 093 022'),S('053')];
+      if(r==='ton')return[S('102 109'),S('054'),S('104')];
+      return[S('106 028 047 067'),...kid,S('104 110'),S('026 107 108'),S('027 105 029 103 050'),S('068')]}
+    case'gig':return[S('040 003'),S('043 005 009 024 098'),S('004'),S('020 012')];
+    case'cha':return[S('100 025 001'),S('025 100 001')];
+  }return[];
+}
+function pick(a){
+  const rooms=ROOMS.map(r=>r[0]).filter(r=>(a.rooms||[]).includes(r)), per={one:1,need:2,full:rooms.length<3?9:3}[a.size||'one'];
+  const all=rooms.map(r=>slots(r,a)), out=[], used=new Set();
+  const kid=r=>a.who==='sem'&&['zub','dus','lic'].includes(r)?1:0; /* семье место для детского средства */
+  for(let l=0;l<8;l++) rooms.forEach((r,ri)=>{
+    const s=all[ri][l]; if(!s||l>=per+kid(r))return;
+    const k=s.find(k=>!used.has(k)); if(!k)return;
+    used.add(k); out.push({room:r,k,alt:s,l});
+  });
+  return out.sort((x,y)=>rooms.indexOf(x.room)-rooms.indexOf(y.room)||x.l-y.l);
+}
+/* ===== Экран ===== */
+const $=s=>document.querySelector(s), ans={rooms:[]}; let step=-1, L=[], shown=new Set();
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const plural=(n,a,b,c)=>{const d=n%10,e=n%100;return n+'\u00a0'+(d===1&&e!==11?a:d>1&&d<5&&(e<12||e>14)?b:c)};
+const link=k=>`https://vk.com/product-${GROUP}_${VK0+P[k][2]}`;
+function shelves(items,box,opt={}){
+  const per=opt.per||4, n=Math.max(1,Math.ceil(items.length/per)), rows=[]; let i=0;
+  for(let r=0;r<n;r++){const c=Math.ceil((items.length-i)/(n-r));rows.push(items.slice(i,i+c));i+=c}
+  box.innerHTML=rows.map(row=>{
+    /* ширина в % полки: высота ниши ≈ 0.372 ширины, рабочая ширина 85 */
+    let w=row.map(x=>37.2*(HT[x.k]||.7)*P[x.k][3]).map(v=>Math.min(v,30)); const s=w.reduce((a,b)=>a+b,0), m=81-row.length*1.5; if(s>m) w=w.map(v=>v*m/s);
+    const tag=[...new Set(row.map(x=>RN[x.room]))].join(' · ');
+    return `<div class="shelf">${row.length?`<div class="row">${row.map((x,j)=>`<span class="it${shown.has(x.k)?'':' new'}" style="width:${w[j].toFixed(1)}cqw;animation-delay:${opt.stagger?j*.09:0}s"><img src="img/${x.k}.webp" alt="${opt.alt?P[x.k][0]:''}" style="width:100%"></span>`).join('')}</div>`:`<div class="empty">Здесь появятся ваши средства</div>`}${opt.tag?`<div class="tag">${tag}</div>`:''}</div>`}).join('');
+  items.forEach(x=>shown.add(x.k));
+}
+function qs(){
+  const q=[{key:'rooms',multi:1,g2:1,t:'Что ставим на полочку?',h:'Можно выбрать несколько',o:ROOMS},
+    {key:'who',t:'Для кого собираем?',o:[['ya','Для себя'],['dva','Для двоих'],['sem','Для семьи с детьми','учту и детские средства']]}];
+  ['sti','dus','vol','lic'].forEach(r=>{if(ans.rooms.includes(r))q.push({key:r,room:r,g2:REF[r].o.length===4,...REF[r]})});
+  q.push({key:'size',t:'Какую полочку соберём?',o:[['one','Попробовать','по одному средству'],['need','Самое нужное','основа на каждый день'],['full','Полная полочка','всё, что стоит держать дома']]});
+  return q;
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);$('#back').classList.toggle('on',id!=='s0')}
+function strip(){let it=pick({...ans,size:'one'});if(it.length>5)it=it.slice(0,8);shelves(it,$('#mini'),{per:8})}
+function renderQ(){
+  const Q=qs(),q=Q[step];$('#pg').style.width=(step+1)/Q.length*100+'%';
+  $('#qt').textContent=q.t;$('#qh').textContent=q.h||'';$('#qh').style.display=q.h?'':'none';
+  const b=$('#op');b.className='opts'+(q.g2?' g2':'')+(q.multi?' multi':'');
+  const on=v=>q.multi?ans.rooms.includes(v):ans[q.key]===v;
+  b.innerHTML=q.o.map(([v,l,s])=>`<button class="opt${on(v)?' sel':''}" aria-pressed="${on(v)}" data-v="${v}">${l}${s?`<small>${s}</small>`:''}<i></i></button>`).join('');
+  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    const v=o.dataset.v;
+    if(q.multi){const i=ans.rooms.indexOf(v);i<0?ans.rooms.push(v):ans.rooms.splice(i,1);o.classList.toggle('sel',i<0);o.setAttribute('aria-pressed',i<0);strip();barQ(q)}
+    else{ans[q.key]=v;b.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===o);x.setAttribute('aria-pressed',x===o)});strip();clearTimeout(renderQ.t);const at=step;renderQ.t=setTimeout(()=>{if(step===at)next()},650)}
+  });
+  strip();barQ(q);show('s1');
+}
+function barQ(q){const n=ans.rooms.length;$('#bar').classList.toggle('on',!!q.multi||!!ans[q.key]);$('#cta').disabled=q.multi&&!n;$('#cta').textContent=q.multi&&!n?'Выберите хотя бы одно':'Дальше'}
+function next(){clearTimeout(renderQ.t);if(step<qs().length-1){step++;renderQ()}else{L=pick(ans);shown.clear();renderR(true)}}
+function renderR(first){
+  step=99;const sum=L.reduce((s,x)=>s+P[x.k][1],0);
+  $('#rt').textContent=L.length?'Ваша полочка готова':'Полочка пока пустая';
+  $('#rh').textContent=L.length?plural(L.length,'средство','средства','средств')+'. Любое можно заменить или убрать.':'Соберите её заново, это быстро.';
+  shelves(L,$('#cab'),{tag:1,alt:1,stagger:1});
+  $('#ls').style.display=$('#sm').style.display=L.length?'':'none';
+  $('#ls').innerHTML=L.map((x,i)=>{const p=P[x.k],can=x.alt.some(k=>k!==x.k&&!L.some(y=>y.k===k));
+    return `<div class="card"><div class="ph"><img src="img/${x.k}.webp" alt="" loading="lazy"></div><div><div class="nm">${p[0]}</div><div class="why">${W[x.k]}</div><div class="pr">${fmt(p[1])}</div></div>
+    <div class="act">${can?`<button data-s="${i}">Заменить</button>`:''}<button data-d="${i}">Убрать</button><a href="${link(x.k)}" target="_blank" rel="noopener">Подробнее</a></div></div>`}).join('');
+  $('#sm').innerHTML=`<div><span>Полная цена</span><b>${fmt(sum)}</b></div><div class="d"><span>Со скидкой 50&nbsp;%</span><b>${fmt(Math.round(sum/2))}</b></div><p>Скидка действует после регистрации в Green Leaf. Условия расскажу в сообщениях.</p><button class="ghost" id="sk">Как получить скидку</button>`;
+  $('#sk').onclick=()=>send(true);
+  $('#ls').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=L[b.dataset.s],n=x.alt.length;let i=x.alt.indexOf(x.k);do{i=(i+1)%n}while(L.some(y=>y.k===x.alt[i]&&y!==x));shown.delete(x.alt[i]);x.k=x.alt[i];renderR();$(`[data-s="${b.dataset.s}"]`)?.focus({preventScroll:true})});
+  $('#ls').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{L.splice(b.dataset.d,1);renderR()});
+  $('#bar').classList.add('on');$('#cta').disabled=false;$('#cta').textContent=L.length?'Отправить список Светлане':'Собрать заново';
+  save();if(first){show('s2');$('#rt').focus({preventScroll:true})}
+}
+function text(sk){const sum=L.reduce((s,x)=>s+P[x.k][1],0);
+  return `Здравствуйте, Светлана! Моя полочка Green Leaf:\n`+L.map((x,i)=>`${i+1}. ${P[x.k][0]}, ${P[x.k][1]} ₽`).join('\n')+`\nПолная цена: ${sum} ₽\n`+(sk?'50. Расскажите, пожалуйста, как получить скидку 50 %.':'Подскажите, пожалуйста, что есть в наличии и когда можно получить.')}
+async function send(sk){
+  const t=text(sk);$('#tx').value=t;$('#dt').textContent=sk?'Спросите про скидку':'Осталось отправить';$('#go').href=`https://vk.me/club${GROUP}?ref=${sk?'polochka_50':'polochka'}`;
+  $('#cp').textContent='Скопируйте текст ниже.';$('#dlg').showModal();$('#go').focus();
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{$('#tx').focus();$('#tx').select();ok=document.execCommand('copy');$('#tx').scrollTop=0;$('#go').focus()}catch(_){}}
+  if(ok)$('#cp').textContent='Список уже скопирован.';
+}
+/* полочка живёт в адресе: можно вернуться из ВК или переслать ссылку */
+function save(){try{history.replaceState(null,'','#'+(L.length?[ans.rooms.join('+'),ans.who,ans.sti||'',ans.dus||'',ans.vol||'',ans.lic||'',ans.size,L.map(x=>x.k).join('+')].join('.'):''))}catch(e){}}
+function restore(){const v=decodeURIComponent(location.hash.slice(1)).split('.');if(v.length!==8)return;
+  ans.rooms=v[0].split('+').filter(r=>RN[r]);['who','sti','dus','vol','lic','size'].forEach((k,i)=>{if(v[i+1])ans[k]=v[i+1]});
+  const got=v[7].split('+').filter(k=>P[k]);if(!ans.rooms.length||!got.length)return;
+  const all=ans.rooms.flatMap(r=>slots(r,ans).map(s=>({room:r,alt:s})));
+  L=got.map(k=>{const s=all.find(s=>s.alt.includes(k)&&!s.u);if(!s)return null;s.u=1;return{room:s.room,alt:s.alt,k}}).filter(Boolean);
+  if(L.length)renderR(true)}
+function home(){ans.rooms=[];['who','sti','dus','vol','lic','size'].forEach(k=>delete ans[k]);L=[];step=-1;shown.clear();save();$('#cta').disabled=false;$('#cta').textContent='Собрать полочку';$('#bar').classList.add('on');show('s0');demo()}
+function demo(){shelves(['087','106','104','054','060','075','000','100'].map((k,i)=>({k,room:['vol','lic','lic','lic','sti','kuh','zub','cha'][i]})),$('#demo'),{stagger:1})}
+$('#cta').onclick=()=>{if(step===99){L.length?send(false):home()}else next()};
+$('#back').onclick=()=>{clearTimeout(renderQ.t);if(step===99){step=qs().length-1;shown.clear();renderQ()}else if(step>0){step--;renderQ()}else home()};
+$('#again').onclick=home;$('#dx').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+demo();restore();
+</script>
+</body>
+</html>
