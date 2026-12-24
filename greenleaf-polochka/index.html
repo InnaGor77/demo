@@ -144,8 +144,17 @@ const REF={
  lic:{t:'Какой уход добавить?',o:[['lic','Уход за лицом'],['tel','Сухая кожа тела'],['ruk','Кремы для рук'],['ton','Тон и аромат']]}
 };
 /* Каждая строка — одно место на полочке: первый товар подобран, остальные можно взять на замену */
+const arr=v=>Array.isArray(v)?v:v?[v]:[];
+/* Можно отметить несколько вариантов: каждый даёт своё средство (l=0), остальное добираем без повторов */
 function slots(room,a){
-  const f=a.who==='sem', two=a.who==='dva', r=a[room], big=f||two;
+  const ch=arr(a[room]);
+  if(!REF[room]||ch.length<2) return base(room,a,ch[0]).map((alt,l)=>({alt,l}));
+  const each=ch.map(c=>{const s=base(room,a,c);return room==='sti'&&c==='pyt'?[s[1],s[2]]:s}), out=each.map(s=>({alt:s[0],l:0}));
+  for(let l=1;l<8;l++) each.forEach(s=>{if(s[l]&&!out.some(o=>o.alt.includes(s[l][0])))out.push({alt:s[l],l})});
+  return out;
+}
+function base(room,a,r){
+  const f=a.who==='sem', two=a.who==='dva', big=f||two;
   const S=s=>s.split(' ');
   switch(room){
     case'kuh':return[S(big?'075 096 042 046':'096 075 046 042'),S('018 085'),S('006')];
@@ -168,11 +177,11 @@ function pick(a){
   const rooms=ROOMS.map(r=>r[0]).filter(r=>(a.rooms||[]).includes(r)), per={one:1,need:2,full:rooms.length<3?9:3}[a.size||'one'];
   const all=rooms.map(r=>slots(r,a)), out=[], used=new Set();
   const kid=r=>a.who==='sem'&&['zub','dus','lic'].includes(r)?1:0; /* семье место для детского средства */
-  for(let l=0;l<8;l++) rooms.forEach((r,ri)=>{
-    const s=all[ri][l]; if(!s||l>=per+kid(r))return;
-    const k=s.find(k=>!used.has(k)); if(!k)return;
-    used.add(k); out.push({room:r,k,alt:s,l});
-  });
+  rooms.forEach((r,ri)=>all[ri].forEach(({alt,l})=>{
+    if(l>=per+kid(r))return;
+    const k=alt.find(k=>!used.has(k)); if(!k)return;
+    used.add(k); out.push({room:r,k,alt,l});
+  }));
   return out.sort((x,y)=>rooms.indexOf(x.room)-rooms.indexOf(y.room)||x.l-y.l);
 }
 /* ===== Экран ===== */
@@ -193,26 +202,27 @@ function shelves(items,box,opt={}){
 function qs(){
   const q=[{key:'rooms',multi:1,g2:1,t:'Что ставим на полочку?',h:'Можно выбрать несколько',o:ROOMS},
     {key:'who',t:'Для кого собираем?',o:[['ya','Для себя'],['dva','Для двоих'],['sem','Для семьи с детьми','учту и детские средства']]}];
-  ['sti','dus','vol','lic'].forEach(r=>{if(ans.rooms.includes(r))q.push({key:r,room:r,g2:REF[r].o.length===4,...REF[r]})});
-  q.push({key:'size',t:'Какую полочку соберём?',o:[['one','Попробовать','по одному средству'],['need','Самое нужное','основа на каждый день'],['full','Полная полочка','всё, что стоит держать дома']]});
+  ['sti','dus','vol','lic'].forEach(r=>{if(ans.rooms.includes(r))q.push({key:r,room:r,multi:1,h:'Можно выбрать несколько',g2:REF[r].o.length===4,...REF[r]})});
+  q.push({key:'size',t:'Какую полочку соберём?',o:[['one','Попробовать','только то, что отметили'],['need','Самое нужное','основа на каждый день'],['full','Полная полочка','всё, что стоит держать дома']]});
   return q;
 }
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);$('#back').classList.toggle('on',id!=='s0')}
-function strip(){let it=pick({...ans,size:'one'});if(it.length>5)it=it.slice(0,8);shelves(it,$('#mini'),{per:8})}
+function strip(){const q=qs()[step];let it=pick({...ans,size:'one'});if(q.room)it.sort((x,y)=>(y.room===q.room)-(x.room===q.room));it=it.slice(0,8);shelves(it,$('#mini'),{per:8})}
 function renderQ(){
   const Q=qs(),q=Q[step];$('#pg').style.width=(step+1)/Q.length*100+'%';
   $('#qt').textContent=q.t;$('#qh').textContent=q.h||'';$('#qh').style.display=q.h?'':'none';
   const b=$('#op');b.className='opts'+(q.g2?' g2':'')+(q.multi?' multi':'');
-  const on=v=>q.multi?ans.rooms.includes(v):ans[q.key]===v;
+  if(q.multi)ans[q.key]=arr(ans[q.key]);
+  const on=v=>q.multi?ans[q.key].includes(v):ans[q.key]===v;
   b.innerHTML=q.o.map(([v,l,s])=>`<button class="opt${on(v)?' sel':''}" aria-pressed="${on(v)}" data-v="${v}">${l}${s?`<small>${s}</small>`:''}<i></i></button>`).join('');
   b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
     const v=o.dataset.v;
-    if(q.multi){const i=ans.rooms.indexOf(v);i<0?ans.rooms.push(v):ans.rooms.splice(i,1);o.classList.toggle('sel',i<0);o.setAttribute('aria-pressed',i<0);strip();barQ(q)}
+    if(q.multi){const A=ans[q.key],i=A.indexOf(v);i<0?A.push(v):A.splice(i,1);o.classList.toggle('sel',i<0);o.setAttribute('aria-pressed',i<0);strip();barQ(q)}
     else{ans[q.key]=v;b.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===o);x.setAttribute('aria-pressed',x===o)});strip();clearTimeout(renderQ.t);const at=step;renderQ.t=setTimeout(()=>{if(step===at)next()},650)}
   });
   strip();barQ(q);show('s1');
 }
-function barQ(q){const n=ans.rooms.length;$('#bar').classList.toggle('on',!!q.multi||!!ans[q.key]);$('#cta').disabled=q.multi&&!n;$('#cta').textContent=q.multi&&!n?'Выберите хотя бы одно':'Дальше'}
+function barQ(q){const n=arr(ans[q.key]).length;$('#bar').classList.toggle('on',!!q.multi||!!ans[q.key]);$('#cta').disabled=q.multi&&!n;$('#cta').textContent=q.multi&&!n?'Выберите хотя бы одно':'Дальше'}
 function next(){clearTimeout(renderQ.t);if(step<qs().length-1){step++;renderQ()}else{L=pick(ans);shown.clear();renderR(true)}}
 function renderR(first){
   step=99;const sum=L.reduce((s,x)=>s+P[x.k][1],0);
@@ -239,11 +249,11 @@ async function send(sk){
   if(ok)$('#cp').textContent='Список уже скопирован.';
 }
 /* полочка живёт в адресе: можно вернуться из ВК или переслать ссылку */
-function save(){try{history.replaceState(null,'','#'+(L.length?[ans.rooms.join('+'),ans.who,ans.sti||'',ans.dus||'',ans.vol||'',ans.lic||'',ans.size,L.map(x=>x.k).join('+')].join('.'):''))}catch(e){}}
+function save(){try{history.replaceState(null,'','#'+(L.length?[ans.rooms.join('+'),ans.who,...['sti','dus','vol','lic'].map(k=>ans.rooms.includes(k)?arr(ans[k]).join('+'):''),ans.size,L.map(x=>x.k).join('+')].join('.'):''))}catch(e){}}
 function restore(){const v=decodeURIComponent(location.hash.slice(1)).split('.');if(v.length!==8)return;
-  ans.rooms=v[0].split('+').filter(r=>RN[r]);['who','sti','dus','vol','lic','size'].forEach((k,i)=>{if(v[i+1])ans[k]=v[i+1]});
+  ans.rooms=v[0].split('+').filter(r=>RN[r]);['who','sti','dus','vol','lic','size'].forEach((k,i)=>{if(v[i+1])ans[k]=REF[k]?v[i+1].split('+').filter(x=>REF[k].o.some(o=>o[0]===x)):v[i+1]});
   const got=v[7].split('+').filter(k=>P[k]);if(!ans.rooms.length||!got.length)return;
-  const all=ans.rooms.flatMap(r=>slots(r,ans).map(s=>({room:r,alt:s})));
+  const all=ans.rooms.flatMap(r=>slots(r,ans).map(s=>({room:r,alt:s.alt})));
   L=got.map(k=>{const s=all.find(s=>s.alt.includes(k)&&!s.u);if(!s)return null;s.u=1;return{room:s.room,alt:s.alt,k}}).filter(Boolean);
   if(L.length)renderR(true)}
 function home(){ans.rooms=[];['who','sti','dus','vol','lic','size'].forEach(k=>delete ans[k]);L=[];step=-1;shown.clear();save();$('#cta').disabled=false;$('#cta').textContent='Собрать полочку';$('#bar').classList.add('on');show('s0');demo()}
